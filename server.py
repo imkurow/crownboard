@@ -17,6 +17,7 @@ One process, standard library only:
   GET  /api/me            who is viewing (email from Cloudflare Access) + linked participant
   POST /api/me/link       link the viewer's email to a participant (proves it with the lb_ token)
   POST|DELETE /api/me/avatar   upload / remove the viewer's own photo
+  POST /api/me/goal       set or clear the viewer's weekly output target ({"goal": tokens|null})
   GET  /avatars/<id>      participant photo
   GET  /admin             admin panel (only for LB_ADMIN_EMAILS)
   GET|POST /api/admin/... participants: list, add, edit, new token, remove history/photo, delete
@@ -437,6 +438,25 @@ def period_start(period):
     return ts - ts % 3600
 
 
+def week_start():
+    """Monday 00:00 of the current week in LB_TZ: weekly targets count from here."""
+    now = datetime.now(TZ)
+    start = (now - timedelta(days=now.weekday())).replace(hour=0, minute=0, second=0, microsecond=0)
+    ts = int(start.timestamp())
+    return ts - ts % 3600
+
+
+GOAL_MIN, GOAL_MAX = 1000, 100_000_000_000
+
+
+def week_outputs():
+    """Output tokens per person since Monday."""
+    with DB_LOCK:
+        return {r[0]: int(r[1]) for r in DB.execute(
+            "SELECT employee_id, SUM(value) FROM (" + ALL_USAGE + ") WHERE metric = 'claude_code.token.usage' "
+            "AND type = 'output' AND hour >= ? GROUP BY employee_id", (week_start(),))}
+
+
 def previous_window(period, since):
     """The same board as it stood 24 hours ago, as [start, end) in hour buckets (None: nothing
     to compare, e.g. on the first day of the month)."""
@@ -641,6 +661,15 @@ def watch_board():
     for e, st in streaks().items():
         if st["today"] and st["streak"] >= 3 and e not in done:
             record_event("streak", e, data={"days": st["streak"]})
+    # a weekly target reached: once per person per week
+    monday = week_start()
+    week = week_outputs()
+    with DB_LOCK:
+        goals = DB.execute("SELECT id, goal_weekly FROM employees WHERE active = 1 AND goal_weekly > 0").fetchall()
+        hit = {r[0] for r in DB.execute("SELECT employee_id FROM events WHERE kind = 'goal' AND ts >= ?", (monday,))}
+    for e, goal in goals:
+        if e not in hit and week.get(e, 0) >= goal:
+            record_event("goal", e, data={"goal": goal})
     with DB_LOCK:
         DB.execute("DELETE FROM events WHERE ts < ?", (int(time.time()) - 30 * 86400,))
 
@@ -781,6 +810,8 @@ def leaderboard(period, me_id=None, source="all"):
             hit = (now, _leaderboard(period))
             _LB_CACHE[period] = hit
     data = dict(hit[1], recent_badges=recent_unlocks(), badge_total=len(achievements.CATALOG))
+    mine = next((r for r in data["rows"] if r["id"] == me_id), None) if me_id else None
+    data["my_goal"] = {"goal": mine["goal"], "week_output": mine["week_output"]} if mine else None
     by_emp = data.pop("_models")
     counts = badge_counts()
     rows = []
@@ -887,7 +918,7 @@ def _leaderboard(period):
     with DB_LOCK:
         rows = DB.execute(
             """
-            SELECT e.id, e.name, e.team, e.last_seen, e.avatar_ext, e.avatar_ver,
+            SELECT e.id, e.name, e.team, e.last_seen, e.avatar_ext, e.avatar_ver, e.goal_weekly,
               COALESCE(SUM(CASE WHEN u.metric='claude_code.token.usage' AND u.type='output' THEN u.value END),0) AS output,
               COALESCE(SUM(CASE WHEN u.metric='claude_code.token.usage' AND u.type='input' THEN u.value END),0) AS input,
               COALESCE(SUM(CASE WHEN u.metric='claude_code.token.usage' AND u.type='cacheRead' THEN u.value END),0) AS cache_read,
@@ -921,6 +952,7 @@ def _leaderboard(period):
                 "WHERE metric='claude_code.token.usage' AND type='output' AND hour >= ? AND hour < ? "
                 "GROUP BY employee_id", window)}
     streak = streaks()
+    week = week_outputs()
     by_emp = defaultdict(dict)
     for m in models:
         by_emp[m["employee_id"]][m["model"]] = m["v"]
@@ -954,6 +986,8 @@ def _leaderboard(period):
             "top_model": (top_model.get(r["id"]) or ("", 0))[0],
             "last_seen": r["last_seen"],
             "avatar": avatar_url(r),
+            "goal": r["goal_weekly"],
+            "week_output": week.get(r["id"], 0),
             "id": r["id"],
         })
     rank_rows(out)
@@ -964,6 +998,7 @@ def _leaderboard(period):
         "since": since,
         "generated_at": int(time.time()),
         "tz": CFG["LB_TZ"],
+        "week_start": week_start(),
         "totals": totals,
         "_models": by_emp,
         "has_router": any(x["router"] for x in out),
@@ -982,14 +1017,14 @@ def employee_by_email(email):
     if not email:
         return None
     return DB.execute(
-        "SELECT id, name, team, avatar_ext, avatar_ver FROM employees WHERE email = ? COLLATE NOCASE AND active = 1",
+        "SELECT id, name, team, avatar_ext, avatar_ver, goal_weekly FROM employees WHERE email = ? COLLATE NOCASE AND active = 1",
         (email,),
     ).fetchone()
 
 
 def employee_by_id(employee_id):
     return DB.execute(
-        "SELECT id, name, team, avatar_ext, avatar_ver FROM employees WHERE id = ? AND active = 1", (employee_id,),
+        "SELECT id, name, team, avatar_ext, avatar_ver, goal_weekly FROM employees WHERE id = ? AND active = 1", (employee_id,),
     ).fetchone()
 
 
@@ -997,7 +1032,8 @@ def me_payload(email, row, admin=False):
     return {
         "email": email,
         "admin": bool(admin),
-        "participant": {"name": row["name"], "team": row["team"], "avatar": avatar_url(row)} if row else None,
+        "participant": {"name": row["name"], "team": row["team"], "avatar": avatar_url(row),
+                        "goal": row["goal_weekly"]} if row else None,
     }
 
 
@@ -1495,6 +1531,27 @@ class Handler(BaseHTTPRequestHandler):
                 me = employee_by_id(row["id"])
             log("linked %s to employee %s" % (email, row["id"]))
             return self.send_json(200, me_payload(email, me, self.is_admin()))
+        if path == "/api/me/goal":
+            # the viewer's own weekly target in output tokens; null removes it
+            body = self.read_body(1024)
+            try:
+                goal = json.loads(body or b"{}").get("goal")
+            except (ValueError, AttributeError):
+                return self.send_json(400, {"error": T("Could not read the target.", "Target tidak terbaca.")})
+            if goal is not None:
+                if isinstance(goal, bool) or not isinstance(goal, (int, float)) or not GOAL_MIN <= goal <= GOAL_MAX:
+                    return self.send_json(400, {"error": T("Pick a target between 1K and 100B output tokens.",
+                                                           "Pilih target antara 1 rb dan 100 M output token.")})
+                goal = int(goal)
+            email, me = self.viewer()
+            if not me:
+                return self.send_json(403, {"error": T("Link your name first.", "Hubungkan nama kamu dulu.")})
+            with DB_LOCK:
+                DB.execute("UPDATE employees SET goal_weekly = ? WHERE id = ?", (goal, me["id"]))
+                me = employee_by_id(me["id"])
+            with _LB_CACHE_LOCK:
+                _LB_CACHE.clear()
+            return self.send_json(200, me_payload(email, me, self.is_admin()))
         if path == "/api/me/avatar":
             ctype = (self.headers.get("Content-Type") or "").split(";")[0].strip().lower()
             body = self.read_body(AVATAR_MAX)
@@ -1518,7 +1575,7 @@ class Handler(BaseHTTPRequestHandler):
         path = urlparse(self.path).path
         if path.startswith("/api/admin/"):
             return self.admin_post(path)
-        if path in ("/api/me/link", "/api/me/avatar"):
+        if path in ("/api/me/link", "/api/me/avatar", "/api/me/goal"):
             try:
                 return self.api_post(path)
             except Exception as exc:

@@ -156,6 +156,9 @@ def connect(cfg):
         for kind in ("9router", "jrouter"):
             conn.execute("UPDATE employees SET harness = ? WHERE id IN (SELECT employee_id FROM backfill_runs WHERE machine LIKE ?)",
                          (kind, kind + "-%"))
+    if "goal_weekly" not in cols:
+        # the person's own target: output tokens per week (Monday to Sunday in LB_TZ), NULL = none
+        conn.execute("ALTER TABLE employees ADD COLUMN goal_weekly INTEGER")
     conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS employees_email ON employees(email COLLATE NOCASE) WHERE email IS NOT NULL")
     return conn
 

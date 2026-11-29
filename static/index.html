@@ -389,10 +389,38 @@
   .row .pos .mv svg { width: 7px; height: 7px; }
   .row .pos .mv.new { padding: 1px 5px; font-size: 9px; letter-spacing: .05em; text-transform: uppercase; }
   /* streak and badges: one aligned column of quiet figures before the total */
-  .row-stats { display: grid; grid-template-columns: 3.2em 3.2em; gap: 6px; justify-items: end; font-variant-numeric: tabular-nums; }
+  .row-stats { display: grid; grid-template-columns: 3.2em 3.2em 3.8em; gap: 6px; justify-items: end; font-variant-numeric: tabular-nums; }
   .row-stats .streak { margin: 0; vertical-align: 0; font-size: 13px; color: var(--ink-3); }
   .row-stats .streak:not(.cold):not(.bd-count) { color: var(--gold); }
   .row-stats .bd-count { grid-column: 2; }
+  .row-stats .goal { grid-column: 3; }
+  /* weekly target chip: a ring that fills, green once reached */
+  .streak.goal { color: var(--ink-3); }
+  .streak.goal svg { width: 12px; height: 12px; }
+  .row-stats .streak.goal { color: var(--ink-3); }
+  .streak.goal.done, .row-stats .streak.goal.done { color: var(--up); }
+  /* rank-by switch and its one-line explanation */
+  .metrics .lbl { position: relative; z-index: 1; align-self: center; padding: 0 6px 0 8px; font-size: 13px; color: var(--ink-3); white-space: nowrap; }
+  .metric-note { flex-basis: 100%; margin: 0; max-width: 72ch; font-size: 13.5px; color: var(--ink-3); }
+  .row.idle .num.na { color: var(--ink-3); }
+  /* weekly target card */
+  .goal-card .g-fig { margin: 0; font: 500 26px/1.1 var(--display); font-variant-numeric: tabular-nums; color: var(--ink); }
+  .goal-card .g-fig small { font: 400 14px/1 var(--text); color: var(--ink-3); }
+  .g-bar { height: 8px; margin: 10px 0 8px; border-radius: 4px; background: color-mix(in oklab, var(--rule) 70%, transparent); overflow: hidden; }
+  .g-bar b { display: block; height: 100%; width: var(--p); border-radius: 4px; background: var(--ink-2); transition: width .6s cubic-bezier(.2,.8,.2,1); }
+  .g-bar.done b { background: var(--up); }
+  .goal-card p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+  .goal-card .g-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .goal-card .btn { height: 34px; padding: 0 14px; font-size: 13.5px; }
+  .goal-card form { display: grid; gap: 10px; }
+  .goal-card input { width: 100%; box-sizing: border-box; height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--rule); background: var(--fog); color: var(--ink); font: 500 15px/1 var(--text); }
+  .goal-card .presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  .goal-card .presets button { height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--rule); background: transparent; color: var(--ink-2); font: 500 13px/1 var(--text); cursor: pointer; }
+  .goal-card .presets button:hover { border-color: var(--ink-3); }
+  .goal-card .err { font-size: 13px; color: var(--down, #B4412F); min-height: 0; }
+  .dt .goal-sec { margin: 18px 0 0; }
+  .dt .goal-sec h3 { margin: 0 0 4px; font: 600 14px/1.3 var(--text); color: var(--ink-2); }
+  .dt .goal-sec p { margin: 0; font-size: 13.5px; color: var(--ink-3); }
   .row .name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .row .team { font-weight: 400; color: var(--ink-3); margin-left: 8px; font-size: 14px; }
   .row .meta { display: flex; flex-wrap: wrap; column-gap: 16px; font-size: 13px; color: var(--ink-3); margin-top: 1px; }
@@ -574,6 +602,7 @@
   .ev .ic.up { color: var(--up); background: color-mix(in oklab, var(--up) 14%, transparent); }
   .ev .ic.fire { color: var(--gold); background: color-mix(in oklab, var(--gold) 14%, transparent); }
   .ev .ic.join { color: var(--signal); background: color-mix(in oklab, var(--signal) 14%, transparent); }
+  .ev .ic.goal { color: var(--up); background: color-mix(in oklab, var(--up) 14%, transparent); }
   .ev .ic.medal-ic { background: none; }
   .ev .when { display: block; margin-top: 1px; font-size: 12px; color: var(--ink-3); }
   .ev.fresh { animation: ev-in .6s var(--ease-enter) both; }
@@ -731,6 +760,7 @@
     .periods { box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
     .periods::-webkit-scrollbar { display: none; }
     .periods button { flex: 1 0 auto; padding: 7px 6px; font-size: 13.5px; white-space: nowrap; }
+    .metrics .lbl { display: none; }
     .me-chip { padding-right: 4px; }
     .me-chip .label { display: none; }
     .stage { margin-top: 28px; padding: 40px 10px 0; border-radius: 18px 18px 0 0; }
@@ -808,6 +838,16 @@
         <button type="button" data-s="openrouter" hidden>OpenRouter</button>
         <button type="button" data-s="opencode" hidden>OpenCode</button>
       </div>
+      <div class="periods metrics" id="metrics" role="group" aria-label="⟦Rank by‖Urutkan menurut⟧">
+        <span class="thumb" aria-hidden="true"></span>
+        <span class="lbl" aria-hidden="true">⟦Rank by‖Urut⟧</span>
+        <button type="button" data-m="output">⟦Output‖Output⟧</button>
+        <button type="button" data-m="cost">⟦Cost‖Biaya⟧</button>
+        <button type="button" data-m="active">⟦Active time‖Waktu aktif⟧</button>
+        <button type="button" data-m="cache">⟦Cache hit‖Cache hit⟧</button>
+        <button type="button" data-m="thrift">⟦Cost per 1M‖Biaya per 1 jt⟧</button>
+      </div>
+      <p class="metric-note" id="metricNote" hidden></p>
     </div>
   </header>
 
@@ -831,6 +871,10 @@
     </section>
   </aside>
   <aside class="rail rail-right" aria-label="⟦Highlights‖Sorotan⟧">
+    <section class="rail-card goal-card" id="goalCard" hidden>
+      <h2>⟦Your weekly target‖Target mingguan kamu⟧<span class="sub" id="goalSub"></span></h2>
+      <div id="goalBody"></div>
+    </section>
     <section class="rail-card">
       <h2>⟦Top teams‖Tim teratas⟧<span class="sub" id="teamPeriod"></span></h2>
       <div id="teamList"></div>
@@ -1464,6 +1508,72 @@
     else if (pos === 3) ring.appendChild(wreath("bronze"));
   }
 
+  // ---------- rank by ----------
+  // Output is the board's own ranking (with moves since yesterday). The others are re-ranked here
+  // from the same rows; a person without data for one is listed below the ranked ones, not ranked last.
+  var MIN_SAMPLE = 50000;   // ratios need some output before they mean anything
+  function promptTokens(r) { return (r.input || 0) + (r.cache_read || 0) + (r.cache_creation || 0); }
+  function usdShort(n) { return n >= 1000 ? "$" + compact(n) : n >= 100 ? "$" + Math.round(n).toLocaleString(LOCALE) : usd(n); }
+  function hoursShort(sec) {
+    var h = sec / 3600;
+    if (h < 1) return Math.max(1, Math.round(sec / 60)) + T("m", " mnt");
+    return (h >= 10 ? String(Math.round(h)) : (Math.round(h * 10) / 10).toLocaleString(LOCALE)) + T("h", " jam");
+  }
+  function pct(v) { return (v >= 99.95 ? "100" : v.toLocaleString(LOCALE, { minimumFractionDigits: 1, maximumFractionDigits: 1 })) + "%"; }
+  function tooSmall(r) { return r.output && r.output < MIN_SAMPLE ? T("Needs " + compact(MIN_SAMPLE) + " output tokens to rank", "Perlu " + compact(MIN_SAMPLE) + " output token untuk masuk ranking") : null; }
+  var METRICS = {
+    output: { name: T("output", "output"), unit: T("output tokens", "output token"),
+      val: function (r) { return r.output > 0 ? r.output : null; }, fmt: compact, full: function (v) { return num(v) + " token"; } },
+    cost: { name: T("cost", "biaya"), unit: T("estimated cost", "estimasi biaya"),
+      val: function (r) { return r.cost > 0 ? r.cost : null; }, fmt: usdShort, full: usd,
+      note: T("Ranked by estimated cost at API prices. People whose harness reports no price are listed below the ranking.",
+              "Diurutkan dari estimasi biaya dengan harga API. Yang harness-nya tidak mencatat harga ditaruh di bawah ranking."),
+      why: function () { return T("No cost recorded", "Biaya tidak tercatat"); } },
+    active: { name: T("active time", "waktu aktif"), unit: T("active time", "waktu aktif"),
+      val: function (r) { return r.active_seconds > 0 ? r.active_seconds : null; }, fmt: hoursShort, full: duration,
+      note: T("Ranked by the time Claude Code recorded as active. Other harnesses do not record it, so they are listed below the ranking.",
+              "Diurutkan dari waktu aktif yang dicatat Claude Code. Harness lain tidak mencatatnya, jadi ditaruh di bawah ranking."),
+      why: function (r) { return r.router ? T("Only Claude Code records active time", "Waktu aktif cuma tercatat dari Claude Code") : T("No active time recorded", "Waktu aktif tidak tercatat"); } },
+    cache: { name: T("cache hit", "cache hit"), unit: T("of prompt from cache", "prompt dari cache"),
+      val: function (r) { var p = promptTokens(r); return r.output >= MIN_SAMPLE && p > 0 && r.cache_read > 0 ? 100 * r.cache_read / p : null; },
+      fmt: pct, full: function (v) { return pct(v) + T(" of prompt tokens were read from cache", " token prompt dibaca dari cache"); },
+      note: T("Ranked by cache hit: the share of prompt tokens read from cache instead of sent fresh. Higher costs less for the same work. Needs " + compact(MIN_SAMPLE) + " output tokens in the period.",
+              "Diurutkan dari cache hit: porsi token prompt yang dibaca dari cache, bukan dikirim ulang. Makin tinggi makin murah untuk kerjaan yang sama. Minimal " + compact(MIN_SAMPLE) + " output token di periode ini."),
+      why: function (r) { return tooSmall(r) || T("No cache data", "Tidak ada data cache"); } },
+    thrift: { name: T("cost per 1M", "biaya per 1 jt"), unit: T("per 1M output tokens", "per 1 jt output token"), lower: true,
+      val: function (r) { return r.output >= MIN_SAMPLE && r.cost > 0 ? r.cost / r.output * 1e6 : null; },
+      fmt: usdShort, full: function (v) { return usd(v) + T(" per 1M output tokens", " per 1 juta output token"); },
+      note: T("Ranked by estimated cost per 1M output tokens, lowest first. Cheaper models and good caching win. Needs " + compact(MIN_SAMPLE) + " output tokens and a recorded cost.",
+              "Diurutkan dari estimasi biaya per 1 juta output token, termurah di atas. Model yang lebih murah dan cache yang bagus menang. Minimal " + compact(MIN_SAMPLE) + " output token dan biayanya tercatat."),
+      why: function (r) { return tooSmall(r) || T("No cost recorded", "Biaya tidak tercatat"); } }
+  };
+  var metric = "output";
+  try { metric = localStorage.getItem("lb_metric") || "output"; } catch (e) {}
+  if (!METRICS[metric]) metric = "output";
+  function ranked(rows, m) {
+    m = m || metric;
+    var M = METRICS[m];
+    if (m === "output") return rows.map(function (r) { return Object.assign({}, r, { _v: M.val(r) }); });
+    var all = rows.map(function (r) { return Object.assign({}, r, { _v: M.val(r), move: null, new: false }); });
+    var have = all.filter(function (r) { return r._v != null; }).sort(function (a, b) { return M.lower ? a._v - b._v : b._v - a._v; });
+    var rank = 0, prev = null;
+    have.forEach(function (r, i) { var k = M.fmt(r._v); if (k !== prev) { rank = i + 1; prev = k; } r.rank = rank; });
+    return have.concat(all.filter(function (r) { return r._v == null; }).sort(function (a, b) { return b.output - a.output; }));
+  }
+
+  // ---------- weekly target ----------
+  var TARGET_ICON = '<svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="6" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="6" cy="6" r=".9" fill="currentColor"/></svg>';
+  function goalPct(r) { return r && r.goal ? (r.week_output || 0) / r.goal : 0; }
+  function goalChip(r) {
+    if (!r.goal) return null;
+    var p = goalPct(r), c = el("span", "streak goal" + (p >= 1 ? " done" : ""));
+    c.innerHTML = TARGET_ICON;
+    c.appendChild(document.createTextNode(Math.floor(p * 100) + "%"));
+    c.title = T("Weekly target: " + compact(r.week_output) + " of " + compact(r.goal) + " output tokens", "Target mingguan: " + compact(r.week_output) + " dari " + compact(r.goal) + " output token");
+    c.setAttribute("aria-label", c.title);
+    return c;
+  }
+
   function seat(row, pos, animate) {
     var s = el("div", "seat" + (row ? "" : " vacant"));
     s.dataset.pos = String(pos);
@@ -1478,21 +1588,23 @@
       who.appendChild(el("div", "team", row.team || ""));
       var pill = srcPill(row);
       if (pill) who.appendChild(pill);
-      var chips = el("div", "chips"), sc = streakChip(row), bc = badgeChip(row);
+      var chips = el("div", "chips"), sc = streakChip(row), bc = badgeChip(row), gc = goalChip(row);
       if (sc) chips.appendChild(sc);
       if (bc) chips.appendChild(bc);
+      if (gc) chips.appendChild(gc);
       who.appendChild(chips);
       if (row.me) who.appendChild(el("span", "badge", T("You", "Kamu")));
+      var M = METRICS[metric], key = metric + ":" + row.name;
       var n = el("div", "num");
       n.setAttribute("role", "text");
-      n.setAttribute("aria-label", num(row.output) + T(" output tokens", " output token"));
-      n.title = num(row.output) + " token";
+      n.setAttribute("aria-label", M.full(row._v));
+      n.title = M.full(row._v);
       who.appendChild(n);
-      who.appendChild(el("div", "unit", T("output tokens", "output token")));
-      var changed = shownNums[row.name] !== undefined && shownNums[row.name] !== row.output;
-      if (animate || changed) roll(n, compact(row.output), animate ? 620 + (3 - pos) * 120 : 0);
-      else n.textContent = compact(row.output);
-      shownNums[row.name] = row.output;
+      who.appendChild(el("div", "unit", M.unit));
+      var changed = shownNums[key] !== undefined && shownNums[key] !== row._v;
+      if (animate || changed) roll(n, M.fmt(row._v), animate ? 620 + (3 - pos) * 120 : 0);
+      else n.textContent = M.fmt(row._v);
+      shownNums[key] = row._v;
     } else {
       var empty = el("span", "ring vacant");
       empty.appendChild(el("span", "av empty", ""));
@@ -1511,7 +1623,7 @@
 
   function renderPodium(rows, animate) {
     var podium = $("podium");
-    var top = rows.filter(function (r) { return r.output > 0; }).slice(0, 3);
+    var top = rows.filter(function (r) { return r._v != null; }).slice(0, 3);
     podium.classList.remove("play");
     podium.replaceChildren(seat(top[0], 1, animate), seat(top[1], 2, animate), seat(top[2], 3, animate));
     if (animate && !reduceMotion) {
@@ -1545,17 +1657,19 @@
 
   // ---------- list ----------
   function renderRest(rows) {
-    var active = rows.filter(function (r) { return r.output > 0; });
-    var rest = active.slice(3).concat(rows.filter(function (r) { return !r.output; }));
-    var lead = active.length ? active[0].output : 0;
+    var M = METRICS[metric];
+    var active = rows.filter(function (r) { return r._v != null; });
+    var rest = active.slice(3).concat(rows.filter(function (r) { return r._v == null; }));
+    var lead = active.length ? active[0]._v : 0;
     var list = $("rest");
     list.replaceChildren();
     rest.forEach(function (r) {
-      var li = el("li", "row" + (r.output ? "" : " idle") + (r.me ? " me" : ""));
+      var on = r._v != null;
+      var li = el("li", "row" + (on ? "" : " idle") + (r.me ? " me" : ""));
       clickable(li, r);
       var pos = el("span", "pos");
-      pos.appendChild(el("span", r.output && r.rank <= 10 ? "pen" : "", r.output ? String(r.rank) : ""));
-      var rm = r.output ? moveChip(r) : null;
+      pos.appendChild(el("span", on && r.rank <= 10 ? "pen" : "", on ? String(r.rank) : ""));
+      var rm = on ? moveChip(r) : null;
       if (rm) pos.appendChild(rm);
       li.appendChild(pos);
       li.appendChild(avatar(r.name, r.avatar));
@@ -1568,9 +1682,11 @@
       mid.appendChild(nm);
       var meta = el("div", "meta");
       if (r.output) {
+        if (!on) meta.appendChild(el("span", "", M.why(r)));
         if (r.top_model) meta.appendChild(el("span", "", modelName(r.top_model)));
         meta.appendChild(el("span", "", activity(r)));
         if (r.cost) meta.appendChild(el("span", "", usd(r.cost)));
+        if (metric !== "output") meta.appendChild(el("span", "", compact(r.output) + T(" output", " output")));
       } else {
         meta.appendChild(el("span", "", T("No usage in this period", "Belum ada pemakaian di periode ini")));
       }
@@ -1578,16 +1694,18 @@
       mid.appendChild(meta);
       li.appendChild(mid);
       var stats = el("span", "row-stats");
-      var rs = r.output ? streakChip(r) : null, rb = badgeChip(r);
+      var rs = r.output ? streakChip(r) : null, rb = badgeChip(r), rg = goalChip(r);
       stats.appendChild(rs || el("span"));
-      if (rb) stats.appendChild(rb);
+      stats.appendChild(rb || el("span"));
+      if (rg) stats.appendChild(rg);
       li.appendChild(stats);
-      var n = el("span", "num", compact(r.output));
-      n.title = num(r.output) + " token";
+      var n = el("span", "num" + (on ? "" : " na"), on ? M.fmt(r._v) : metric === "output" ? "0" : "–");
+      n.title = on ? M.full(r._v) : num(r.output) + " token";
       li.appendChild(n);
       var track = el("span", "track");
       var fill = el("b");
-      fill.style.setProperty("--p", (lead ? Math.max(r.output ? 1 : 0, 100 * r.output / lead) : 0) + "%");
+      var share = !on || !lead ? 0 : M.lower ? 100 * lead / r._v : 100 * r._v / lead;
+      fill.style.setProperty("--p", (on ? Math.max(1, share) : 0) + "%");
       track.appendChild(fill);
       li.appendChild(track);
       list.appendChild(li);
@@ -1633,9 +1751,14 @@
     }
     $("srcNote").hidden = !data.has_router;
     renderLede(data);
-    renderPodium(data.rows, animate);
-    renderRest(data.rows);
+    var rows = ranked(data.rows);
+    renderPodium(rows, animate);
+    renderRest(rows);
+    var note = $("metricNote"), nt = METRICS[metric].note || "";
+    note.hidden = !nt;
+    note.textContent = nt;
     lastData = data;
+    renderGoal(data);
     var d = new Date(data.generated_at * 1000);
     $("updated").textContent = T("Live, checked every second. Last change ", "Live, dicek tiap detik. Terakhir berubah ") +
       d.toLocaleTimeString(LOCALE, { hour: "2-digit", minute: "2-digit", second: "2-digit" }) +
@@ -1683,6 +1806,11 @@
       if (!btn || !thumb) return;
       thumb.style.width = btn.offsetWidth + "px";
       thumb.style.transform = "translateX(" + btn.offsetLeft + "px)";
+      // a group wider than the screen scrolls: keep the chosen button in view
+      if (g.scrollWidth > g.clientWidth + 1) {
+        var left = btn.offsetLeft - 8, right = btn.offsetLeft + btn.offsetWidth + 8 - g.clientWidth;
+        if (g.scrollLeft > left) g.scrollLeft = left; else if (g.scrollLeft < right) g.scrollLeft = right;
+      }
     });
   }
   function select(p, animate) {
@@ -1710,6 +1838,20 @@
     b.addEventListener("click", function () { if (b.dataset.s !== source) selectSource(b.dataset.s, true); });
   });
   selectSource(source, false);
+  function selectMetric(m, animate) {
+    metric = METRICS[m] ? m : "output";
+    try { localStorage.setItem("lb_metric", metric); } catch (e) {}
+    document.querySelectorAll("#metrics button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.m === metric));
+    });
+    moveThumb($("metrics"));
+    if (animate && lastData) render(lastData, true);
+    if (detailId != null && detail.open) { detailSig = ""; loadDetail(false); }
+  }
+  document.querySelectorAll("#metrics button").forEach(function (b) {
+    b.addEventListener("click", function () { if (b.dataset.m !== metric) selectMetric(b.dataset.m, true); });
+  });
+  selectMetric(metric, false);
   window.addEventListener("resize", function () { moveThumb(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { moveThumb(); });
 
@@ -1764,6 +1906,113 @@
     }
     chip.setAttribute("aria-label", me.participant && me.participant.avatar ? T("Your photo", "Foto kamu") : T("Add photo", "Pasang foto"));
   }
+  // ---------- weekly target card (only for a viewer linked to a participant) ----------
+  var goalEditing = false;
+  function parseTokens(text) {
+    var t = String(text || "").trim().toLowerCase().replace(/\s+/g, "").replace(/tokens?$/, "");
+    if (/^\d+,\d+[a-z]*$/.test(t)) t = t.replace(",", ".");   // 2,5jt
+    else t = t.replace(/[,.](?=\d{3}(\D|$))/g, "");           // 5.000.000 or 5,000,000
+    var m = t.match(/^(\d+(?:\.\d+)?)(k|rb|ribu|m|jt|juta|b|mlyr|miliar)?$/);
+    if (!m) return null;
+    var mult = { k: 1e3, rb: 1e3, ribu: 1e3, m: 1e6, jt: 1e6, juta: 1e6, b: 1e9, mlyr: 1e9, miliar: 1e9 }[m[2]] || 1;
+    return Math.round(parseFloat(m[1]) * mult);
+  }
+  function daysLeft(data) {
+    var end = (data.week_start || 0) + 7 * 86400, left = end - Date.now() / 1000;
+    return Math.max(1, Math.ceil(left / 86400));
+  }
+  function renderGoal(data) {
+    var card = $("goalCard");
+    var mine = me && me.participant ? (data && data.my_goal) || { goal: me.participant.goal, week_output: 0 } : null;
+    card.hidden = !mine;
+    if (!mine || goalEditing) return;
+    var body = $("goalBody");
+    body.replaceChildren();
+    $("goalSub").textContent = T("Mon to Sun", "Sen sampai Min");
+    var acts = el("div", "g-actions");
+    var edit = el("button", "btn ghost", mine.goal ? T("Change target", "Ubah target") : T("Set a target", "Pasang target"));
+    edit.type = "button";
+    edit.addEventListener("click", function () { goalEditing = true; goalForm(mine); });
+    if (!mine.goal) {
+      body.appendChild(el("p", "", T("Pick how many output tokens you aim for this week. Everyone sees your progress as a small ring on your card.",
+        "Tentukan target output token kamu minggu ini. Progresnya kelihatan sebagai lingkaran kecil di kartu kamu.")));
+      acts.appendChild(edit);
+      body.appendChild(acts);
+      return;
+    }
+    var p = mine.week_output / mine.goal, done = p >= 1;
+    var fig = el("p", "g-fig", compact(mine.week_output));
+    fig.title = num(mine.week_output) + " / " + num(mine.goal) + " token";
+    fig.appendChild(el("small", "", " / " + compact(mine.goal) + T(" output tokens", " output token")));
+    body.appendChild(fig);
+    var bar = el("div", "g-bar" + (done ? " done" : "")), b = el("b");
+    b.style.setProperty("--p", Math.min(100, p * 100).toFixed(1) + "%");
+    bar.appendChild(b);
+    body.appendChild(bar);
+    var dl = daysLeft(data);
+    body.appendChild(el("p", "", done
+      ? T("Reached: " + Math.floor(p * 100) + "% of the target. Anything more is a bonus.", "Tercapai: " + Math.floor(p * 100) + "% dari target. Sisanya bonus.")
+      : T(compact(mine.goal - mine.week_output) + " to go, " + (dl === 1 ? "last day" : dl + " days left") + ".",
+          "Kurang " + compact(mine.goal - mine.week_output) + ", " + (dl === 1 ? "hari terakhir" : "sisa " + dl + " hari") + ".")));
+    acts.appendChild(edit);
+    body.appendChild(acts);
+  }
+  function goalForm(mine) {
+    var body = $("goalBody");
+    body.replaceChildren();
+    var f = el("form");
+    var input = el("input");
+    input.type = "text"; input.inputMode = "decimal"; input.autocomplete = "off";
+    input.placeholder = T("for example 5M", "contoh 5jt");
+    input.setAttribute("aria-label", T("Weekly target in output tokens", "Target mingguan dalam output token"));
+    if (mine.goal) input.value = compact(mine.goal);
+    f.appendChild(input);
+    var pre = el("div", "presets");
+    [1e6, 5e6, 10e6, 25e6].forEach(function (v) {
+      var b = el("button", "", compact(v));
+      b.type = "button";
+      b.addEventListener("click", function () { input.value = compact(v); input.focus(); });
+      pre.appendChild(b);
+    });
+    f.appendChild(pre);
+    var err = el("div", "err");
+    err.setAttribute("role", "alert");
+    f.appendChild(err);
+    var acts = el("div", "g-actions");
+    var save = el("button", "btn", T("Save", "Simpan"));
+    save.type = "submit";
+    var cancel = el("button", "btn ghost", T("Cancel", "Batal"));
+    cancel.type = "button";
+    cancel.addEventListener("click", function () { goalEditing = false; renderGoal(lastData); });
+    acts.appendChild(save);
+    acts.appendChild(cancel);
+    if (mine.goal) {
+      var rm = el("button", "btn quiet", T("Remove target", "Hapus target"));
+      rm.type = "button";
+      rm.addEventListener("click", function () { saveGoal(null, err); });
+      acts.appendChild(rm);
+    }
+    f.appendChild(acts);
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = parseTokens(input.value);
+      if (!v || v < 1000) { err.textContent = T("Write a number of tokens, for example 5M or 500K.", "Tulis jumlah token, contoh 5jt atau 500rb."); return; }
+      saveGoal(v, err);
+    });
+    body.appendChild(f);
+    input.focus();
+  }
+  function saveGoal(v, err) {
+    api("POST", "/api/me/goal", JSON.stringify({ goal: v })).then(function (j) {
+      me = j;
+      goalEditing = false;
+      if (lastData) lastData.my_goal = { goal: v, week_output: lastData.my_goal ? lastData.my_goal.week_output : 0 };
+      renderGoal(lastData);
+      lastSig = "";
+      load(false);
+    }).catch(function (e2) { err.textContent = e2.message; });
+  }
+
   function openDialog() {
     $("linkErr").textContent = ""; $("photoErr").textContent = "";
     $("linkView").hidden = !!me.participant;
@@ -1890,7 +2139,7 @@
 
   fetch("/api/me", { cache: "no-store", credentials: "same-origin" })
     .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (j) { me = j; renderChip(); if (j && j.admin) $("adminLink").hidden = false; })
+    .then(function (j) { me = j; renderChip(); if (j && j.admin) $("adminLink").hidden = false; if (lastData) renderGoal(lastData); })
     .catch(function () {});
 
 
@@ -1944,7 +2193,7 @@
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (d) {
         if (id !== detailId) return;
-        var sig = JSON.stringify([d.period, d.output, d.input, d.cache_read, d.sessions, d.rank, d.move, d.streak, d.streak_today, d.series, d.models, d.avatar, d.badges]);
+        var sig = JSON.stringify([d.period, d.output, d.input, d.cache_read, d.sessions, d.rank, d.move, d.streak, d.streak_today, d.series, d.models, d.avatar, d.badges, d.goal, d.week_output, metric]);
         if (sig === detailSig) return;
         detailSig = sig;
         renderDetail(d, first);
@@ -2082,6 +2331,11 @@
     var subTxt = d.output
       ? T("Rank ", "Peringkat ") + d.rank + T(" of ", " dari ") + d.of + " " + PERIOD_CAP[d.period]
       : T("No usage ", "Belum ada pemakaian ") + PERIOD_CAP[d.period];
+    if (metric !== "output" && lastData) {
+      var mr = ranked(lastData.rows).filter(function (r) { return r.id === d.id; })[0];
+      if (mr && mr._v != null) subTxt += T(". #" + mr.rank + " by " + METRICS[metric].name + " (" + METRICS[metric].fmt(mr._v) + ")",
+        ". #" + mr.rank + " untuk " + METRICS[metric].name + " (" + METRICS[metric].fmt(mr._v) + ")");
+    }
     idt.appendChild(el("div", "sub", (d.team ? d.team + ". " : "") + subTxt));
     head.appendChild(idt);
     var x = el("button", "x");
@@ -2123,7 +2377,22 @@
       ? String(d.series.filter(function (p) { return p[1] > 0; }).length)
       : String(d.active_days));
     fact(T("Estimated cost", "Estimasi biaya"), usd(d.cost), T("API prices, not subscription bills", "Harga API, bukan tagihan langganan"));
+    // efficiency: the same work for less
+    if (d.output && promptTokens(d) > 0 && d.cache_read > 0) fact(T("Cache hit", "Cache hit"), pct(100 * d.cache_read / promptTokens(d)), METRICS.cache.full(100 * d.cache_read / promptTokens(d)));
+    if (d.output && d.cost > 0) fact(T("Cost per 1M output", "Biaya per 1 jt output"), usd(d.cost / d.output * 1e6), T("Estimated cost divided by output tokens", "Estimasi biaya dibagi output token"));
+    if (d.output && d.active_seconds > 0) fact(T("Output per active hour", "Output per jam aktif"), compact(d.output / (d.active_seconds / 3600)), T("Output tokens per hour of recorded active time", "Output token per jam waktu aktif yang tercatat"));
     frag.appendChild(facts);
+    if (d.goal) {
+      var gs = el("section", "goal-sec"), gp = goalPct(d);
+      gs.appendChild(el("h3", "", T("Weekly target", "Target mingguan")));
+      var gb = el("div", "g-bar" + (gp >= 1 ? " done" : "")), gbb = el("b");
+      gbb.style.setProperty("--p", Math.min(100, gp * 100).toFixed(1) + "%");
+      gb.appendChild(gbb);
+      gs.appendChild(gb);
+      gs.appendChild(el("p", "", T(compact(d.week_output) + " of " + compact(d.goal) + " output tokens this week (" + Math.floor(gp * 100) + "%)",
+        compact(d.week_output) + " dari " + compact(d.goal) + " output token minggu ini (" + Math.floor(gp * 100) + "%)")));
+      frag.appendChild(gs);
+    }
 
     if (d.models.length) {
       var ms = el("section", "models");
@@ -2435,6 +2704,11 @@
         ic.className = "ic fire"; ic.innerHTML = FLAME;
         txt.appendChild(strongName(e.who.name));
         txt.appendChild(document.createTextNode(T(" is on a " + e.data.days + "-day streak", " streak " + e.data.days + " hari")));
+        li.addEventListener("click", function () { openDetail(e.who.id, null); });
+      } else if (e.kind === "goal") {
+        ic.className = "ic goal"; ic.innerHTML = TARGET_ICON;
+        txt.appendChild(strongName(e.who.name));
+        txt.appendChild(document.createTextNode(T(" reached their weekly target of " + compact(e.data.goal) + " output tokens", " mencapai target mingguan " + compact(e.data.goal) + " output token")));
         li.addEventListener("click", function () { openDetail(e.who.id, null); });
       } else if (e.kind === "join") {
         ic.className = "ic join"; ic.innerHTML = ICON_JOIN;
