@@ -389,16 +389,19 @@
   .row .pos .mv svg { width: 7px; height: 7px; }
   .row .pos .mv.new { padding: 1px 5px; font-size: 9px; letter-spacing: .05em; text-transform: uppercase; }
   /* streak and badges: one aligned column of quiet figures before the total */
-  .row-stats { display: grid; grid-template-columns: 3.2em 3.2em 3.8em; gap: 6px; justify-items: end; font-variant-numeric: tabular-nums; }
+  /* fixed slots, so flames and medals line up down the list: target | streak | badges */
+  .row-stats { display: grid; grid-template-columns: 3.8em 3.2em 3.2em; gap: 6px; justify-items: end; font-variant-numeric: tabular-nums; }
+  .row-stats > * { grid-row: 1; }
+  .row-stats > :first-child { grid-column: 2; }
   .row-stats .streak { margin: 0; vertical-align: 0; font-size: 13px; color: var(--ink-3); }
   .row-stats .streak:not(.cold):not(.bd-count) { color: var(--gold); }
-  .row-stats .bd-count { grid-column: 2; }
-  .row-stats .goal { grid-column: 3; }
+  .row-stats > :nth-child(2) { grid-column: 3; }
+  .row-stats > .goal { grid-column: 1; }
   /* weekly target chip: a ring that fills, green once reached */
   .streak.goal { color: var(--ink-3); }
   .streak.goal svg { width: 12px; height: 12px; }
-  .row-stats .streak.goal { color: var(--ink-3); }
-  .streak.goal.done, .row-stats .streak.goal.done { color: var(--up); }
+  .row .row-stats .streak.goal, .who .chips .streak.goal { color: var(--ink-3); }
+  .streak.goal.done, .row .row-stats .streak.goal.done, .who .chips .streak.goal.done { color: var(--up); }
   /* rank-by switch and its one-line explanation */
   .metrics .lbl { position: relative; z-index: 1; align-self: center; padding: 0 6px 0 8px; font-size: 13px; color: var(--ink-3); white-space: nowrap; }
   .metric-note { flex-basis: 100%; margin: 0; max-width: 72ch; font-size: 13.5px; color: var(--ink-3); }
@@ -424,7 +427,7 @@
   .row .name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .row .team { font-weight: 400; color: var(--ink-3); margin-left: 8px; font-size: 14px; }
   .row .meta { display: flex; flex-wrap: wrap; column-gap: 16px; font-size: 13px; color: var(--ink-3); margin-top: 1px; }
-  .row .num { font: 500 19px/1 var(--display); text-align: right; }
+  .row .num { min-width: 3.6em; font: 500 19px/1 var(--display); text-align: right; }
   .row .track { grid-column: 3 / 6; height: 3px; border-radius: 2px; background: color-mix(in oklab, var(--rule) 70%, transparent); overflow: hidden; }
   .row .track b { display: block; height: 100%; width: var(--p); background: var(--ink-3); border-radius: 2px; }
   .row.me { background: color-mix(in oklab, var(--signal) 7%, var(--paper)); box-shadow: inset 3px 0 0 var(--signal); }
