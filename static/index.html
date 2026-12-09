@@ -629,7 +629,6 @@
   .hl-badge strong { display: block; color: var(--ink); font-weight: 600; }
   /* quote slideshow */
   .quote-card { position: relative; overflow: hidden; }
-  .quote-card h2 .sub { font-variant-numeric: tabular-nums; }
   .quotes { display: grid; margin: 0; cursor: pointer; }
   .quotes > figure { grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; transition: opacity .3s ease-in, transform .3s ease-in, visibility 0s .3s; }
   .quotes > figure.on { opacity: 1; visibility: visible; transform: none; transition: opacity .5s var(--ease-enter) .3s, transform .5s var(--ease-enter) .3s, visibility 0s; }
@@ -888,7 +887,7 @@
 <div class="rails">
   <aside class="rail rail-left" aria-label="⟦Live‖Live⟧">
     <section class="rail-card quote-card" id="quoteCard" aria-roledescription="⟦slideshow‖tayangan slide⟧">
-      <h2>⟦Words of the ancients‖Petuah para leluhur⟧<span class="sub" id="quoteNum"></span></h2>
+      <h2>⟦Words of the ancients‖Petuah para leluhur⟧</h2>
       <div class="quotes" id="quotes" title="⟦Next quote‖Quote berikutnya⟧"></div>
       <div class="quote-nav">
         <button type="button" id="quotePrev" aria-label="⟦Previous quote‖Quote sebelumnya⟧"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -2849,7 +2848,7 @@
 
 
   // ---------- quote slideshow ----------
-  // The first quote always opens; the rest are shuffled on each load.
+  // Shuffled on each load.
   var QUOTES = [
     ["A man who has not hit his Claude limit by noon has wasted his morning.", "Maximus Decimus Claudelius", "c. 2026"],
     ["What we ship in prod echoes in eternity.", "Maximus Decimus Claudelius", "before the merge"],
@@ -2874,10 +2873,8 @@
   (function () {
     var box = $("quotes"), card = $("quoteCard"), bar = $("quoteTime");
     if (!box) return;
-    var order = [0], i;
-    var rest = QUOTES.map(function (_, k) { return k; }).slice(1);
-    for (i = rest.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = rest[i]; rest[i] = rest[j]; rest[j] = t; }
-    order = order.concat(rest);
+    var order = QUOTES.map(function (_, k) { return k; }), i;
+    for (i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = order[i]; order[i] = order[j]; order[j] = t; }
     var figs = order.map(function (k, n) {
       var q = QUOTES[k], f = el("figure");
       f.setAttribute("role", "group");
@@ -2903,7 +2900,6 @@
       at = (n + figs.length) % figs.length;
       figs[at].classList.add("on");
       figs[at].removeAttribute("aria-hidden");
-      $("quoteNum").textContent = (at + 1) + " / " + figs.length;
       restart();
     }
     function restart() {
