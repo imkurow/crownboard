@@ -627,6 +627,29 @@
   .hl-badge { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: center; padding: 4px; border-radius: 10px; cursor: pointer; font-size: 13.5px; color: var(--ink-2); }
   .hl-badge:hover { background: color-mix(in oklab, var(--ink) 5%, transparent); }
   .hl-badge strong { display: block; color: var(--ink); font-weight: 600; }
+  /* quote slideshow */
+  .quote-card { position: relative; overflow: hidden; }
+  .quote-card h2 .sub { font-variant-numeric: tabular-nums; }
+  .quotes { display: grid; margin: 0; cursor: pointer; }
+  .quotes > figure { grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; transition: opacity .3s ease-in, transform .3s ease-in, visibility 0s .3s; }
+  .quotes > figure.on { opacity: 1; visibility: visible; transform: none; transition: opacity .5s var(--ease-enter) .3s, transform .5s var(--ease-enter) .3s, visibility 0s; }
+  .quotes > figure:not(.on) { transform: translateY(6px); }
+  .quotes > figure.out { transform: translateY(-4px); }
+  .quotes blockquote { position: relative; margin: 0; padding-top: 22px; font: italic 400 17px/1.45 var(--display); color: var(--ink); text-wrap: pretty; }
+  .quotes blockquote::before { content: "\201C"; position: absolute; top: -6px; left: -2px; font: 500 46px/1 var(--display); color: var(--gold); }
+  .quotes figcaption { margin-top: 12px; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+  .quotes figcaption strong { display: block; font-weight: 600; color: var(--ink); }
+  .quotes figcaption span { color: var(--ink-3); }
+  .quote-nav { display: flex; align-items: center; gap: 6px; margin-top: 14px; }
+  .quote-nav button { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 1px solid var(--rule); border-radius: 50%; background: none; color: var(--ink-2); cursor: pointer; transition: background .15s, transform .1s; }
+  .quote-nav button:hover { background: color-mix(in oklab, var(--ink) 6%, transparent); }
+  .quote-nav button:active { transform: scale(.94); }
+  .quote-nav button svg { width: 14px; height: 14px; }
+  .quote-time { flex: 1; height: 3px; margin-left: 4px; border-radius: 2px; background: color-mix(in oklab, var(--rule) 70%, transparent); overflow: hidden; }
+  .quote-time b { display: block; height: 100%; width: 100%; border-radius: 2px; background: var(--gold); transform-origin: left; transform: scaleX(0); }
+  .quote-time b.run { animation: quote-run var(--qt, 12s) linear forwards; }
+  .quote-card.paused .quote-time b { animation-play-state: paused; }
+  @keyframes quote-run { to { transform: scaleX(1); } }
   @media (min-width: 1500px) {
     .shell { grid-template-columns: minmax(0, 1fr) 980px minmax(0, 1fr); grid-template-areas: "left main right"; column-gap: 24px; }
     .rails { display: contents; }
@@ -864,6 +887,15 @@
 </div>
 <div class="rails">
   <aside class="rail rail-left" aria-label="⟦Live‖Live⟧">
+    <section class="rail-card quote-card" id="quoteCard" aria-roledescription="⟦slideshow‖tayangan slide⟧">
+      <h2>⟦Words of the ancients‖Petuah para leluhur⟧<span class="sub" id="quoteNum"></span></h2>
+      <div class="quotes" id="quotes" title="⟦Next quote‖Quote berikutnya⟧"></div>
+      <div class="quote-nav">
+        <button type="button" id="quotePrev" aria-label="⟦Previous quote‖Quote sebelumnya⟧"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" id="quoteNext" aria-label="⟦Next quote‖Quote berikutnya⟧"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <span class="quote-time" aria-hidden="true"><b id="quoteTime"></b></span>
+      </div>
+    </section>
     <section class="rail-card">
       <h2><span class="live-dot" aria-hidden="true"></span>⟦Active now‖Sedang aktif⟧<span class="sub" id="actCount"></span></h2>
       <div id="activeList"><p class="rail-empty">⟦Loading…‖Memuat…⟧</p></div>
@@ -2814,6 +2846,93 @@
   }
   setInterval(loadFeed, 5000);
   document.addEventListener("visibilitychange", loadFeed);
+
+
+  // ---------- quote slideshow ----------
+  // The first quote always opens; the rest are shuffled on each load.
+  var QUOTES = [
+    ["A man who has not hit his Claude limit by noon has wasted his morning.", "Maximus Decimus Claudelius", "c. 2926"],
+    ["What we ship in prod echoes in eternity.", "Maximus Decimus Claudelius", "before the merge"],
+    ["Are you not entertained? Then raise your weekly target.", "Maximus Decimus Claudelius", "at the Colosseum stand-up"],
+    ["Veni, vidi, vibe-coded.", "Gaius Julius Claudius Caesar", "47 BC (Before Context)"],
+    ["Rome was not built in a day. It was built in one very long session.", "Marcus Aurelius Opus", "Meditations on Output"],
+    ["Every battle is won before it is fought. Usually in plan mode.", "Sun Token", "The Art of Prompting"],
+    ["Cogito, ergo token.", "René Descartokens", "1637"],
+    ["To compact, or not to compact: that is the question.", "William Shakesprompt", "Hamlet, Act /compact"],
+    ["In the middle of every rate limit lies an opportunity to actually read the diff.", "Albert Tokenstein", "1921"],
+    ["Ask not what Claude can do for you; ask what you can paste into Claude.", "John F. Contextnedy", "1961"],
+    ["Give me six hours to ship a feature and I will spend the first four writing CLAUDE.md.", "Abraham Tokencoln", "c. 1860"],
+    ["The unexamined diff is not worth merging.", "Socrates of Opus", "399 BC"],
+    ["Hell is other people's merge conflicts.", "Jean-Paul Sartoken", "No Exit Code"],
+    ["Berakit-rakit ke hulu, berenang ke tepian. Ngoding dulu sampai limit, tidur kemudian.", "Pepatah kantor", "abad ke-21"],
+    ["Hemat pangkal kaya, cache hit pangkal juara.", "Peribahasa leaderboard", "tak lekang oleh token"],
+    ["Tak ada rotan, Sonnet pun jadi.", "Pujangga yang kena limit Opus", "c. 2025"],
+    ["Malu bertanya sesat di jalan, malu nge-prompt sesat di production.", "Peribahasa developer", "zaman deploy Jumat sore"]
+  ];
+  (function () {
+    var box = $("quotes"), card = $("quoteCard"), bar = $("quoteTime");
+    if (!box) return;
+    var order = [0], i;
+    var rest = QUOTES.map(function (_, k) { return k; }).slice(1);
+    for (i = rest.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = rest[i]; rest[i] = rest[j]; rest[j] = t; }
+    order = order.concat(rest);
+    var figs = order.map(function (k, n) {
+      var q = QUOTES[k], f = el("figure");
+      f.setAttribute("role", "group");
+      f.setAttribute("aria-roledescription", T("slide", "slide"));
+      f.setAttribute("aria-label", (n + 1) + " / " + order.length);
+      f.appendChild(el("blockquote", "", q[0]));
+      var cap = el("figcaption");
+      cap.appendChild(el("strong", "", "— " + q[1]));
+      cap.appendChild(el("span", "", q[2]));
+      f.appendChild(cap);
+      box.appendChild(f);
+      return f;
+    });
+    var at = 0, timer = null, held = false;
+    var SHOW = 12000;
+    card.style.setProperty("--qt", SHOW + "ms");
+    function show(n) {
+      var old = figs[at];
+      old.classList.remove("on");
+      old.classList.add("out");
+      old.setAttribute("aria-hidden", "true");
+      setTimeout(function () { old.classList.remove("out"); }, 320);
+      at = (n + figs.length) % figs.length;
+      figs[at].classList.add("on");
+      figs[at].removeAttribute("aria-hidden");
+      $("quoteNum").textContent = (at + 1) + " / " + figs.length;
+      restart();
+    }
+    function restart() {
+      clearTimeout(timer);
+      bar.classList.remove("run");
+      void bar.offsetWidth;
+      bar.classList.add("run");
+      if (!held) timer = setTimeout(function () { if (!document.hidden) show(at + 1); else restart(); }, SHOW);
+    }
+    function hold(on) {
+      held = on;
+      card.classList.toggle("paused", on);
+      if (on) clearTimeout(timer);
+      else {
+        // Resume with whatever time the progress line has left.
+        var left = SHOW * (1 - (new DOMMatrix(getComputedStyle(bar).transform).a || 0));
+        timer = setTimeout(function () { show(at + 1); }, Math.max(800, left));
+      }
+    }
+    figs.forEach(function (f) { f.setAttribute("aria-hidden", "true"); });
+    box.addEventListener("click", function () { show(at + 1); });
+    $("quoteNext").addEventListener("click", function () { show(at + 1); });
+    $("quotePrev").addEventListener("click", function () { show(at - 1); });
+    card.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hold(true); });
+    card.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse" && held) hold(false); });
+    card.addEventListener("focusin", function () { if (!held) hold(true); });
+    card.addEventListener("focusout", function (e) { if (!card.contains(e.relatedTarget)) hold(false); });
+    figs[0].classList.add("on");
+    at = 0;
+    show(0);
+  })();
 
   // ---------- start ----------
   if (!document.querySelector('.periods button[data-p="' + period + '"]')) period = "7d";
