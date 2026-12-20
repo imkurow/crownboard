@@ -12,6 +12,8 @@ One process, standard library only:
   GET  /api/participant   one participant's detail (?id=&period=&source=): series, models, token mix, badges
   GET  /api/badges        every badge with who holds it
   GET  /api/feed          who is active now and recent events (badges, overtakes, streaks, joins)
+  GET  /api/wrapped       one person's year in review (?id=&year=; default: the viewer, this year)
+  POST /api/snowball      throw a snowball at someone ({"to": id}); a few a day, shows up in the feed
   GET  /install.sh        installer for macOS / Linux
   GET  /install.ps1       installer for Windows PowerShell
   GET  /api/me            who is viewing (email from Cloudflare Access) + linked participant
@@ -702,6 +704,186 @@ def feed(limit=25):
     return {"now": now, "active": active, "events": events}
 
 
+# ---------------------------------------------------------------- year in review ("Wrapped")
+
+_WRAP_CACHE = {}
+_WRAP_LOCK = threading.Lock()
+WORDS_PER_TOKEN = 0.75
+WORDS_PER_NOVEL = 90_000
+
+
+def year_bounds(year):
+    start = int(datetime(year, 1, 1, tzinfo=TZ).timestamp())
+    end = int(datetime(year + 1, 1, 1, tzinfo=TZ).timestamp())
+    return start, end
+
+
+def _ranks(totals):
+    """{id: value} -> {id: rank} among those above zero (ties share a rank)."""
+    rank, last, out = 0, None, {}
+    for i, (k, v) in enumerate(sorted(((k, v) for k, v in totals.items() if v > 0), key=lambda x: -x[1]), 1):
+        if v != last:
+            rank, last = i, v
+        out[k] = rank
+    return out
+
+
+def wrapped(employee_id, year):
+    """Everything the Wrapped story needs for one person and one calendar year (in LB_TZ).
+    Shared for a minute: the numbers barely move and every slide asks once."""
+    key = (employee_id, year, lang())
+    now = time.time()
+    with _WRAP_LOCK:
+        hit = _WRAP_CACHE.get(key)
+        if hit and now - hit[0] < 60:
+            return hit[1]
+    start, end = year_bounds(year)
+    with DB_LOCK:
+        emp = DB.execute("SELECT id, name, team, created_at, avatar_ext, avatar_ver, active FROM employees WHERE id = ?",
+                         (employee_id,)).fetchone()
+        if not emp or not emp["active"]:
+            return None
+        people = {r["id"]: r for r in DB.execute("SELECT id, name, team FROM employees WHERE active = 1")}
+        out_rows = DB.execute(
+            "SELECT employee_id, hour, SUM(value) AS v FROM (" + ALL_USAGE + ") WHERE metric = 'claude_code.token.usage' "
+            "AND type = 'output' AND hour >= ? AND hour < ? GROUP BY employee_id, hour", (start, end)).fetchall()
+        mine = DB.execute(
+            "SELECT metric, type, model, SUM(value) AS v FROM (" + ALL_USAGE + ") WHERE employee_id = ? AND hour >= ? AND hour < ? "
+            "GROUP BY metric, type, model", (employee_id, start, end)).fetchall()
+        got = DB.execute("SELECT badge, earned_at FROM achievements WHERE employee_id = ? AND earned_at >= ? AND earned_at < ? "
+                         "ORDER BY earned_at", (employee_id, start, end)).fetchall()
+        balls = DB.execute(
+            "SELECT SUM(employee_id = ?) AS thrown, SUM(other_id = ?) AS hit FROM events WHERE kind = 'snowball' AND ts >= ? AND ts < ?",
+            (employee_id, employee_id, start, end)).fetchone()
+
+    year_total, month_total = defaultdict(float), defaultdict(lambda: defaultdict(float))
+    my_hours = []
+    for r in out_rows:
+        if r["employee_id"] not in people:
+            continue
+        year_total[r["employee_id"]] += r["v"]
+        month_total[datetime.fromtimestamp(r["hour"], TZ).month][r["employee_id"]] += r["v"]
+        if r["employee_id"] == employee_id:
+            my_hours.append((r["hour"], r["v"]))
+    output = year_total.get(employee_id, 0)
+    if output <= 0:
+        return None
+
+    sums = defaultdict(float)
+    models = defaultdict(float)
+    for r in mine:
+        k = (r["metric"], r["type"])
+        sums[k] += r["v"]
+        if k == ("claude_code.token.usage", "output") and r["v"] > 0:
+            models[r["model"] or "?"] += r["v"]
+    inp = sums[("claude_code.token.usage", "input")]
+    c_read = sums[("claude_code.token.usage", "cacheRead")]
+    c_make = sums[("claude_code.token.usage", "cacheCreation")]
+    prompt = inp + c_read + c_make
+
+    months, by_day, by_hour, by_wday = [0.0] * 12, defaultdict(float), [0.0] * 24, [0.0] * 7
+    for h, v in my_hours:
+        d = datetime.fromtimestamp(h, TZ)
+        months[d.month - 1] += v
+        by_day[d.date()] += v
+        by_hour[d.hour] += v
+        by_wday[d.weekday()] += v
+    days = sorted(d for d, v in by_day.items() if v > 0)
+    best = run = 0
+    prev = None
+    for d in days:
+        run = run + 1 if prev is not None and (d - prev).days == 1 else 1
+        best, prev = max(best, run), d
+    best_day = max(by_day.items(), key=lambda x: x[1])
+
+    ranks = _ranks(year_total)
+    month_ranks = []
+    for m in range(1, 13):
+        r = _ranks(month_total.get(m, {})).get(employee_id)
+        month_ranks.append(r)
+    team_totals = defaultdict(float)
+    for i, v in year_total.items():
+        team = (people[i]["team"] or "").strip()
+        if team:
+            team_totals[team] += v
+    my_team = (emp["team"] or "").strip()
+    everyone = sum(year_total.values())
+    night = sum(by_hour[h] for h in (22, 23, 0, 1, 2, 3, 4))
+    early = sum(by_hour[h] for h in (5, 6, 7, 8))
+
+    data = {
+        "year": year,
+        "id": employee_id,
+        "name": emp["name"],
+        "team": my_team,
+        "avatar": avatar_url(emp),
+        "tz": CFG["LB_TZ"],
+        "partial": datetime.now(TZ).year == year,
+        "first_day": int(datetime.combine(days[0], datetime.min.time(), TZ).timestamp()) if days else None,
+        "output": int(output),
+        "input": int(inp),
+        "cache_read": int(c_read),
+        "cache_creation": int(c_make),
+        "cache_hit": (c_read / prompt) if prompt else None,
+        "cost": round(sums[("claude_code.cost.usage", "")], 2),
+        "sessions": int(sums[("claude_code.session.count", "")]),
+        "active_seconds": int(sums[("claude_code.active_time.total", "")]),
+        "words": int(output * WORDS_PER_TOKEN),
+        "novels": round(output * WORDS_PER_TOKEN / WORDS_PER_NOVEL, 1),
+        "rank": ranks.get(employee_id),
+        "of": len(ranks),
+        "month_ranks": month_ranks,
+        "months_at_one": sum(1 for r in month_ranks if r == 1),
+        "best_month_rank": min((r for r in month_ranks if r), default=None),
+        "months": [int(v) for v in months],
+        "best_month": max(range(12), key=lambda i: months[i]),
+        "best_day": {"ts": int(datetime.combine(best_day[0], datetime.min.time(), TZ).timestamp()), "output": int(best_day[1])},
+        "by_hour": [int(v) for v in by_hour],
+        "peak_hour": max(range(24), key=lambda i: by_hour[i]),
+        "by_weekday": [int(v) for v in by_wday],
+        "fav_weekday": max(range(7), key=lambda i: by_wday[i]),
+        "night_share": night / output,
+        "early_share": early / output,
+        "weekend_share": (by_wday[5] + by_wday[6]) / output,
+        "active_days": len(days),
+        "longest_streak": best,
+        "models": [{"model": m, "output": int(v), "share": v / output} for m, v in sorted(models.items(), key=lambda x: -x[1])][:5],
+        "badges": [dict(badge_view(r["badge"], True), earned_at=r["earned_at"]) for r in got if r["badge"] in achievements.BY_ID],
+        "snowballs": {"thrown": int(balls["thrown"] or 0), "hit": int(balls["hit"] or 0)},
+        "board": {"output": int(everyone), "people": len(ranks), "share": output / everyone if everyone else 0},
+        "team_rank": _ranks(team_totals).get(my_team) if my_team else None,
+        "teams": len(team_totals),
+        "team_output": int(team_totals.get(my_team, 0)) if my_team else None,
+    }
+    with _WRAP_LOCK:
+        _WRAP_CACHE[key] = (now, data)
+    return data
+
+
+# ---------------------------------------------------------------- snowballs
+
+SNOWBALLS_PER_DAY = 10
+SNOWBALL_COOLDOWN = 8   # seconds between two throws by the same person
+
+
+def throw_snowball(thrower, target):
+    """Record a throw. Returns (ok, error message or the throws left today)."""
+    today = int(datetime.now(TZ).replace(hour=0, minute=0, second=0, microsecond=0).timestamp())
+    with DB_LOCK:
+        row = DB.execute("SELECT id FROM employees WHERE id = ? AND active = 1", (target,)).fetchone()
+        if not row:
+            return False, T("That person is not on the board.", "Orang itu tidak ada di papan.")
+        used = DB.execute("SELECT COUNT(*), MAX(ts) FROM events WHERE kind = 'snowball' AND employee_id = ? AND ts >= ?",
+                          (thrower, today)).fetchone()
+        if used[0] >= SNOWBALLS_PER_DAY:
+            return False, T("Out of snowballs for today. More snow falls tomorrow.", "Bola salju hari ini habis. Besok turun salju lagi.")
+        if used[1] and time.time() - used[1] < SNOWBALL_COOLDOWN:
+            return False, T("Still packing the next one. Try again in a few seconds.", "Lagi bikin bola berikutnya. Coba lagi beberapa detik lagi.")
+        DB.execute("INSERT INTO events(ts, kind, employee_id, other_id, data) VALUES (?,?,?,?,?)",
+                   (int(time.time()), "snowball", thrower, target, "{}"))
+    return True, SNOWBALLS_PER_DAY - used[0] - 1
+
+
 def badge_view(badge_id, done):
     """A badge in the viewer's language; a secret one nobody sees until it is unlocked."""
     v = achievements.info(badge_id, lang())
@@ -1032,7 +1214,7 @@ def me_payload(email, row, admin=False):
     return {
         "email": email,
         "admin": bool(admin),
-        "participant": {"name": row["name"], "team": row["team"], "avatar": avatar_url(row),
+        "participant": {"id": row["id"], "name": row["name"], "team": row["team"], "avatar": avatar_url(row),
                         "goal": row["goal_weekly"]} if row else None,
     }
 
@@ -1398,7 +1580,7 @@ class Handler(BaseHTTPRequestHandler):
                 # under /v1/metrics so the installers fetch it through the same Access app as telemetry
                 with open(os.path.join(STATIC, "router-sync.js"), encoding="utf-8") as fh:
                     return self.send(200, fh.read(), "text/javascript; charset=utf-8", {"Cache-Control": "no-store"})
-            if path in ("/", "/index.html", "/join", "/api/leaderboard", "/api/participant", "/api/badges", "/api/feed"):
+            if path in ("/", "/index.html", "/join", "/api/leaderboard", "/api/participant", "/api/badges", "/api/feed", "/api/wrapped"):
                 if CFG["LB_VIEW_KEY"] and "key" in qs and path in ("/", "/index.html", "/join"):
                     if hmac.compare_digest(qs["key"][0], CFG["LB_VIEW_KEY"]):
                         return self.send(302, b"", "text/plain", {
@@ -1423,6 +1605,22 @@ class Handler(BaseHTTPRequestHandler):
                     data = participant(pid, period, me["id"] if me else None, source)
                     if data is None:
                         return self.send_json(404, {"error": "not found"})
+                    return self.send_json(200, data, {"Cache-Control": "no-store"})
+                if path == "/api/wrapped":
+                    _, me = self.viewer()
+                    try:
+                        pid = int((qs.get("id") or [""])[0] or (me["id"] if me else 0))
+                        year = int((qs.get("year") or [""])[0] or datetime.now(TZ).year)
+                    except ValueError:
+                        return self.send_json(400, {"error": "id"})
+                    if not pid:
+                        return self.send_json(404, {"error": T("Link your name first.", "Hubungkan nama kamu dulu.")})
+                    if not 2000 <= year <= datetime.now(TZ).year:
+                        return self.send_json(400, {"error": "year"})
+                    data = wrapped(pid, year)
+                    if data is None:
+                        return self.send_json(404, {"error": T("No usage that year.", "Belum ada pemakaian di tahun itu.")})
+                    data = dict(data, me=bool(me and me["id"] == pid))
                     return self.send_json(200, data, {"Cache-Control": "no-store"})
                 if path == "/api/feed":
                     return self.send_json(200, feed(), {"Cache-Control": "no-store"})
@@ -1568,6 +1766,23 @@ class Handler(BaseHTTPRequestHandler):
                 DB.execute("UPDATE employees SET avatar_ext = ?, avatar_ver = ? WHERE id = ?", (ext, int(time.time() * 1000), me["id"]))
                 me = employee_by_id(me["id"])
             return self.send_json(200, me_payload(email, me, self.is_admin()))
+        if path == "/api/snowball":
+            body = self.read_body(1024)
+            try:
+                to = json.loads(body or b"{}").get("to")
+            except (ValueError, AttributeError):
+                to = None
+            if isinstance(to, bool) or not isinstance(to, int):
+                return self.send_json(400, {"error": T("Who is the snowball for?", "Bola saljunya buat siapa?")})
+            email, me = self.viewer()
+            if not me:
+                return self.send_json(403, {"error": T("Link your name first, then you can throw.", "Hubungkan nama kamu dulu, baru bisa melempar.")})
+            if to == me["id"]:
+                return self.send_json(400, {"error": T("Throwing at yourself? Bold.", "Melempar diri sendiri? Berani juga.")})
+            ok, res = throw_snowball(me["id"], to)
+            if not ok:
+                return self.send_json(429, {"error": res})
+            return self.send_json(200, {"left": res})
         return self.send(404, "not found\n", "text/plain")
 
     def do_POST(self):
@@ -1575,7 +1790,7 @@ class Handler(BaseHTTPRequestHandler):
         path = urlparse(self.path).path
         if path.startswith("/api/admin/"):
             return self.admin_post(path)
-        if path in ("/api/me/link", "/api/me/avatar", "/api/me/goal"):
+        if path in ("/api/me/link", "/api/me/avatar", "/api/me/goal", "/api/snowball"):
             try:
                 return self.api_post(path)
             except Exception as exc:
