@@ -1860,6 +1860,8 @@ class Handler(BaseHTTPRequestHandler):
             text = fh.read()
         title = CFG["LB_TITLE"] if name.startswith("install.") else html.escape(CFG["LB_TITLE"])
         text = text.replace("__LB_URL__", self.public_url()).replace("__LB_TITLE__", title).replace("__LB_LANG__", lang())
+        # the board time zone and the server clock, for the New Year countdown
+        text = text.replace("__LB_TZ__", CFG["LB_TZ"]).replace("__LB_NOW_MS__", str(int(time.time() * 1000)))
         text = localize(text)
         if name.startswith("install."):
             # Installers sit behind the Access service-token app, so whoever can download them
