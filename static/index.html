@@ -1049,7 +1049,8 @@
      hard offset shadows, and live ASCII fields (terrain behind the podium, avatars drawn in
      characters, numbers that decode). Light mode turns it into warm paper.
      ===================================================================================== */
-  .ascii-logo, .ascii-art, .ascii-bubble, .island, .av-fx, .ascii-terrain { display: none; }
+  .ascii-logo, .ascii-art, .ascii-bubble, .island, .av-fx, .ascii-terrain, .ascii-hover { display: none; }
+  :root.skin-ascii .ascii-hover { display: block; position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
   :root.skin-ascii {
     --display: "Pixelify Sans", "JetBrains Mono", ui-monospace, monospace;
     --text: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -1128,7 +1129,7 @@
   @keyframes term-blink { 50% { opacity: 0; } }
 
   /* podium */
-  :root.skin-ascii .stage { background: var(--stage); border: 1px solid var(--edge); border-bottom: 0; }
+  :root.skin-ascii .stage { background: transparent; border: 1px solid var(--edge); border-bottom: 0; }
   :root.skin-ascii .stage::before { background: none; }
   :root.skin-ascii .stage::after { background-image: radial-gradient(circle, color-mix(in srgb, var(--ink) 22%, transparent) 1px, transparent 1.4px); background-size: 16px 16px; opacity: .5; }
   :root.skin-ascii .ascii-terrain { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 62%; z-index: -1; pointer-events: none; }
@@ -2433,7 +2434,7 @@
       syncSkinBtn();
       lightsW = 0; buildLights();
       moveThumb();
-      if (next.id === "ascii") asciiOn(); else terrain.run();
+      if (next.id === "ascii") asciiOn(); else { terrain.run(); hoverField.run(); }
     }
     if (document.startViewTransition && !reduceMotion) document.startViewTransition(apply); else apply();
   });
@@ -4472,7 +4473,7 @@
     var w = av.clientWidth;
     if (!w) return;
     var big = w >= 60, hasImg = !!av.querySelector("img");
-    if (!big && !hasImg) { cv.classList.remove("ready"); return; }      // small initials stay as pixel-font text
+    if (hasImg || !big) { cv.classList.remove("ready"); return; }      // photos stay photos; small initials stay as pixel-font text
     var C = fxPalette(), cols = big ? Math.max(16, Math.round(w / (hasImg ? 5 : 4.4))) : Math.max(8, Math.round(w / 3.4));
     var g = lumGrid(av, cols), ctx = cv.getContext("2d"), i, x, y;
     if (big) {
@@ -4651,11 +4652,71 @@
     })(t0);
   }
 
+  // the page background turns to characters around the pointer, then settles back
+  var hoverField = (function () {
+    var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!fine || reduceMotion) return { run: function () {} };
+    var cv = document.createElement("canvas"), ctx = cv.getContext("2d");
+    cv.className = "ascii-hover"; cv.setAttribute("aria-hidden", "true");
+    document.body.insertBefore(cv, document.body.firstChild);
+    var CW = 10, CH = 15, R = 150, cols = 0, rows = 0, W = 0, H = 0, heat = null, glyph = null, raf = 0, mx = -1, my = -1, C = null, last = 0;
+    function size() {
+      var dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = window.innerWidth; H = window.innerHeight; cols = Math.ceil(W / CW); rows = Math.ceil(H / CH);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      heat = new Float32Array(cols * rows); glyph = new Uint8Array(cols * rows);
+      for (var i = 0; i < glyph.length; i++) glyph[i] = Math.floor(Math.random() * 256);
+    }
+    function warm(x, y) {
+      var c0 = Math.max(0, Math.floor((x - R) / CW)), c1 = Math.min(cols - 1, Math.ceil((x + R) / CW));
+      var r0 = Math.max(0, Math.floor((y - R) / CH)), r1 = Math.min(rows - 1, Math.ceil((y + R) / CH));
+      for (var r = r0; r <= r1; r++) for (var c = c0; c <= c1; c++) {
+        var dx = c * CW + CW / 2 - x, dy = r * CH + CH / 2 - y, d = Math.sqrt(dx * dx + dy * dy) / R;
+        if (d >= 1) continue;
+        var i = r * cols + c, v = (1 - d) * (1 - d) * (.75 + Math.random() * .25);
+        if (v > heat[i]) heat[i] = v;
+      }
+    }
+    function frame(t) {
+      raf = 0;
+      var dt = last ? Math.min(.05, (t - last) / 1000) : .016; last = t;
+      if (mx >= 0) warm(mx, my);
+      ctx.clearRect(0, 0, W, H);
+      ctx.font = "500 12px 'JetBrains Mono', ui-monospace, monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      var decay = Math.pow(.32, dt), alive = false;
+      for (var i = 0; i < heat.length; i++) {
+        var v = heat[i];
+        if (v < .03) { heat[i] = 0; continue; }
+        alive = true;
+        heat[i] = v * decay;
+        if (Math.random() < .08) glyph[i] = Math.floor(Math.random() * 256);
+        var k = Math.min(RAMP.length - 1, 1 + Math.floor(v * (RAMP.length - 1) + (glyph[i] % 3) - 1));
+        if (k < 1) continue;
+        ctx.globalAlpha = Math.min(1, v * 1.6);
+        ctx.fillStyle = v > .62 ? C.c1 : v > .3 ? C.c2 : C.dim;
+        ctx.fillText(RAMP[k], (i % cols) * CW + CW / 2, Math.floor(i / cols) * CH + CH / 2);
+      }
+      ctx.globalAlpha = 1;
+      if (alive || mx >= 0) raf = requestAnimationFrame(frame); else last = 0;
+    }
+    function kick() { if (!raf && asciiSkin() && !document.hidden) { C = C || fxPalette(); raf = requestAnimationFrame(frame); } }
+    var still = 0;
+    window.addEventListener("pointermove", function (e) {
+      if (!asciiSkin() || e.pointerType !== "mouse") return;
+      mx = e.clientX; my = e.clientY; kick();
+      clearTimeout(still); still = setTimeout(function () { mx = -1; }, 120);
+    }, { passive: true });
+    document.addEventListener("pointerleave", function () { mx = -1; });
+    window.addEventListener("resize", size);
+    size();
+    return { run: function () { C = fxPalette(); if (!asciiSkin()) { ctx.clearRect(0, 0, W, H); heat.fill(0); } } };
+  })();
+
   function asciiOn() {
-    decorateAvs(); repaintAvs(); terrain.run(); island.spy();
+    decorateAvs(); repaintAvs(); terrain.run(); island.spy(); hoverField.run();
     if (lastData) render(lastData, false);
   }
-  new MutationObserver(function () { if (asciiSkin()) { repaintAvs(); terrain.run(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  new MutationObserver(function () { if (asciiSkin()) { repaintAvs(); terrain.run(); } hoverField.run(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", function () { if (asciiSkin()) { repaintAvs(); terrain.run(); } });
   if (asciiSkin()) { asciiBoot(); decorateAvs(); }
 
