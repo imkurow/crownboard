@@ -1132,7 +1132,16 @@
   :root.skin-ascii .stage { background: transparent; border: 1px solid var(--edge); border-bottom: 0; }
   :root.skin-ascii .stage::before { background: none; }
   :root.skin-ascii .stage::after { background-image: radial-gradient(circle, color-mix(in srgb, var(--ink) 22%, transparent) 1px, transparent 1.4px); background-size: 16px 16px; opacity: .5; }
-  :root.skin-ascii .ascii-terrain { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 62%; z-index: -1; pointer-events: none; }
+  :root.skin-ascii .ascii-terrain { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.55), #000 45%); mask-image: linear-gradient(to bottom, rgba(0,0,0,.55), #000 45%); }
+  .scene-tag { display: none; }
+  :root.skin-ascii .seat { text-shadow: 0 0 3px var(--fog), 0 0 8px var(--fog), 0 0 14px var(--fog); }
+  :root.skin-ascii .scene-tag { display: inline-flex; align-items: center; gap: 8px; position: absolute; top: 12px; right: 12px; z-index: 3; height: 26px; padding: 0 6px 0 4px;
+    font: 600 10px/1 var(--text); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); background: var(--panel); border: 1px solid var(--edge); box-shadow: 3px 3px 0 var(--hard); cursor: pointer; }
+  :root.skin-ascii .scene-tag .ix { background: var(--coral); color: var(--on-coral); padding: 4px 5px; font-variant-numeric: tabular-nums; }
+  :root.skin-ascii .scene-tag .nx { color: var(--coral); font-size: 14px; }
+  :root.skin-ascii .scene-tag:hover { border-color: var(--coral); }
+  :root.skin-ascii .scene-tag:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--hard); }
   :root.skin-ascii .ring { background: none; border: 1px solid var(--edge); padding: 4px; }
   :root.skin-ascii .seat[data-pos="1"] .ring { border: 2px solid var(--coral); box-shadow: 5px 5px 0 var(--coral); }
   :root.skin-ascii .seat[data-pos="2"] .ring, :root.skin-ascii .seat[data-pos="3"] .ring { box-shadow: 4px 4px 0 var(--hard); }
@@ -1291,7 +1300,7 @@
     :root.skin-ascii .me-chip { font-size: 11px; }
     :root.skin-ascii .island { display: none; }
     :root.skin-ascii .ascii-bubble { display: none; }
-    :root.skin-ascii .ascii-terrain { height: 40%; }
+    :root.skin-ascii .scene-tag { top: 8px; right: 8px; height: 22px; font-size: 9px; }
     :root.skin-ascii .row .num { font-size: 17px; }
     :root.skin-ascii .row .meta { font-size: 11px; column-gap: 10px; }
   }
@@ -4420,8 +4429,10 @@
     var start = performance.now() + (delay || 0), dur = 360 + text.length * 50, last = 0;
     function same(i) { return text[i] === " " || (prev.length === text.length && prev[i] === text[i]); }
     function noisy(k) { var out = ""; for (var i = 0; i < text.length; i++) out += same(i) || i / text.length < k ? text[i] : GLYPHS[Math.floor(Math.random() * GLYPHS.length)]; return out; }
+    var sid = node._sid = (node._sid || 0) + 1;
     node.textContent = noisy(0);
     (function step(t) {
+      if (node._sid !== sid) return;
       if (t > start + dur + 1500) { node.textContent = text; return; }
       if (t < start) { requestAnimationFrame(step); return; }
       if (t - last > 45) {
@@ -4529,53 +4540,239 @@
     });
   }, 140);
 
-  // terrain of characters behind the podium: cream at the ridge, amber, then coral deep down
+  // scenes of characters behind the podium: a new one every 18 seconds, dissolving glyph by glyph;
+  // the tag in the corner names the scene and skips to the next
   var terrain = (function () {
-    var stage = $("stage"), cv = document.createElement("canvas"), ctx = cv.getContext("2d"), W = 0, H = 0, cols = 0, rows = 0, CW = 8, CH = 12, C = null, on = false, timer = 0;
+    var stage = $("stage"), cv = document.createElement("canvas"), ctx = cv.getContext("2d");
+    var W = 0, H = 0, cols = 0, rows = 0, CW = 8, CH = 12, C = null, on = false, timer = 0, dark = true;
     cv.className = "ascii-terrain"; cv.setAttribute("aria-hidden", "true");
     stage.insertBefore(cv, stage.firstChild);
+    var tag = el("button", "scene-tag"); tag.type = "button";
+    tag.innerHTML = '<span class="ix"></span><span class="nm"></span><span class="nx" aria-hidden="true">&rsaquo;</span>';
+    stage.appendChild(tag);
+    var A = null, B = null, seed = null, foc = [], ptr = null;
+    function grid() { return { v: new Float32Array(cols * rows), t: new Uint8Array(cols * rows), c: new Uint8Array(cols * rows) }; }
     function size() {
-      var r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+      var r = stage.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
       if (!r.width) return false;
       W = r.width; H = r.height; cols = Math.ceil(W / CW); rows = Math.ceil(H / CH);
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      A = grid(); B = grid(); seed = new Float32Array(cols * rows);
+      for (var i = 0; i < seed.length; i++) seed[i] = Math.random();
+      focus(); parts = {};
       return true;
     }
+    function focus() {
+      var sr = stage.getBoundingClientRect();
+      foc = [1, 2, 3].map(function (p, i) {
+        var n = stage.querySelector('.seat[data-pos="' + p + '"] .ring');
+        if (!n) return { x: W * [.5, .2, .8][i], y: H * [.3, .42, .44][i] };
+        var r = n.getBoundingClientRect();
+        return { x: r.left - sr.left + r.width / 2, y: r.top - sr.top + r.height / 2 };
+      });
+    }
     function noise(x, y, f) { var h = Math.imul(x * 374761393 + y * 668265263 + f * 2147483647, 1274126177); h ^= h >>> 13; return ((h >>> 0) % 1000) / 1000; }
+    function frac(x) { return x - Math.floor(x); }
+    var DIR = "-\\|/-\\|/";
+    function dirChar(dx, dy) { var a = Math.atan2(dy, dx); return DIR.charCodeAt(((Math.round(a / (Math.PI / 4)) % 8) + 8) % 8); }
+
+    // each scene fills g: v = strength 0..1, t = tone (0 dim, 1 ink, 2 amber, 3 coral), c = a fixed char (0 = by strength)
+    var parts = {};
+    var SCENES = [
+      { id: "ridge", en: "Ridgeline", idn: "Punggung bukit", f: function (g, s, fr) {
+        for (var x = 0; x < cols; x++) {
+          var u = x / cols;
+          var far = .62 + .1 * Math.sin(u * 3.1 + s * .05) + .05 * Math.sin(u * 9.7 + 1 + s * .09);
+          var near = .36 + .14 * Math.sin(u * 4.3 - s * .08 + 2) + .07 * Math.sin(u * 12.9 + s * .15) + .025 * Math.sin(u * 31 + s * .6);
+          for (var y = 0; y < rows; y++) {
+            var i = y * cols + x, hgt = 1 - y / rows, n = noise(x, y, fr);
+            if (hgt < near) { var d = (near - hgt) * rows; g.v[i] = Math.min(1, .3 + d * .07 + n * .15); g.t[i] = d < 1.2 ? 1 : d < 5 ? 2 : 3; }
+            else if (hgt < far) { var d2 = (far - hgt) * rows; g.v[i] = d2 < 1 ? .45 : .14 + n * .12; g.t[i] = d2 < 1 ? 2 : 0; }
+            else if (noise(x, y, fr >> 3) < .007) { g.v[i] = .2; g.t[i] = 1; g.c[i] = n < .5 ? 46 : 42; }
+          }
+        }
+      } },
+      { id: "sunset", en: "Sunset grid", idn: "Senja", f: function (g, s) {
+        var cx = foc[0].x, hy = H * .66, R = H * .3;
+        for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
+          var i = y * cols + x, px = x * CW + 4, py = y * CH + 6, dx = px - cx, dy = py - hy;
+          if (dy < 0) {
+            var r = Math.sqrt(dx * dx + dy * dy);
+            if (r < R) {
+              var band = -dy / R, gap = frac(band * 9 + s * .25);
+              if (gap > band * .55 + .08) { g.v[i] = .28 + .3 * band; g.t[i] = band > .55 ? 2 : 3; }
+            } else if (r < R * 2.3) {
+              var a = Math.atan2(dy, dx), ray = Math.cos(a * 18 + s * .15);
+              if (ray > .9) { g.v[i] = .3 * (1 - (r - R) / (R * 1.3)); g.t[i] = 0; g.c[i] = dirChar(dx, dy); }
+            } else if (noise(x, y, 3) < .006) { g.v[i] = .2; g.t[i] = 1; g.c[i] = 46; }
+          } else {
+            var depth = 1 / (dy / H + .02), line = frac(depth * .35 - s * .6);
+            var xw = dx / (dy + 8) * 1.4, vline = Math.abs(frac(xw) - .5);
+            if (line < .1 || vline > .44) { g.v[i] = Math.min(.8, .2 + dy / H * 1.4); g.t[i] = 3; g.c[i] = line < .1 ? 95 : Math.abs(xw) < .6 ? 124 : dx < 0 ? 47 : 92; }
+          }
+        }
+      } },
+      { id: "ripple", en: "Ripples", idn: "Riak", f: function (g, s) {
+        var src = foc.map(function (p, k) { return { x: p.x, y: p.y, w: k ? .55 : 1 }; });
+        if (ptr) src.push({ x: ptr.x, y: ptr.y, w: .9 });
+        for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
+          var i = y * cols + x, px = x * CW + 4, py = y * CH + 6, sum = 0, hits = 0;
+          for (var k = 0; k < src.length; k++) {
+            var dx = px - src[k].x, dy = (py - src[k].y) * 1.25, r = Math.sqrt(dx * dx + dy * dy) / H;
+            if (r < .09) continue;
+            var ph = frac(r * 9 - s * .45 - k * .17), fade = src[k].w / (1 + r * 2.2);
+            if (ph < .07) { sum += fade; hits++; }
+            else if (ph < .2 && noise(x, y, 9) < .12) sum += fade * .25;
+          }
+          if (sum > .08) { g.v[i] = Math.min(1, .2 + sum * .7); g.t[i] = hits > 1 ? 3 : hits ? (sum > .5 ? 2 : 1) : 0; if (hits === 1) g.c[i] = sum > .5 ? 111 : 46; }
+        }
+      } },
+      { id: "topo", en: "Contours", idn: "Kontur", f: function (g, s) {
+        function h(u, w) { return Math.sin(u * 3 + s * .09) * Math.cos(w * 2.4 - s * .06) + .55 * Math.sin((u + w) * 5.2 + s * .12) + .3 * Math.sin(u * 9 - w * 6 + s * .18); }
+        var a = W / H;
+        for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
+          var i = y * cols + x, u = x / cols * a, w = y / rows, v = h(u, w) * 4, f = frac(v);
+          if (f < .16) {
+            var e = .01, gx = h(u + e, w) - h(u - e, w), gy = h(u, w + e) - h(u, w - e);
+            var lvl = Math.floor(v);
+            g.v[i] = .5; g.t[i] = lvl >= 2 ? 3 : lvl >= 0 ? 2 : 0; g.c[i] = dirChar(-gy * a / cols * rows, gx);
+            if (lvl >= 3 && noise(x, y, 1) < .3) g.c[i] = 43;
+          }
+        }
+      } },
+      { id: "warp", en: "Warp", idn: "Warp", f: function (g, s, fr, dt) {
+        var P = parts.warp;
+        if (!P) { P = parts.warp = []; for (var k = 0; k < 520; k++) P.push({ a: Math.random() * 6.283, z: Math.random() }); }
+        var cx = foc[0].x, cy = foc[0].y, M = Math.max(W, H) * .5;
+        for (var k = 0; k < P.length; k++) {
+          var p = P[k];
+          p.z -= dt * (.22 + (1 - p.z) * .25);
+          if (p.z <= .02) { p.z = 1; p.a = Math.random() * 6.283; }
+          var r = M * .06 / p.z, ca = Math.cos(p.a), sa = Math.sin(p.a), near = 1 - p.z;
+          var len = 1 + Math.floor(near * 8);
+          for (var j = 0; j < len; j++) {
+            var rr = r - j * CW * 1.2, px = cx + ca * rr, py = cy + sa * rr * .8;
+            var x = Math.floor(px / CW), y = Math.floor(py / CH);
+            if (x < 0 || y < 0 || x >= cols || y >= rows || rr < 0) continue;
+            var i = y * cols + x, v = (near * .9 + .1) * (1 - j / (len + 1));
+            if (v > g.v[i]) { g.v[i] = v; g.t[i] = near > .75 ? 3 : near > .5 ? 2 : near > .25 ? 1 : 0; g.c[i] = j || near < .3 ? (near < .3 ? 46 : dirChar(ca, sa)) : 42; }
+          }
+        }
+      } },
+      { id: "rain", en: "Token rain", idn: "Hujan token", f: function (g, s, fr, dt) {
+        var P = parts.rain, GL = "01{}<>/=+*#$%&TOKENS";
+        if (!P) { P = parts.rain = []; for (var x = 0; x < cols; x++) if (Math.random() < .42) P.push({ x: x, y: Math.random() * rows * 1.5 - rows * .5, v: 6 + Math.random() * 14, l: 5 + Math.floor(Math.random() * 14) }); }
+        for (var k = 0; k < P.length; k++) {
+          var d = P[k];
+          d.y += d.v * dt;
+          if (d.y - d.l > rows) { d.y = -Math.random() * 10; d.v = 6 + Math.random() * 14; }
+          for (var j = 0; j < d.l; j++) {
+            var y = Math.floor(d.y) - j;
+            if (y < 0 || y >= rows) continue;
+            var i = y * cols + d.x, q = 1 - j / d.l;
+            g.v[i] = .2 + q * .8; g.t[i] = j === 0 ? 1 : q > .6 ? 2 : q > .3 ? 3 : 0;
+            g.c[i] = GL.charCodeAt(Math.floor(noise(d.x, y, j === 0 ? fr : fr >> 2) * GL.length));
+          }
+        }
+      } },
+      { id: "vortex", en: "Vortex", idn: "Pusaran", f: function (g, s) {
+        var cx = foc[0].x, cy = foc[0].y;
+        for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
+          var i = y * cols + x, dx = x * CW + 4 - cx, dy = (y * CH + 6 - cy) * 1.15, r = Math.sqrt(dx * dx + dy * dy) / H + .001;
+          if (r < .1) continue;
+          var a = Math.atan2(dy, dx), v = Math.sin(a * 4 + Math.log(r) * 7 - s * 1.1);
+          if (v > .45) { var fade = Math.min(1, (r - .1) * 4) * (1 - Math.min(.7, r * .5)); g.v[i] = (v - .3) * fade; g.t[i] = v > .85 ? 3 : v > .65 ? 2 : 0; }
+        }
+      } },
+      { id: "pines", en: "Pine forest", idn: "Hutan pinus", festive: true, f: function (g, s, fr, dt) {
+        var P = parts.pines;
+        if (!P) {
+          P = parts.pines = { trees: [], snow: [] };
+          for (var k = 0; k < 2; k++) for (var x = 0; x < cols; x += 9 + Math.floor(Math.random() * 10)) P.trees.push({ x: x + Math.random() * 6, h: (k ? .38 : .24) + Math.random() * .16, far: !k });
+          for (var k2 = 0; k2 < 140; k2++) P.snow.push({ x: Math.random() * cols, y: Math.random() * rows, v: 1.5 + Math.random() * 3 });
+        }
+        var ground = rows - 3;
+        for (var t = 0; t < P.trees.length; t++) {
+          var tr = P.trees[t], top = Math.floor(ground - tr.h * rows);
+          for (var y = top; y < ground; y++) {
+            var half = (y - top) * .55 + .5, zig = (y - top) % 4 === 3 ? -1 : 0;
+            for (var x = Math.floor(tr.x - half - zig); x <= Math.ceil(tr.x + half + zig); x++) {
+              if (x < 0 || x >= cols || y < 0) continue;
+              var i = y * cols + x, edge = Math.abs(x - tr.x) > half - 1;
+              if (tr.far && g.v[i] > .3) continue;
+              g.v[i] = tr.far ? .22 : .38; g.t[i] = tr.far ? 0 : edge ? 2 : 3;
+              g.c[i] = y === top ? 42 : edge ? (x < tr.x ? 47 : 92) : (noise(x, y, 5) < .2 ? 111 : 0);
+            }
+          }
+          for (var y2 = ground; y2 < ground + 2 && y2 < rows; y2++) { var it = y2 * cols + Math.round(tr.x); if (y2 >= 0) { g.v[it] = .6; g.t[it] = 2; g.c[it] = 124; } }
+        }
+        for (var y3 = Math.max(0, ground); y3 < rows; y3++) for (var x3 = 0; x3 < cols; x3++) { var ig = y3 * cols + x3; if (!g.c[ig]) { g.v[ig] = .3 + noise(x3, y3, 2) * .3; g.t[ig] = 1; } }
+        for (var k3 = 0; k3 < P.snow.length; k3++) {
+          var f = P.snow[k3];
+          f.y += f.v * dt; f.x += Math.sin(s + k3) * dt * .8;
+          if (f.y >= ground) { f.y = 0; f.x = Math.random() * cols; }
+          var xs = Math.floor(f.x), ys = Math.floor(f.y);
+          if (xs >= 0 && xs < cols) { var is = ys * cols + xs; g.v[is] = .7; g.t[is] = 1; g.c[is] = f.v > 3 ? 42 : 46; }
+        }
+      } }
+    ];
+    function list() { return SCENES.filter(function (sc) { return !sc.festive || festive(); }); }
+    var cur = Math.floor(Math.random() * 7), prev = -1, since = 0, mix = 1, MIXT = 1.3, HOLD = 18, last = 0;
+    function label() {
+      var L = list(), sc = L[cur % L.length];
+      tag.querySelector(".ix").textContent = pad(cur % L.length + 1) + "/" + pad(L.length);
+      var nm = tag.querySelector(".nm"), txt = T(sc.en, sc.idn);
+      if (asciiSkin()) scramble(nm, txt, 0); else nm.textContent = txt;
+      tag.setAttribute("aria-label", T("Background scene: " + sc.en + ". Next scene", "Latar: " + sc.idn + ". Ganti latar"));
+    }
+    function next() { var L = list(); prev = cur % L.length; cur = (cur % L.length + 1) % L.length; mix = 0; since = 0; label(); try { localStorage.setItem("lb_scene", L[cur].id); } catch (e) {} if (reduceMotion || !timer) tick(); }
+    tag.addEventListener("click", next);
+    try { var saved = localStorage.getItem("lb_scene"); list().forEach(function (sc, i) { if (sc.id === saved) cur = i; }); } catch (e) {}
+    function fill(g, sc, s, fr, dt) { g.v.fill(0); g.t.fill(0); g.c.fill(0); sc.f(g, s, fr, dt); }
     function draw(t) {
       if (!W && !size()) return;
       if (!C) C = fxPalette();
-      var s = t / 1000, frame = Math.floor(s * 5), dark = cssv("--hard") === "#000";
+      var s = t / 1000, fr = Math.floor(s * 6), dt = last ? Math.min(.2, s - last) : .09; last = s;
+      var L = list(); cur %= L.length;
+      since += dt;
+      if (since > HOLD && !reduceMotion) next();
+      fill(A, L[cur], s, fr, dt);
+      var mixing = mix < 1 && prev >= 0 && prev < L.length;
+      if (mixing) { mix = Math.min(1, mix + dt / MIXT); fill(B, L[prev], s, fr, dt); }
       ctx.clearRect(0, 0, W, H);
       ctx.font = "500 11px 'JetBrains Mono', ui-monospace, monospace"; ctx.textBaseline = "top";
-      ctx.globalAlpha = dark ? .62 : .5;
-      for (var x = 0; x < cols; x++) {
-        var u = x / cols;
-        var h = .46 + .2 * Math.sin(u * 5.3 + s * .22) + .1 * Math.sin(u * 13.1 - s * .37 + 1.3) + .05 * Math.sin(u * 29.7 + s * .8);
-        var top = rows * (1 - h);
-        for (var y = Math.max(0, Math.floor(top)); y < rows; y++) {
-          var d = y - top, n = noise(x, y, frame);
-          if (d < 0) continue;
-          var k = d < 1 ? 2 + Math.floor(n * 2) : Math.min(RAMP.length - 1, 3 + Math.floor(d * .7 + n * 2));
-          if (n < .05) continue;
-          ctx.fillStyle = d < 1.4 ? C.c3 : d < 4.5 ? C.c2 : C.c1;
-          ctx.fillText(RAMP[k], x * CW, y * CH);
+      ctx.globalAlpha = dark ? .6 : .55;
+      var tones = [C.dim, C.c3, C.c2, C.c1];
+      for (var tone = 0; tone < 5; tone++) {
+        ctx.fillStyle = tone === 4 ? C.c1 : tones[tone];
+        for (var i = 0; i < A.v.length; i++) {
+          var g = A, sd = seed[i];
+          if (mixing) {
+            if (Math.abs(sd - mix) < .05) { if (tone === 4) ctx.fillText(GLYPHS[(i + fr) % GLYPHS.length], (i % cols) * CW, Math.floor(i / cols) * CH); continue; }
+            if (sd > mix) g = B;
+          }
+          if (tone === 4) continue;
+          var v = g.v[i];
+          if (v < .06 || g.t[i] !== tone) continue;
+          var ch = g.c[i] ? String.fromCharCode(g.c[i]) : RAMP[Math.max(1, Math.min(RAMP.length - 1, Math.round(v * (RAMP.length - 1) + (sd - .5) * 1.4)))];
+          ctx.fillText(ch, (i % cols) * CW, Math.floor(i / cols) * CH);
         }
-        if (noise(x, 7, frame >> 2) < .012) { ctx.fillStyle = C.dim; ctx.fillText(".", x * CW, Math.floor(noise(x, 3, 1) * Math.max(1, top - 2)) * CH); }
       }
       ctx.globalAlpha = 1;
     }
     function tick() { draw(performance.now()); }
     function run() {
-      var want = asciiSkin() && !document.hidden && on;
       clearInterval(timer); timer = 0;
       if (!asciiSkin()) return;
-      C = fxPalette(); W = 0; size(); tick();
-      if (want && !reduceMotion) timer = setInterval(tick, 90);
+      C = fxPalette(); dark = cssv("--hard") === "#000"; W = 0; last = 0; size(); label(); tick();
+      if (asciiSkin() && !document.hidden && on && !reduceMotion) timer = setInterval(tick, 85);
     }
+    stage.addEventListener("pointermove", function (e) { var r = stage.getBoundingClientRect(); ptr = { x: e.clientX - r.left, y: e.clientY - r.top }; }, { passive: true });
+    stage.addEventListener("pointerleave", function () { ptr = null; });
     if (window.IntersectionObserver) new IntersectionObserver(function (es) { on = es[0].isIntersecting; run(); }).observe(stage); else on = true;
     document.addEventListener("visibilitychange", run);
     window.addEventListener("resize", function () { if (asciiSkin()) { W = 0; tick(); } });
+    new MutationObserver(function () { if (asciiSkin() && W) focus(); }).observe($("podium"), { childList: true });
     return { run: run };
   })();
 
