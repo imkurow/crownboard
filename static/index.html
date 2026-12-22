@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Hanken+Grotesk:wght@400;500;600&display=swap">
-<script>try{if(localStorage.getItem("lb_skin")==="ascii"){document.documentElement.classList.add("skin-ascii");document.write('<link rel="stylesheet" id="monoFont" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Pixelify+Sans:wght@500;700&display=swap">');}}catch(e){}</script>
+<script>try{var sk=localStorage.getItem("lb_skin");if(sk==="ascii"){document.documentElement.classList.add("skin-ascii");document.write('<link rel="stylesheet" id="monoFont" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Pixelify+Sans:wght@500;700&display=swap">');}else if(sk==="sirocco"){document.documentElement.classList.add("skin-sirocco");document.write('<link rel="stylesheet" id="siroFont" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Barlow:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,400&display=swap">');}}catch(e){}</script>
 <script>try{var t=localStorage.getItem("lb_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var sn=localStorage.getItem("lb_snow");if(sn==="off"||(sn!=="on"&&matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.classList.add("no-snow");}catch(e){}</script>
 <style>
   :root {
@@ -1305,6 +1305,292 @@
     :root.skin-ascii .row .meta { font-size: 11px; column-gap: 10px; }
   }
   @media (prefers-reduced-motion: reduce) { .island .clk b, :root.skin-ascii .live-dot, .ascii-bubble::after { animation: none; } }
+
+  /* ---------- filters: period stays a segmented row; source and rank-by fold into two small menus ---------- */
+  .pickers { display: flex; gap: 8px; margin-left: auto; }
+  .picker { position: relative; }
+  .picker:has(> .picker-menu[hidden]) { display: none; }
+  .picker-btn {
+    display: inline-flex; align-items: center; gap: 8px; height: 42px; box-sizing: border-box; padding: 0 12px 0 14px;
+    background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; cursor: pointer; font-size: 14px; white-space: nowrap; color: var(--ink);
+    transition: border-color .15s;
+  }
+  .picker-btn .k { color: var(--ink-3); }
+  .picker-btn .v { font-weight: 600; }
+  .picker-btn svg { width: 14px; height: 14px; color: var(--ink-3); transition: transform .18s; }
+  .picker.open .picker-btn svg { transform: rotate(180deg); }
+  .picker-btn:hover, .picker.open .picker-btn { border-color: var(--ink-3); }
+  .periods.picker-menu {
+    position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; flex-direction: column; align-items: stretch; gap: 2px;
+    min-width: 200px; padding: 6px; box-shadow: 0 14px 34px rgba(0, 0, 0, .16); overflow: visible;
+  }
+  .picker:not(.open) .picker-menu { display: none; }
+  .picker-menu .thumb, .picker-menu .lbl { display: none; }
+  .periods.picker-menu button { display: flex; align-items: center; text-align: left; padding: 9px 12px; color: var(--ink-2); white-space: nowrap; }
+  .periods.picker-menu button:hover { background: color-mix(in oklab, var(--ink) 6%, transparent); color: var(--ink); }
+  .periods.picker-menu button[aria-pressed="true"] { background: var(--ink); color: var(--fog); }
+  .periods.picker-menu button[aria-pressed="true"]::after { content: "\2713"; margin-left: auto; padding-left: 18px; }
+  @media (max-width: 640px) {
+    .pickers { margin-left: 0; }
+    .picker { flex: 1; min-width: 0; }
+    .picker-btn { width: 100%; justify-content: space-between; }
+    .picker-btn .v { margin-right: auto; overflow: hidden; text-overflow: ellipsis; }
+    .periods.picker-menu { left: 0; right: auto; width: auto; min-width: 100%; }
+    .picker:last-child .periods.picker-menu { left: auto; right: 0; }
+  }
+
+  /* =====================================================================================
+     SIROCCO skin: a brutalist desert of our own. Bone, sand and black; weathered slabs
+     in the haze, a dark disc behind the champion, basalt monoliths numbered I, II, III, fog
+     that rolls in from the horizon, and a storm now and then.
+     ===================================================================================== */
+  .siro-gl, .siro-sky, .siro-title, .siro-eyebrow, .siro-intro, .music-btn { display: none; }
+  :root.skin-sirocco {
+    --display: "Marcellus", "Barlow", system-ui, sans-serif;
+    --text: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --stage: transparent; --glow: transparent; --night: 0;
+    --ember: #DCC9A4; --sand: #A8977A; --oasis: #F1E6D0; --on-ember: #14110E;
+    --fog: #0B0A09; --paper: #1A1714; --panel: #141210; --ink: #EFE8DB; --ink-2: #BDB3A2; --ink-3: #8D8475; --rule: rgba(239, 232, 219, .1); --edge: rgba(239, 232, 219, .2);
+    --signal: #DCC9A4; --gold: #A8977A; --up: #8FCB7A; --down: #EE6A45; --err: #EE6A45;
+    --silver: #BDB09C; --bronze: #D08A4A; --shadow: rgba(0, 0, 0, .5);
+    --glass: rgba(15, 13, 11, .66); --glass-2: rgba(15, 13, 11, .45);
+    color-scheme: dark;
+  }
+  :root.skin-sirocco[data-theme="dark"] {
+    --ember: #DCC9A4; --sand: #A8977A; --oasis: #F1E6D0; --on-ember: #14110E;
+    --fog: #0B0A09; --paper: #1A1714; --panel: #141210; --ink: #EFE8DB; --ink-2: #BDB3A2; --ink-3: #8D8475; --rule: rgba(239, 232, 219, .1); --edge: rgba(239, 232, 219, .2);
+    --signal: #DCC9A4; --gold: #A8977A; --up: #8FCB7A; --down: #EE6A45; --err: #EE6A45;
+    --silver: #BDB09C; --bronze: #D08A4A; --shadow: rgba(0, 0, 0, .5);
+    --glass: rgba(15, 13, 11, .66); --glass-2: rgba(15, 13, 11, .45);
+    color-scheme: dark; --night: 1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root.skin-sirocco:not([data-theme="light"]) {
+      --ember: #DCC9A4; --sand: #A8977A; --oasis: #F1E6D0; --on-ember: #14110E;
+      --fog: #0B0A09; --paper: #1A1714; --panel: #141210; --ink: #EFE8DB; --ink-2: #BDB3A2; --ink-3: #8D8475; --rule: rgba(239, 232, 219, .1); --edge: rgba(239, 232, 219, .2);
+      --signal: #DCC9A4; --gold: #A8977A; --up: #8FCB7A; --down: #EE6A45; --err: #EE6A45;
+      --silver: #BDB09C; --bronze: #D08A4A; --shadow: rgba(0, 0, 0, .5);
+      --glass: rgba(15, 13, 11, .66); --glass-2: rgba(15, 13, 11, .45);
+      color-scheme: dark; --night: 1;
+    }
+  }
+  :root.skin-sirocco body { font-family: var(--text); background: var(--fog); }
+  :root.skin-sirocco :is(.siro-gl, .siro-sky) { display: block; position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+  :root.skin-sirocco ::selection { background: var(--ember); color: var(--on-ember); }
+  :root.skin-sirocco :focus-visible { outline: 1px solid var(--ember); outline-offset: 3px; }
+  /* the holiday dressing does not belong in the desert */
+  :root.skin-sirocco :is(.lights, .snow-fall, .snowcap, .orn.wreath, .orn.crown, .orn.santa, .spark, .ascii-art, .ascii-bubble) { display: none !important; }
+
+  /* header: an eyebrow, then the title set wide */
+  :root.skin-sirocco .siro-eyebrow {
+    display: flex; align-items: center; gap: 14px; margin: 0 0 14px;
+    font: 600 11px/1 var(--text); letter-spacing: .42em; text-transform: uppercase; color: var(--ember);
+  }
+  :root.skin-sirocco .siro-eyebrow::after { content: ""; flex: 0 1 120px; height: 1px; background: linear-gradient(90deg, var(--ember), transparent); }
+  :root.skin-sirocco .top h1 {
+    font: 700 clamp(30px, 5.4vw, 60px)/1.05 var(--display); letter-spacing: .05em; text-transform: uppercase; max-width: none;
+    margin-right: 0; text-shadow: 0 2px 24px color-mix(in srgb, var(--ember) 30%, transparent);
+  }
+  :root.skin-sirocco .brand-mark { width: .62em; height: .62em; margin-right: .45em; vertical-align: .04em; }
+  :root.skin-sirocco .brand-mark path, :root.skin-sirocco .brand-mark rect { fill: var(--sand); }
+  :root.skin-sirocco .brand-mark .lead { fill: var(--ember); }
+  :root.skin-sirocco .top { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  :root.skin-sirocco .top .tools { order: -1; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+  :root.skin-sirocco .lede { font-size: 17px; max-width: 60ch; color: var(--ink-2); }
+  :root.skin-sirocco .lede strong { color: var(--ember); font-weight: 600; }
+  :root.skin-sirocco :is(.me-chip, .theme-btn, .picker-btn) {
+    background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border: 1px solid var(--edge); border-radius: 2px; color: var(--ink); box-shadow: none;
+  }
+  :root.skin-sirocco :is(.me-chip, .theme-btn, .picker-btn):hover { border-color: var(--ember); }
+  :root.skin-sirocco .me-chip { font: 600 12px/1 var(--text); letter-spacing: .16em; text-transform: uppercase; }
+  :root.skin-sirocco .wrapped-btn { background: var(--ember); border-color: var(--ember); color: var(--on-ember); }
+  :root.skin-sirocco .wrapped-btn svg { color: inherit; }
+  :root.skin-sirocco .music-btn { display: inline-flex; align-items: center; justify-content: center; }
+  :root.skin-sirocco .music-btn[aria-pressed="true"] { color: var(--ember); border-color: var(--ember); }
+  .music-btn .eq { display: none; }
+  .music-btn[aria-pressed="true"] .note { display: none; }
+  .music-btn[aria-pressed="true"] .eq { display: block; }
+  .music-btn .eq rect { animation: siro-eq 1s ease-in-out infinite alternate; transform-origin: 50% 100%; transform-box: fill-box; }
+  .music-btn .eq rect:nth-child(2) { animation-delay: -.4s; } .music-btn .eq rect:nth-child(3) { animation-delay: -.7s; }
+  @keyframes siro-eq { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
+  :root.skin-sirocco .skin-btn { font: 700 15px/1 var(--text); }
+  :root.skin-sirocco .periods { background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--edge); border-radius: 2px; }
+  :root.skin-sirocco .periods button { font: 600 12px/1.2 var(--text); letter-spacing: .16em; text-transform: uppercase; border-radius: 1px; }
+  :root.skin-sirocco .periods button[aria-pressed="true"] { color: var(--on-ember); }
+  :root.skin-sirocco .periods .thumb { background: var(--ember); border-radius: 1px; }
+  :root.skin-sirocco .picker-btn { font: 500 13px/1 var(--text); letter-spacing: .1em; text-transform: uppercase; }
+  :root.skin-sirocco .picker-btn .v { color: var(--ember); }
+  :root.skin-sirocco .periods.picker-menu { background: var(--paper); }
+  :root.skin-sirocco .periods.picker-menu button[aria-pressed="true"] { background: var(--ember); color: var(--on-ember); }
+  :root.skin-sirocco .metric-note { color: var(--ink-2); }
+  :root.skin-sirocco .ny-pill { background: var(--glass); border: 1px solid var(--edge); border-radius: 2px; }
+
+  /* podium: open desert, sandstone monoliths */
+  :root.skin-sirocco .stage { background: transparent; border: 0; border-radius: 0; overflow: visible; }
+  :root.skin-sirocco .stage::before { background: radial-gradient(45% 50% at 50% 50%, color-mix(in srgb, var(--ember) 14%, transparent), transparent 70%); }
+  :root.skin-sirocco .stage::after { display: none; }
+  :root.skin-sirocco .seat { text-shadow: 0 1px 12px var(--fog), 0 0 3px var(--fog); }
+  :root.skin-sirocco .ring { background: none; border: 1px solid var(--edge); padding: 4px; }
+  :root.skin-sirocco .seat[data-pos="1"] .ring::before { display: none; }
+  :root.skin-sirocco .seat[data-pos="1"] .ring { border-color: var(--oasis); animation: siro-oasis 4s ease-in-out infinite; }
+  :root.skin-sirocco .ring .av { position: relative; }
+  @keyframes siro-oasis {
+    0%, 100% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--oasis) 30%, transparent), 0 0 22px color-mix(in srgb, var(--oasis) 35%, transparent); }
+    50% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--oasis) 25%, transparent), 0 0 38px color-mix(in srgb, var(--oasis) 60%, transparent); }
+  }
+  :root.skin-sirocco .siro-title {
+    display: flex; align-items: center; gap: 8px; position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%);
+    font: 600 10px/1 var(--text); letter-spacing: .38em; text-transform: uppercase; color: var(--oasis); white-space: nowrap; pointer-events: none; margin-right: -.38em;
+  }
+  :root.skin-sirocco .siro-title::before, :root.skin-sirocco .siro-title::after { content: ""; width: 22px; height: 1px; background: currentColor; opacity: .6; }
+  :root.skin-sirocco .seat[data-pos="1"] .ring:not(.vacant) { margin-top: 26px; }
+  :root.skin-sirocco .who .name { font: 600 16px/1.2 var(--text); letter-spacing: .06em; }
+  :root.skin-sirocco .seat[data-pos="1"] .who .name { font-size: 18px; }
+  :root.skin-sirocco .who .team { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--ink-3); }
+  :root.skin-sirocco .who .num { font: 700 clamp(22px, 3vw, 32px)/1 var(--display); letter-spacing: .04em; }
+  :root.skin-sirocco .seat[data-pos="1"] .who .num { font-size: clamp(30px, 4.4vw, 46px); color: var(--ember); }
+  :root.skin-sirocco .who .unit { font-size: 10.5px; letter-spacing: .28em; text-transform: uppercase; }
+  :root.skin-sirocco :is(.badge, .src, .mv.new) { background: none; border: 1px solid currentColor; border-radius: 1px; font-family: var(--text); letter-spacing: .1em; }
+  :root.skin-sirocco .badge { color: var(--ember); }
+  :root.skin-sirocco .plinth {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+      repeating-linear-gradient(180deg, transparent 0 17px, rgba(0, 0, 0, .06) 17px 18px),
+      linear-gradient(180deg, #5A5349, #403A33 70%, #2A2621);
+    box-shadow: inset 0 1px 0 rgba(255, 240, 210, .5), inset -14px 0 24px -12px rgba(60, 30, 5, .45), inset 14px 0 24px -14px rgba(255, 230, 180, .25);
+    border-radius: 0;
+  }
+  :root.skin-sirocco[data-theme="dark"] .plinth { filter: brightness(.72); }
+  @media (prefers-color-scheme: dark) { :root.skin-sirocco:not([data-theme="light"]) .plinth { filter: brightness(.72); } }
+  :root.skin-sirocco .plinth::before { background: linear-gradient(180deg, #8B8273, #6D6558); clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%); }
+  :root.skin-sirocco .plinth::after { height: 2px; background: rgba(255, 235, 200, .35); }
+  :root.skin-sirocco .seat[data-pos="1"] .plinth::after { background: var(--ember); }
+  :root.skin-sirocco .plinth .rank { position: relative; font-size: 0; background: none; color: transparent; padding-top: 22px; }
+  :root.skin-sirocco .plinth .rank::after {
+    display: block; font: 400 54px/1 "Marcellus", Georgia, "Times New Roman", serif; letter-spacing: .06em; color: rgba(50, 26, 8, .55);
+    text-shadow: 0 1px 0 rgba(255, 236, 200, .55), 0 -1px 0 rgba(40, 18, 4, .35);
+  }
+  :root.skin-sirocco .plinth .rank::before {
+    display: block; margin-bottom: 8px; font: 600 9.5px/1 var(--text); letter-spacing: .4em; text-transform: uppercase; color: rgba(50, 26, 8, .5); margin-right: -.4em;
+  }
+  :root.skin-sirocco .seat[data-pos="1"] .plinth .rank::after { content: "I"; font-size: 70px; }
+  :root.skin-sirocco .seat[data-pos="2"] .plinth .rank::after { content: "II"; }
+  :root.skin-sirocco .seat[data-pos="3"] .plinth .rank::after { content: "III"; }
+  :root.skin-sirocco .seat[data-pos="1"] .plinth .rank::before { content: "First stone"; }
+  :root.skin-sirocco .seat[data-pos="2"] .plinth .rank::before { content: "Second stone"; }
+  :root.skin-sirocco .seat[data-pos="3"] .plinth .rank::before { content: "Third stone"; }
+  :root.skin-sirocco[lang="id"] .seat[data-pos="1"] .plinth .rank::before { content: "Batu pertama"; }
+  :root.skin-sirocco[lang="id"] .seat[data-pos="2"] .plinth .rank::before { content: "Batu kedua"; }
+  :root.skin-sirocco[lang="id"] .seat[data-pos="3"] .plinth .rank::before { content: "Batu ketiga"; }
+  :root.skin-sirocco .plinth .mv { position: relative; z-index: 1; background: rgba(30, 15, 5, .35); color: #FBEBD0; }
+
+  /* panels: glass over the sand */
+  :root.skin-sirocco :is(.rest, .rail-card) {
+    background: var(--glass); -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1);
+    border: 1px solid var(--edge); border-radius: 2px; box-shadow: 0 20px 50px -30px var(--shadow);
+  }
+  :root.skin-sirocco .rest { border-top: 1px solid color-mix(in srgb, var(--ember) 60%, transparent); }
+  :root.skin-sirocco .row { border-top: 1px solid var(--rule); }
+  :root.skin-sirocco .row .pos { font: 700 13px/1 var(--display); letter-spacing: .06em; }
+  :root.skin-sirocco .row .pos .pen { background: none; color: var(--ember); box-shadow: none; clip-path: none; font: 700 13px/1 var(--display); min-width: 0; }
+  :root.skin-sirocco .row .name { font-weight: 600; letter-spacing: .02em; }
+  :root.skin-sirocco .row .team { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
+  :root.skin-sirocco .row .num { font: 700 18px/1 var(--display); letter-spacing: .04em; }
+  :root.skin-sirocco .row.me { background: color-mix(in srgb, var(--ember) 9%, transparent); box-shadow: inset 2px 0 0 var(--ember); }
+  :root.skin-sirocco :is(.row .track, .hl-bar, .model .track, .g-bar, .bd .bprog, .bp-prog, .quote-time) { height: 3px; border-radius: 0; background: var(--rule); }
+  :root.skin-sirocco :is(.row .track, .hl-bar, .model .track, .g-bar, .bd .bprog, .bp-prog) > b {
+    border-radius: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--ember) 35%, transparent), var(--ember) 70%, var(--sand));
+    background-size: 200% 100%; animation: siro-flow 6s linear infinite;
+  }
+  @keyframes siro-flow { to { background-position: -200% 0; } }
+  :root.skin-sirocco .quote-time b { background: var(--ember); }
+  :root.skin-sirocco .rail-card h2 { gap: 10px; font: 600 11px/1.3 var(--text); letter-spacing: .3em; text-transform: uppercase; color: var(--ink); }
+  :root.skin-sirocco .rail-card h2::before { content: ""; width: 7px; height: 7px; flex: none; background: var(--ember); transform: rotate(45deg); }
+  :root.skin-sirocco .live-dot, :root.skin-sirocco .live-dot::after { background: var(--ember); }
+  :root.skin-sirocco .quotes blockquote { font: italic 400 17px/1.55 "Cormorant Garamond", Georgia, serif; padding-top: 22px; }
+  :root.skin-sirocco .quotes blockquote::before { content: "\201C"; top: -16px; font: 400 52px/1 "Marcellus", Georgia, serif; color: var(--ember); }
+  :root.skin-sirocco .quotes figcaption strong { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--ember); }
+  :root.skin-sirocco .quote-nav button { border-radius: 1px; border-color: var(--edge); }
+  :root.skin-sirocco :is(.act .rate, .hl-row .v) { font: 700 14px/1 var(--display); }
+
+  /* dialogs, buttons, toasts */
+  :root.skin-sirocco dialog { background: var(--paper); border: 1px solid var(--edge); border-top: 2px solid var(--ember); border-radius: 2px; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .55); }
+  :root.skin-sirocco dialog::backdrop { background: rgba(20, 10, 4, .55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  :root.skin-sirocco :is(.dlg h2, .dt-head h2, .bp h2) { font: 700 20px/1.2 var(--display); letter-spacing: .14em; text-transform: uppercase; }
+  :root.skin-sirocco .dt-figure .big { font: 700 42px/1 var(--display); color: var(--ember); letter-spacing: .02em; }
+  :root.skin-sirocco .facts dd { font: 700 16px/1.2 var(--display); }
+  :root.skin-sirocco .btn { border-radius: 1px; background: var(--ember); border-color: var(--ember); color: var(--on-ember); font: 600 12.5px/1 var(--text); letter-spacing: .18em; text-transform: uppercase; padding: 12px 18px; }
+  :root.skin-sirocco .btn.ghost { background: transparent; color: var(--ink); border-color: var(--edge); }
+  :root.skin-sirocco .btn.quiet { background: none; color: var(--ink-2); border-color: transparent; }
+  :root.skin-sirocco .chip[aria-pressed="true"] { background: var(--ember); border-color: var(--ember); color: var(--on-ember); }
+  :root.skin-sirocco .toast { background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--edge); border-radius: 2px; }
+  :root.skin-sirocco .bar.on b { background: var(--ember); }
+  :root.skin-sirocco .x { border-radius: 1px; }
+  :root.skin-sirocco .ny-big b { background: none; color: var(--ink); -webkit-background-clip: border-box; background-clip: border-box; filter: none; text-shadow: 0 0 30px var(--ember); font-family: var(--display); }
+
+  /* the opening titles, once per visit */
+  :root.skin-sirocco .siro-intro {
+    display: grid; place-content: center; justify-items: center; gap: 18px; position: fixed; inset: 0; z-index: 90; background: #0B0A09; color: #EFE8DB; pointer-events: none; text-align: center;
+  }
+  .siro-intro .di-pre { font: 500 11px/1 "Barlow", sans-serif; letter-spacing: .6em; text-transform: uppercase; opacity: 0; animation: siro-fade 1s .2s forwards; margin-right: -.6em; }
+  .siro-intro .di-title { font: 700 clamp(26px, 6vw, 64px)/1 "Marcellus", serif; letter-spacing: .08em; }
+  .siro-intro .di-title span { display: inline-block; opacity: 0; filter: blur(8px); animation: siro-letter .9s ease-out forwards; }
+  .siro-intro .di-sub { font: 600 12px/1 "Barlow", sans-serif; letter-spacing: .5em; text-transform: uppercase; color: #DCC9A4; opacity: 0; animation: siro-fade .8s 1.25s forwards; margin-right: -.5em; }
+  .siro-intro.out { animation: siro-out .9s ease-in forwards; }
+  @keyframes siro-letter { to { opacity: 1; filter: blur(0); } }
+  @keyframes siro-fade { to { opacity: 1; } }
+  @keyframes siro-out { to { opacity: 0; visibility: hidden; } }
+
+  @media (max-width: 640px) {
+    :root.skin-sirocco .top h1 { font-size: 24px; letter-spacing: .18em; margin-right: -.18em; }
+    :root.skin-sirocco .siro-eyebrow { font-size: 9.5px; letter-spacing: .3em; }
+    :root.skin-sirocco .plinth .rank { padding-top: 14px; }
+    :root.skin-sirocco .plinth .rank::after { font-size: 34px; }
+    :root.skin-sirocco .seat[data-pos="1"] .plinth .rank::after { font-size: 44px; }
+    :root.skin-sirocco .plinth .rank::before { font-size: 7.5px; letter-spacing: .2em; margin-right: -.2em; }
+    :root.skin-sirocco .who .name, :root.skin-sirocco .seat[data-pos="1"] .who .name { font-size: 13.5px; }
+    :root.skin-sirocco .who .num { font-size: 17px; }
+    :root.skin-sirocco .seat[data-pos="1"] .who .num { font-size: 22px; }
+    :root.skin-sirocco .siro-title { font-size: 8.5px; letter-spacing: .24em; }
+    :root.skin-sirocco .periods button { font-size: 11px; letter-spacing: .08em; }
+  }
+  :root.skin-sirocco .music-btn { position: relative; }
+  :root.skin-sirocco .music-btn svg { position: absolute; inset: 0; margin: auto; width: 18px; height: 18px; }
+  :root.skin-sirocco .who :is(.team, .unit, .chips) { color: var(--ink-2); }
+  :root.skin-sirocco .plinth { text-shadow: none; }
+  :root.skin-sirocco .plinth .rank::before { color: rgba(235, 224, 204, .7); }
+  :root.skin-sirocco .plinth .rank::after { color: rgba(235, 224, 204, .82); }
+  @media (prefers-reduced-motion: reduce) { :root.skin-sirocco :is(.ring, .track > b, .hl-bar > b, .g-bar > b), .music-btn .eq rect { animation: none !important; } }
+  :root.skin-sirocco .who :is(.team, .unit, .chips) { color: var(--ink); opacity: .85; }
+  :root.skin-ascii .picker-btn { border-radius: 0; border-color: var(--edge); box-shadow: 3px 3px 0 var(--hard); font: 700 12px/1 var(--text); letter-spacing: .06em; text-transform: uppercase; }
+  :root.skin-ascii .periods.picker-menu button[aria-pressed="true"] { background: var(--coral); color: var(--on-coral); }
+  @media (max-width: 640px) {
+    .pickers, .picker-btn, .picker-btn .v { min-width: 0; }
+    .picker-btn { padding: 0 8px 0 10px; gap: 6px; }
+    :root.skin-sirocco .picker-btn { font-size: 11px; letter-spacing: .04em; }
+  }
+  @media (min-width: 641px) {
+    :root.skin-sirocco .seat[data-pos="1"] { --plinth: 250px; }
+    :root.skin-sirocco .seat[data-pos="2"] { --plinth: 176px; }
+    :root.skin-sirocco .seat[data-pos="3"] { --plinth: 128px; }
+    :root.skin-sirocco .top h1 { font-size: clamp(44px, 7.4vw, 92px); }
+    :root.skin-sirocco .podium { gap: 0 5px; }
+  }
+  :root.skin-sirocco .plinth .rank::after, :root.skin-sirocco .plinth .rank::before { text-shadow: none; }
+  :root.skin-sirocco .plinth .rank { text-align: center; }
+  /* depth on the page itself: monoliths lit from the moon's side, with a shadow on the ground */
+  :root.skin-sirocco .plinth {
+    background:
+      linear-gradient(100deg, rgba(0, 0, 0, .62), rgba(0, 0, 0, .12) 46%, rgba(255, 226, 178, .16) 88%, rgba(255, 232, 196, .42) 99%),
+      radial-gradient(120% 70% at 80% 0, rgba(255, 224, 176, .2), transparent 60%),
+      linear-gradient(180deg, #6A5D4C, #3A3229 55%, #171411);
+    box-shadow: inset 0 2px 0 rgba(255, 232, 196, .35), inset 0 -40px 50px -20px rgba(0, 0, 0, .6), -34px 26px 60px -10px rgba(0, 0, 0, .55);
+  }
+  :root.skin-sirocco .plinth::before { height: 22px; background: linear-gradient(100deg, #4B4236, #A8957A 70%, #E6D2AE); clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%); }
+  :root.skin-sirocco .ring .av { box-shadow: inset -8px -10px 18px rgba(0, 0, 0, .38), inset 5px 6px 12px rgba(255, 240, 214, .2), 0 14px 26px -8px rgba(0, 0, 0, .6); }
+  :root.skin-sirocco .who .chips * { color: inherit; }
+  :root.skin-sirocco .av { text-shadow: none; }
 </style>
 </head>
 <body>
@@ -1316,6 +1602,7 @@
       <pre class="ascii-logo" aria-hidden="true">    /\
 /\_/  \_/\
 |________|</pre>
+      <p class="siro-eyebrow" aria-hidden="true">⟦Notes from the dry season‖Catatan dari musim kering⟧</p>
       <h1><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 44V16L19 32.2V44Z"/><path class="lead" d="M21 44V31.7L32 6L43 31.7V44Z"/><path d="M45 44V33.3L56 26V44Z"/><rect x="8" y="47" width="48" height="9" rx="2"/></svg>__LB_TITLE__</h1>
       <p class="lede" id="lede">⟦Loading the leaderboard…‖Memuat peringkat…⟧</p>
       <p class="ny-pill" id="nyPill" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9Z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8Z" opacity=".7"/></svg><span class="ny-lbl"></span><span class="ny-time"></span></p>
@@ -1326,6 +1613,7 @@
       <button type="button" class="me-chip admin-link" id="badgeBtn">⟦Badges‖Lencana⟧</button>
       <button type="button" class="me-chip" id="meChip" hidden></button>
       <button type="button" class="theme-btn lang-btn" data-lang-switch="⟦id‖en⟧" aria-label="⟦Switch to Bahasa Indonesia‖Ganti ke bahasa Inggris⟧" title="⟦Switch to Bahasa Indonesia‖Ganti ke bahasa Inggris⟧">⟦ID‖EN⟧</button>
+      <button type="button" class="theme-btn music-btn" id="musicBtn" aria-pressed="false" aria-label="⟦Play desert music‖Putar musik gurun⟧"><svg class="note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><svg class="eq" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="5" width="3.5" height="15" rx="1"/><rect x="10.25" y="5" width="3.5" height="15" rx="1"/><rect x="16.5" y="5" width="3.5" height="15" rx="1"/></svg></button>
       <button type="button" class="theme-btn skin-btn" id="skinBtn" aria-label="⟦Change theme‖Ganti tema⟧">&gt;_</button>
       <button type="button" class="theme-btn snow-btn" id="snowBtn" aria-pressed="true" aria-label="⟦Christmas effects‖Efek natal⟧">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M9.6 4.4 12 6.4l2.4-2M9.6 19.6 12 17.6l2.4 2M4.1 10.6l3-.9-.6-3.1M19.9 13.4l-3 .9.6 3.1M4.1 13.4l3 .9-.6 3.1M19.9 10.6l-3-.9.6-3.1"/><path class="slash" d="M4 4l16 16" stroke-width="1.9"/></svg>
@@ -1344,24 +1632,31 @@
         <button type="button" data-p="month">⟦This month‖Bulan ini⟧</button>
         <button type="button" data-p="all">⟦All time‖Semua⟧</button>
       </div>
-      <div class="periods sources" id="sources" role="group" aria-label="⟦Source‖Sumber⟧" hidden>
-        <span class="thumb" aria-hidden="true"></span>
-        <button type="button" data-s="all">⟦Everyone‖Semua⟧</button>
-        <button type="button" data-s="claude">Claude Code</button>
-        <button type="button" data-s="9router" hidden>9router</button>
-        <button type="button" data-s="jrouter" hidden>JRouter</button>
-        <button type="button" data-s="hermes" hidden>Hermes</button>
-        <button type="button" data-s="openrouter" hidden>OpenRouter</button>
-        <button type="button" data-s="opencode" hidden>OpenCode</button>
-      </div>
-      <div class="periods metrics" id="metrics" role="group" aria-label="⟦Rank by‖Urutkan menurut⟧">
-        <span class="thumb" aria-hidden="true"></span>
-        <span class="lbl" aria-hidden="true">⟦Rank by‖Urut⟧</span>
-        <button type="button" data-m="output">⟦Output‖Output⟧</button>
-        <button type="button" data-m="cost">⟦Cost‖Biaya⟧</button>
-        <button type="button" data-m="active">⟦Active time‖Waktu aktif⟧</button>
-        <button type="button" data-m="cache">⟦Cache hit‖Cache hit⟧</button>
-        <button type="button" data-m="thrift">⟦Cost per 1M‖Biaya per 1 jt⟧</button>
+      <div class="pickers">
+        <div class="picker">
+          <button type="button" class="picker-btn" aria-haspopup="true" aria-expanded="false"><span class="k">⟦Source‖Sumber⟧</span><span class="v"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+          <div class="periods sources picker-menu" id="sources" role="group" aria-label="⟦Source‖Sumber⟧" hidden>
+            <span class="thumb" aria-hidden="true"></span>
+            <button type="button" data-s="all">⟦Everyone‖Semua⟧</button>
+            <button type="button" data-s="claude">Claude Code</button>
+            <button type="button" data-s="9router" hidden>9router</button>
+            <button type="button" data-s="jrouter" hidden>JRouter</button>
+            <button type="button" data-s="hermes" hidden>Hermes</button>
+            <button type="button" data-s="openrouter" hidden>OpenRouter</button>
+            <button type="button" data-s="opencode" hidden>OpenCode</button>
+          </div>
+        </div>
+        <div class="picker">
+          <button type="button" class="picker-btn" aria-haspopup="true" aria-expanded="false"><span class="k">⟦Rank by‖Urut⟧</span><span class="v"></span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+          <div class="periods metrics picker-menu" id="metrics" role="group" aria-label="⟦Rank by‖Urutkan menurut⟧">
+            <span class="thumb" aria-hidden="true"></span>
+            <button type="button" data-m="output">⟦Output‖Output⟧</button>
+            <button type="button" data-m="cost">⟦Cost‖Biaya⟧</button>
+            <button type="button" data-m="active">⟦Active time‖Waktu aktif⟧</button>
+            <button type="button" data-m="cache">⟦Cache hit‖Cache hit⟧</button>
+            <button type="button" data-m="thrift">⟦Cost per 1M‖Biaya per 1 jt⟧</button>
+          </div>
+        </div>
       </div>
       <p class="metric-note" id="metricNote" hidden></p>
     </div>
@@ -2040,7 +2335,7 @@
       ring.appendChild(wreath("gold"));
       ring.appendChild(crown());
       ring.appendChild(santaHat());
-      ring.appendChild(asciiArt("crown")); ring.appendChild(asciiArt("santa")); ring.appendChild(asciiBubble());
+      ring.appendChild(asciiArt("crown")); ring.appendChild(asciiArt("santa")); ring.appendChild(asciiBubble()); ring.appendChild(siroTitle());
       for (var i = 0; i < 4; i++) ring.appendChild(spark());
     } else if (pos === 2) ring.appendChild(wreath("silver"));
     else if (pos === 3) ring.appendChild(wreath("bronze"));
@@ -2391,6 +2686,35 @@
     b.addEventListener("click", function () { if (b.dataset.m !== metric) selectMetric(b.dataset.m, true); });
   });
   selectMetric(metric, false);
+  // the source and rank-by menus: a button that names the current choice, a small list under it
+  function closePickers() { document.querySelectorAll(".picker.open").forEach(function (p) { p._close(); }); }
+  document.querySelectorAll(".picker").forEach(function (pk) {
+    var btn = pk.querySelector(".picker-btn"), menu = pk.querySelector(".picker-menu"), v = btn.querySelector(".v");
+    function sync() { var on = menu.querySelector('button[aria-pressed="true"]'); v.textContent = on ? on.textContent : ""; }
+    function setOpen(o) {
+      pk.classList.toggle("open", o);
+      btn.setAttribute("aria-expanded", String(o));
+      if (o) { var on = menu.querySelector('button[aria-pressed="true"]') || menu.querySelector("button:not([hidden])"); if (on) on.focus({ preventScroll: true }); }
+    }
+    pk._close = function () { setOpen(false); };
+    btn.addEventListener("click", function () { var o = !pk.classList.contains("open"); closePickers(); setOpen(o); });
+    menu.addEventListener("click", function (e) { if (e.target.closest("button")) { setOpen(false); btn.focus({ preventScroll: true }); } });
+    menu.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      e.preventDefault();
+      var items = [].slice.call(menu.querySelectorAll("button:not([hidden])")), i = items.indexOf(document.activeElement);
+      items[(i + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length].focus();
+    });
+    new MutationObserver(sync).observe(menu, { subtree: true, attributes: true, attributeFilter: ["aria-pressed"] });
+    sync();
+  });
+  document.addEventListener("click", function (e) { if (!e.target.closest(".picker")) closePickers(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    var o = document.querySelector(".picker.open");
+    if (o) { o._close(); o.querySelector(".picker-btn").focus(); }
+  });
+
   window.addEventListener("resize", function () { moveThumb(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { moveThumb(); });
 
@@ -2421,7 +2745,7 @@
 
   // ---------- skins: the classic board, or the same board as a terminal (ASCII) ----------
   // Add a skin by listing it here and styling html.skin-<name>; the choice is kept per browser.
-  var SKINS = [{ id: "classic", name: "Classic", icon: ">_" }, { id: "ascii", name: "ASCII", icon: "Aa" }];
+  var SKINS = [{ id: "classic", name: "Classic", icon: ">_" }, { id: "ascii", name: "ASCII", icon: "\u2235" }, { id: "sirocco", name: "Sirocco", icon: "Aa" }];
   var skinBtn = $("skinBtn");
   function currentSkin() { for (var i = 1; i < SKINS.length; i++) if (document.documentElement.classList.contains("skin-" + SKINS[i].id)) return i; return 0; }
   function syncSkinBtn() {
@@ -2440,10 +2764,17 @@
         l.rel = "stylesheet"; l.id = "monoFont"; l.href = "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Pixelify+Sans:wght@500;700&display=swap";
         document.head.appendChild(l);
       }
+      if (next.id === "sirocco" && !$("siroFont")) {
+        var l2 = document.createElement("link");
+        l2.rel = "stylesheet"; l2.id = "siroFont"; l2.href = "https://fonts.googleapis.com/css2?family=Marcellus&family=Barlow:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,400&display=swap";
+        document.head.appendChild(l2);
+      }
       syncSkinBtn();
       lightsW = 0; buildLights();
       moveThumb();
       if (next.id === "ascii") asciiOn(); else { terrain.run(); hoverField.run(); }
+      if (next.id === "sirocco") { siroIntro(); siroOn(); } else { siroSky.run(); siroMusic.stop(true); }
+      if (lastData) render(lastData, false);
     }
     if (document.startViewTransition && !reduceMotion) document.startViewTransition(apply); else apply();
   });
@@ -3291,7 +3622,7 @@
         txt.appendChild(strongName(e.who.name));
         txt.appendChild(document.createTextNode(T(" overtook ", " menyalip ")));
         txt.appendChild(strongName(e.other.name));
-        if (!first && !seen[key]) { chaseLights(e.who.name); nyOvertake(e.who.name, e.data.rank); }
+        if (!first && !seen[key]) { chaseLights(e.who.name); nyOvertake(e.who.name, e.data.rank); if (e.data.rank <= 3) siroSky.storm(); }
         txt.appendChild(document.createTextNode(e.data.rank === 1 ? T(" and took #1 today", " dan merebut #1 hari ini") : T(" for #" + e.data.rank + " today", " ke #" + e.data.rank + " hari ini")));
         li.addEventListener("click", function () { openDetail(e.who.id, null); });
       } else if (e.kind === "streak") {
@@ -3500,8 +3831,25 @@
         if (base.length) order.push(base.shift());
       }
     }
+    // desert lines, shown only in the Sirocco skin: one in every three
+    var desert = shuffled([
+      ["A warm cache is a well you only have to dig once.", "Caravan proverb", "heard at the second camp"],
+      ["Pack light. The context window is a small camel.", "The caravan master", "before departure"],
+      ["The wind rewrites every hill by morning. So does a force push.", "An old guide", "looking for the path"],
+      ["Count your water at dawn and your tokens at noon.", "The quartermaster", "day nine"],
+      ["Nobody gets lost in the desert. They skip the README.", "A patient mapmaker", "third edition"],
+      ["The mirage said all tests passed. We walked another day.", "Travel diary", "somewhere south of staging"]
+    ]).map(function (q) { q.siro = true; return q; });
+    var mixed = [];
+    while (order.length || desert.length) {
+      if (order.length) mixed.push(order.shift());
+      if (order.length) mixed.push(order.shift());
+      if (desert.length) mixed.push(desert.shift());
+    }
+    order = mixed;
     var figs = order.map(function (q, n) {
       var f = el("figure");
+      if (q.siro) f.dataset.siro = "1";
       f.setAttribute("role", "group");
       f.setAttribute("aria-roledescription", T("slide", "slide"));
       f.setAttribute("aria-label", (n + 1) + " / " + order.length);
@@ -3522,7 +3870,9 @@
       old.classList.add("out");
       old.setAttribute("aria-hidden", "true");
       setTimeout(function () { old.classList.remove("out"); }, 320);
+      var dir = n < at ? -1 : 1;
       at = (n + figs.length) % figs.length;
+      while (figs[at].dataset.siro && !siroSkin()) at = (at + dir + figs.length) % figs.length;
       figs[at].classList.add("on");
       figs[at].removeAttribute("aria-hidden");
       restart();
@@ -4916,6 +5266,475 @@
   new MutationObserver(function () { if (asciiSkin()) { repaintAvs(); terrain.run(); } hoverField.run(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", function () { if (asciiSkin()) { repaintAvs(); terrain.run(); } });
   if (asciiSkin()) { asciiBoot(); decorateAvs(); }
+
+  // ---------- Sirocco skin ----------
+  function siroSkin() { return document.documentElement.classList.contains("skin-sirocco"); }
+  function siroTitle() { return el("span", "siro-title", T("Still standing", "Masih berdiri")); }
+
+  // the desert itself, ray-marched on the GPU: lit dunes with cast shadows, slabs in the haze and a
+  // smooth black disc in eclipse. It only redraws while the camera moves (on scroll); the 2D canvas above it
+  // carries the fog, and paints a flat desert when WebGL is missing.
+  var siroScene = (function () {
+    var cv = document.createElement("canvas"), gl = null, ok = false, scale = 1.25, calm = false, lastDraw = 0, dirty = true;
+    var cam = { x: 0, z: 0 }, night = true;
+    cv.className = "siro-gl"; cv.setAttribute("aria-hidden", "true");
+    document.body.insertBefore(cv, document.body.firstChild);
+    var FS = [
+      "precision highp float;",
+      "uniform vec2 R; uniform vec2 C; uniform vec2 J; uniform float N;",
+      "float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}",
+      "float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}",
+      "float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*noise(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}",
+      "float crest(float t){t=fract(t);return t<.7?pow(t/.7,1.6):1.-smoothstep(0.,1.,(t-.7)/.3);}",
+      "float land(vec2 p){float w=noise(p*.06)*1.3;return 2.5*crest(p.y*.055+p.x*.03+w)+.8*crest(p.y*.13-p.x*.05+noise(p*.11+7.)*1.2)+1.4*noise(p*.045+3.);}",
+      "float box(vec3 p,vec3 c,vec3 b,float a){p-=c;p.x-=p.y*.07*sign(a);float s=sin(a),k=cos(a);p.xz=mat2(k,-s,s,k)*p.xz;p.y+=p.x*.35;vec3 q=abs(p)-b;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.);}",
+      "float slabs(vec3 p){float d=box(p,vec3(-31.,3.,50.),vec3(1.7,12.,1.7),.5);d=min(d,box(p,vec3(-24.,2.,46.),vec3(2.7,6.5,2.),-.4));d=min(d,box(p,vec3(26.,3.,56.),vec3(2.,14.,2.2),.6));d=min(d,box(p,vec3(35.,2.,60.),vec3(3.2,8.,2.6),-.5));return min(d,box(p,vec3(11.,1.,74.),vec3(3.4,7.,3.),.3));}",
+      "float shade(vec3 p,vec3 L){float t=.25,r=1.;for(int i=0;i<34;i++){vec3 q=p+L*t;float h=min(q.y-land(q.xz),slabs(q));r=min(r,9.*h/t);if(r<.01||t>32.)break;t+=clamp(h*.7,.22,2.4);}return clamp(r,0.,1.);}",
+      "vec3 sky(vec2 u){float y=clamp(u.y*1.55,0.,1.);",
+      " vec3 n=mix(vec3(.2,.13,.08),vec3(.07,.06,.062),smoothstep(0.,.26,y));n=mix(n,vec3(.018,.021,.03),smoothstep(.16,.55,y));n=mix(n,vec3(.004,.005,.009),smoothstep(.5,1.,y));",
+      " vec3 d=mix(vec3(.5,.29,.14),vec3(.22,.135,.09),smoothstep(0.,.28,y));d=mix(d,vec3(.065,.05,.052),smoothstep(.2,.62,y));d=mix(d,vec3(.018,.017,.022),smoothstep(.55,1.,y));return mix(d,n,N);}",
+      "void main(){",
+      " vec2 FC=gl_FragCoord.xy+J;vec2 u=(FC-.5*R)/R.y;float hz=-.11;vec2 v=vec2(u.x,u.y-hz);",
+      " vec3 ro=vec3(C.x,6.1,C.y),rd=normalize(vec3(v.x,v.y,1.25));",
+      " vec3 L=normalize(vec3(.42,.3,.72));vec3 lc=mix(vec3(1.05,.7,.4),vec3(.72,.58,.43),N);",
+      " vec3 col=sky(v);float asp=R.x/R.y;",
+      " vec2 mc=vec2(-C.x*.012,asp<.8?.1:.19);float mr=min(.275,.4*asp);vec2 m=(u-mc)/mr;float r2=dot(m,m),rr=sqrt(r2);",
+      " vec3 hot=mix(vec3(1.,.66,.36),vec3(.98,.84,.64),N);vec2 dir=m/max(rr,.001);float o=max(rr-1.,0.);",
+      " float ray=fbm(dir*2.6+11.)*.75+fbm(dir*8.+3.)*.45;ray=pow(ray,2.4)*2.3;float side=.62+.5*dot(dir,normalize(vec2(.75,.5)));",
+      " col+=hot*side*(exp(-o*34.)*.95+exp(-o*8.5)*(.12+.42*ray)+exp(-o*2.5)*.12*(.5+ray));",
+      " {vec2 s=floor(FC*450./R.y);float h=fract(sin(dot(s,vec2(12.9898,78.233)))*43758.5453);col+=N*step(.9988,h)*smoothstep(.12,.5,v.y)*step(1.15,rr)*vec3(.6,.58,.54)*hash(s+3.);}",
+      " if(r2<1.03){vec3 n=vec3(m,sqrt(max(0.,1.-r2)));float gr=max(dot(n,normalize(vec3(.8,.52,-.05))),0.);",
+      "  vec3 mo=vec3(.006,.0062,.008)+hot*gr*(.012+.5*pow(1.-n.z,2.4))*.8+hot*pow(1.-n.z,9.)*side*.9;col=mix(col,mo,smoothstep(1.012,.992,r2));}",
+      " vec3 far=sky(vec2(v.x,.03));float gl2=exp(-abs(v.x-mc.x)*2.2);far+=lc*.1*gl2;",
+      " float t=1.,hit=0.;vec3 p=ro;for(int i=0;i<280;i++){p=ro+rd*t;float a=p.y-land(p.xz),b=slabs(p);float d=min(a*.5,b*.6);if(d<.5*t/R.y){hit=b<a?2.:1.;break;}if(t>125.||(p.y>21.&&rd.y>0.))break;t+=max(d,.0008*t);}",
+      " if(hit>.5){vec3 n;vec2 e=vec2(.0025*t+.012,0.);if(hit<1.5){n=normalize(vec3(land(p.xz-e.xy)-land(p.xz+e.xy),2.*e.x,land(p.xz-e.yx)-land(p.xz+e.yx)));",
+      "   float rp=sin((p.z*5.2+p.x*1.7+noise(p.xz*.8)*6.));n=normalize(n+vec3(.3,0.,1.)*rp*.085*exp(-t*.055)+(vec3(hash(floor(p.xz*60.)),.5,hash(floor(p.zx*60.)))-.5)*.1*exp(-t*.1));}",
+      "  else{float s=slabs(p);n=normalize(vec3(slabs(p+e.xyy)-s,slabs(p+e.yxy)-s,slabs(p+e.yyx)-s));}",
+      "  float sh=shade(p+n*.06,L),df=max(dot(n,L),0.)*sh;float up=.5+.5*n.y;",
+      "  vec3 al=hit<1.5?mix(vec3(.62,.46,.32),vec3(.72,.55,.38),noise(p.xz*.3)):mix(vec3(.17,.155,.14),vec3(.27,.24,.21),fbm(p.xy*vec2(.9,.35)+p.z));",
+      "  vec3 amb=mix(vec3(.075,.06,.062),vec3(.034,.038,.052),N)*up;float rim=pow(1.-max(dot(n,-rd),0.),4.)*sh;",
+      "  vec3 c=al*(amb+lc*df*1.15)+lc*rim*.3;float f=1.-exp(-pow(t*.0165,1.55));f=max(f,(1.-exp(-t*.03))*smoothstep(3.6,.6,p.y)*.55);col=mix(c,far,clamp(f,0.,1.));}",
+      " else col=mix(col,far,exp(-max(v.y,0.)*17.)*.85);",
+      " col*=1.-.5*dot(u*vec2(.75,1.),u*vec2(.75,1.));col=col*(1.+col*.18)/(1.+col*.42);col=pow(max(col,0.),vec3(.86));",
+      " col+=(hash(FC)-.5)*.013;gl_FragColor=vec4(col,1.);}"
+    ].join("\n");
+    // Two pictures: a quick soft one while the page scrolls, and a sharp one at the screen's own
+    // resolution, built strip by strip over a few frames (4 samples a pixel) once it is still.
+    var scene = null, show = null, soft = null, sharp = null, job = null, fade = 0, perPx = 0;
+    function program(src, names) {
+      function sh(type, code) { var o = gl.createShader(type); gl.shaderSource(o, code); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) { console.warn("desert shader: " + gl.getShaderInfoLog(o)); return null; } return o; }
+      var a = sh(gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"), f = sh(gl.FRAGMENT_SHADER, src);
+      if (!a || !f) return null;
+      var pr = gl.createProgram(), u = {}; gl.attachShader(pr, a); gl.attachShader(pr, f); gl.bindAttribLocation(pr, 0, "p"); gl.linkProgram(pr);
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+      names.forEach(function (n) { u[n] = gl.getUniformLocation(pr, n); });
+      return { p: pr, u: u };
+    }
+    function build() {
+      gl = cv.getContext("webgl", { alpha: false, antialias: false, powerPreference: "low-power" });
+      if (!gl) return false;
+      scene = program(FS, ["R", "C", "N", "J"]);
+      show = program("precision highp float;uniform vec2 R;uniform float F;uniform sampler2D A;uniform sampler2D B;void main(){vec2 u=gl_FragCoord.xy/R;gl_FragColor=vec4(mix(texture2D(A,u).rgb,texture2D(B,u).rgb,F),1.);}", ["R", "F", "A", "B"]);
+      if (!scene || !show) return false;
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      return true;
+    }
+    function target(old, w, h) {
+      if (old && old.w === w && old.h === h) return old;
+      if (old) { gl.deleteTexture(old.t); gl.deleteFramebuffer(old.f); }
+      var o = { w: w, h: h, t: gl.createTexture(), f: gl.createFramebuffer() };
+      gl.bindTexture(gl.TEXTURE_2D, o.t);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (q) { gl.texParameteri(gl.TEXTURE_2D, q[0], q[1]); });
+      gl.bindFramebuffer(gl.FRAMEBUFFER, o.f);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, o.t, 0);
+      return o;
+    }
+    function fit() {
+      var w = window.innerWidth, h = window.innerHeight, d = calm ? 1 : Math.min(2, window.devicePixelRatio || 1);
+      d = Math.min(d, Math.sqrt(7e6 / (w * h)));
+      cv.width = Math.max(2, Math.round(w * d)); cv.height = Math.max(2, Math.round(h * d));
+      soft = target(soft, Math.max(2, Math.round(w * scale)), Math.max(2, Math.round(h * scale)));
+      sharp = target(sharp, cv.width, cv.height);
+    }
+    function render(to, jx, jy, y, rows) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, to.f); gl.viewport(0, 0, to.w, to.h); gl.useProgram(scene.p);
+      gl.uniform2f(scene.u.R, to.w, to.h); gl.uniform2f(scene.u.C, cam.x, cam.z); gl.uniform2f(scene.u.J, jx, jy); gl.uniform1f(scene.u.N, night ? 1 : 0);
+      if (rows) { gl.enable(gl.SCISSOR_TEST); gl.scissor(0, y, to.w, rows); }
+      gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.SCISSOR_TEST);
+    }
+    function present() {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.useProgram(show.p);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, sharp.t); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, soft.t);
+      gl.uniform1i(show.u.A, 0); gl.uniform1i(show.u.B, 1); gl.uniform1f(show.u.F, fade); gl.uniform2f(show.u.R, cv.width, cv.height);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    function move() { render(soft, 0, 0); fade = 0; job = { pass: 0, y: 0 }; present(); }
+    var JIT = [[-.125, -.375], [.375, -.125], [-.375, .125], [.125, .375]];
+    function refine() {
+      var rows = Math.max(8, Math.min(sharp.h, Math.floor(7 / (perPx * sharp.w)))), j = JIT[job.pass];
+      if (job.pass) { gl.enable(gl.BLEND); gl.blendColor(0, 0, 0, 1 / (job.pass + 1)); gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA); }
+      render(sharp, j[0], j[1], job.y, rows); gl.disable(gl.BLEND);
+      job.y += rows;
+      if (job.y >= sharp.h) { job.y = 0; job.pass++; if (job.pass >= (calm ? 1 : 4)) job = null; }
+    }
+    function time() { var px = new Uint8Array(4), t0; render(soft, 0, 0); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); t0 = performance.now(); render(soft, 0, 0); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return performance.now() - t0; }
+    cv.addEventListener("webglcontextlost", function () { ok = false; cv.style.visibility = "hidden"; });
+    return {
+      ready: function () { return ok; },
+      // true while the sharp picture is still being built
+      busy: function () { return ok && (!!job || fade < 1); },
+      start: function (dark) {
+        night = dark;
+        if (!gl) {
+          ok = build();
+          if (ok) {
+            // time one frame: a slow GPU gets a smaller, still picture
+            fit(); var ms = time();
+            perPx = Math.max(.5, ms) / (soft.w * soft.h);
+            if (ms > 14) scale = .8;
+            if (ms > 28) scale = .55;
+            if (ms > 60) calm = true;
+          } else cv.style.visibility = "hidden";
+        }
+        if (ok) { fit(); dirty = true; }
+      },
+      update: function (off, now) {
+        if (!ok) return;
+        var dz = (calm || reduceMotion ? 0 : off * .0045) - cam.z;
+        if (dirty || Math.abs(dz) > .004) {
+          if (!dirty && now - lastDraw < .015) return;
+          cam.z += dz * .16; lastDraw = now; dirty = false; move(); return;
+        }
+        var first = job && job.pass === 0;
+        if (job) refine();
+        if (!first && fade < 1) { fade = Math.min(1, fade + .08); present(); } else if (!first && job) present(); else if (!job && !this.done) present();
+        this.done = !job;
+      }
+    };
+  })();
+
+  // the sky behind the page: gradient, sun or moons, three ranges of dunes that slide as you scroll,
+  // fog that rolls in from the horizon, and now and then a storm
+  var siroSky = (function () {
+    var cv = document.createElement("canvas"), ctx = cv.getContext("2d");
+    cv.className = "siro-sky"; cv.setAttribute("aria-hidden", "true");
+    document.body.insertBefore(cv, document.querySelector(".siro-gl").nextSibling);
+    var W = 0, H = 0, dark = true, raf = 0, last = 0, P = null, sky = null, stars = [], puffs = [], fogKey = "", storm = null, gust = 0, nextStorm = 0;
+    var mouse = { x: -9999, y: -9999, vx: 0, vy: 0, t: 0 };
+    var LAYERS = [
+      { base: .70, amp: .08, len: [.55, .23], ph: [.13, .61], k: .68, par: .04 },
+      { base: .79, amp: .10, len: [.72, .31], ph: [.47, .2], k: .72, par: .1 },
+      { base: .91, amp: .085, len: [.95, .4], ph: [.8, .35], k: .7, par: .2 }
+    ];
+    function palette() {
+      return {
+        sky: dark ? [[0, "#050506"], [.5, "#100E0D"], [.75, "#2A2019"], [1, "#443426"]] : [[0, "#0B0A0B"], [.45, "#22170F"], [.7, "#57341B"], [1, "#7A4A25"]],
+        dunes: ["#2C231B", "#1B1612", "#0D0B09"], hi: ["rgba(235,200,150,.14)", "rgba(235,200,150,.2)", "rgba(235,200,150,.22)"],
+        fog: dark ? [150, 136, 118] : [190, 132, 84], slab: ["#120F0D", "#241C16"]
+      };
+    }
+    function size() {
+      var dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = window.innerWidth; H = window.innerHeight;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      dark = cssv("--night") === "1";
+      P = palette();
+      siroScene.start(dark);
+      sky = ctx.createLinearGradient(0, 0, 0, H);
+      P.sky.forEach(function (s) { sky.addColorStop(s[0], s[1]); });
+      stars = [];
+      for (var i = 0; i < 60; i++) stars.push({ x: Math.random() * W, y: Math.random() * H * .6, r: Math.random() < .1 ? 1.4 : .8, p: Math.random() * 6.28 });
+      if (fogKey !== P.fog.join()) { fogKey = P.fog.join(); makeClouds(); }
+      if (!puffs.length) for (var j = 0; j < 36; j++) puffs.push(newPuff(true));
+    }
+    // fog: soft clouds born small at the horizon, dead centre, that grow as they near and part to the sides
+    var CLOUDS = [];
+    function makeClouds() {
+      CLOUDS = [0, 1, 2].map(function () {
+        var n = 192, c = document.createElement("canvas"), cx = c.getContext("2d"), im, g = [];
+        c.width = c.height = n; im = cx.createImageData(n, n);
+        for (var i = 0; i < 4096; i++) g.push(Math.random());
+        function at(a, b) { return g[(b & 63) * 64 + (a & 63)]; }
+        function val(u, v) {
+          var a = Math.floor(u), b = Math.floor(v), fx = u - a, fy = v - b; fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
+          return (at(a, b) * (1 - fx) + at(a + 1, b) * fx) * (1 - fy) + (at(a, b + 1) * (1 - fx) + at(a + 1, b + 1) * fx) * fy;
+        }
+        for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) {
+          var u = x / n, v = y / n, d = 1 - Math.min(1, Math.hypot(u - .5, v - .5) * 2), k = (y * n + x) * 4;
+          var f = val(u * 3, v * 4) * .5 + val(u * 7 + 9, v * 9) * .28 + val(u * 15 + 4, v * 18) * .15 + val(u * 29, v * 33) * .07;
+          im.data[k] = P.fog[0]; im.data[k + 1] = P.fog[1]; im.data[k + 2] = P.fog[2];
+          im.data[k + 3] = 255 * d * d * (3 - 2 * d) * Math.max(0, Math.min(1, (f - .28) * 2.1));
+        }
+        cx.putImageData(im, 0, 0);
+        return c;
+      });
+    }
+    function newPuff(anywhere) {
+      var side = Math.random() < .5 ? -1 : 1;
+      return { z: anywhere ? Math.pow(.055, Math.random()) : 1, ox: side * (.018 + Math.random() * .04), oy: -.004 + Math.random() * .016, s: .045 + Math.random() * .035, v: .13 + Math.random() * .06, a: .5 + Math.random() * .5, c: Math.floor(Math.random() * 3), flip: Math.random() < .5 ? -1 : 1, px: 0 };
+    }
+    function drawFog(dt, s) {
+      var hy = H * .61, unit = Math.max(W, H * .8), stirred = s - mouse.t < .3;
+      puffs.sort(function (a, b) { return b.z - a.z; });
+      for (var i = 0; i < puffs.length; i++) {
+        var p = puffs[i];
+        p.z *= Math.exp(-p.v * (1 + gust * 2.2) * dt);
+        if (p.z < .05) { puffs[i] = newPuff(false); continue; }
+        var k = 1 / p.z, w = unit * p.s * k, x = W / 2 + unit * p.ox * k, y = hy + unit * p.oy * k;
+        // a passing pointer nudges the clouds aside
+        if (stirred && Math.abs(mouse.x - x - p.px) < w * .4 && Math.abs(mouse.y - y) < w * .25) p.px += Math.max(-900, Math.min(900, mouse.vx)) * dt * .12;
+        p.px *= Math.exp(-.5 * dt);
+        ctx.globalAlpha = p.a * Math.min(1, (p.z - .05) / .09) * Math.min(1, (1 - p.z) / .3) * (.42 + gust * .35);
+        ctx.save(); ctx.translate(x + p.px, y); ctx.scale(p.flip, .5); ctx.drawImage(CLOUDS[p.c], -w / 2, -w / 2, w, w); ctx.restore();
+      }
+      ctx.globalAlpha = 1;
+    }
+    // a dune profile: a long windward slope up to a sharp crest, a steep slip face down
+    function shape(p, k) { return p < k ? Math.sin(p / k * Math.PI / 2) : Math.pow(Math.cos((p - k) / (1 - k) * Math.PI / 2), 1.6); }
+    function frac(v) { return v - Math.floor(v); }
+    function ridge(L, x, off) {
+      var u = (x + off) / W, h = .65 * shape(frac(u / L.len[0] + L.ph[0]), L.k) + .35 * shape(frac(u / L.len[1] + L.ph[1]), L.k - .05);
+      return H * L.base - H * L.amp * h;
+    }
+    function drawLayer(i, off) {
+      var L = LAYERS[i];
+      ctx.beginPath(); ctx.moveTo(0, H);
+      for (var x = 0; x <= W + 6; x += 6) ctx.lineTo(x, ridge(L, x, off));
+      ctx.lineTo(W, H); ctx.closePath();
+      var g = ctx.createLinearGradient(0, H * (L.base - L.amp), 0, H);
+      g.addColorStop(0, P.dunes[i]); g.addColorStop(1, i === 2 ? P.dunes[2] : P.dunes[Math.min(2, i + 1)]);
+      ctx.fillStyle = g; ctx.fill();
+      ctx.beginPath();
+      for (var x2 = 0; x2 <= W + 6; x2 += 6) { var y = ridge(L, x2, off); if (x2) ctx.lineTo(x2, y); else ctx.moveTo(x2, y); }
+      ctx.strokeStyle = P.hi[i]; ctx.lineWidth = 1.2; ctx.stroke();
+    }
+    function drawSun(t) {
+      var m = Math.min(W, H);
+        ctx.fillStyle = "#F2E6D0";
+        stars.forEach(function (s) { ctx.globalAlpha = .35 + .35 * Math.sin(t * 1.3 + s.p); ctx.fillRect(s.x, s.y, s.r, s.r); });
+        ctx.globalAlpha = 1;
+        var mx = W * .5, my = H * .3, mr = m * .3;
+        var mg = ctx.createRadialGradient(mx, my, mr * .96, mx, my, mr * 2.4); mg.addColorStop(0, "rgba(226,212,188,.13)"); mg.addColorStop(1, "rgba(226,212,188,0)");
+        ctx.fillStyle = mg; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "#12100E"; ctx.beginPath(); ctx.arc(mx, my, mr, 0, 6.283); ctx.fill();
+        ctx.strokeStyle = "rgba(236,224,202,.5)"; ctx.lineWidth = 1.4; ctx.stroke();
+    }
+    // weathered slabs standing far off in the haze
+    var SLABS = [[.07, .2, .032, .1], [.115, .12, .05, -.05], [.71, .1, .06, .04], [.875, .27, .028, -.08], [.925, .17, .045, .03]];
+    function drawSlabs(off) {
+      var L = LAYERS[0];
+      SLABS.forEach(function (b) {
+        var x = W * b[0], w = Math.max(16, W * b[2]), h = H * b[1], y = ridge(L, x + w / 2, off * L.par) + 14, lean = w * b[3];
+        var g = ctx.createLinearGradient(0, y - h, 0, y); g.addColorStop(0, P.slab[0]); g.addColorStop(1, P.slab[1]);
+        ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + lean, y - h); ctx.lineTo(x + lean + w * .7, y - h - w * .16); ctx.lineTo(x + lean + w, y - h * .93); ctx.lineTo(x + w, y); ctx.fill();
+      });
+    }
+    // a storm: for a while the fog comes faster and thicker, then it settles
+    function startStorm() { if (!storm && !reduceMotion) storm = { t: 0, dur: 13 }; }
+    function stepStorm(dt) {
+      storm.t += dt;
+      if (storm.t > storm.dur) { storm = null; gust = 0; return; }
+      gust = Math.pow(Math.sin(Math.PI * storm.t / storm.dur), 2);
+    }
+    function frame(t) {
+      raf = 0;
+      if (!siroSkin()) return;
+      var s = t / 1000, dt = last ? Math.min(.05, s - last) : .016; last = s;
+      if (!W) size();
+      var off = window.scrollY || 0;
+      if (siroScene.ready()) { siroScene.update(off, s); ctx.clearRect(0, 0, W, H); }
+      else {
+        ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+        drawSun(s);
+        drawSlabs(off);
+        drawLayer(0, off * LAYERS[0].par);
+        drawLayer(1, off * LAYERS[1].par);
+        drawLayer(2, off * LAYERS[2].par);
+      }
+      if (storm) stepStorm(dt);
+      drawFog(reduceMotion ? 0 : dt, s);
+      if (!reduceMotion && s > nextStorm) { startStorm(); nextStorm = s + 70 + Math.random() * 50; }
+      if (!document.hidden && (!reduceMotion || siroScene.busy())) raf = requestAnimationFrame(frame);
+    }
+    function run() {
+      if (raf) cancelAnimationFrame(raf); raf = 0; last = 0;
+      if (!siroSkin()) { ctx.clearRect(0, 0, W, H); return; }
+      size();
+      raf = requestAnimationFrame(frame);
+    }
+    window.addEventListener("resize", function () { if (siroSkin()) { size(); if (reduceMotion) frame(performance.now()); } });
+    window.addEventListener("scroll", function () { if (siroSkin() && reduceMotion) frame(performance.now()); }, { passive: true });
+    document.addEventListener("visibilitychange", function () { if (siroSkin() && !document.hidden && !raf) run(); });
+    window.addEventListener("pointermove", function (e) {
+      if (!siroSkin() || e.pointerType !== "mouse") return;
+      var now = performance.now() / 1000, dtm = Math.max(.008, now - mouse.t);
+      if (now - mouse.t < .2) { mouse.vx = (e.clientX - mouse.x) / dtm; mouse.vy = (e.clientY - mouse.y) / dtm; }
+      mouse.x = e.clientX; mouse.y = e.clientY; mouse.t = now;
+    }, { passive: true });
+    new MutationObserver(function () { if (siroSkin()) size(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    return { run: run, storm: function () { if (siroSkin()) startStorm(); }, startSoon: function () { nextStorm = (performance.now() / 1000) + 3; } };
+  })();
+
+  // music for the desert: generated live with Web Audio (a drone, a low voice, wind, deep drums,
+  // a slow melody in a Phrygian-dominant scale). Starts only from a click; the choice is remembered.
+  var siroMusic = (function () {
+    var btn = $("musicBtn"), AC = window.AudioContext || window.webkitAudioContext;
+    if (!btn || !AC) return { stop: function () {}, sync: function () {} };
+    var ac = null, master = null, verb = null, timer = 0, on = false, nextBar = 0, bar = 0;
+    var BPM = 56, BEAT = 60 / BPM, BAR = BEAT * 4, D3 = 146.83;
+    var SCALE = [0, 1, 4, 5, 7, 8, 10];
+    var MOTIFS = [
+      [[0, 4, 1.5], [1.5, 5, .5], [2, 4, 2]],
+      [[0, 7, 2], [2, 5, 1], [3, 4, 1]],
+      [[0, 4, 1], [1, 2, 1], [2, 1, 1], [3, 0, 3]],
+      [[0, 0, 1], [1, 1, 1], [2, 2, 2.5]],
+      [[0.5, 7, 1.5], [2, 8, 1], [3, 7, 3]]
+    ];
+    function deg(d) { var o = Math.floor(d / 7); return SCALE[((d % 7) + 7) % 7] + 12 * o; }
+    function hz(semi) { return D3 * Math.pow(2, semi / 12); }
+    function noiseBuffer(sec) {
+      var len = Math.floor(ac.sampleRate * sec), b = ac.createBuffer(1, len, ac.sampleRate), d = b.getChannelData(0);
+      for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      return b;
+    }
+    function lfo(freq, depth, target, offset) {
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.frequency.value = freq; g.gain.value = depth; o.connect(g); g.connect(target); o.start();
+      if (offset !== undefined) target.value = offset;
+    }
+    function build() {
+      ac = new AC();
+      master = ac.createGain(); master.gain.value = 0;
+      var comp = ac.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3;
+      master.connect(comp); comp.connect(ac.destination);
+      // a long, dark hall
+      verb = ac.createConvolver();
+      var len = ac.sampleRate * 5, ir = ac.createBuffer(2, len, ac.sampleRate);
+      for (var c = 0; c < 2; c++) { var d = ir.getChannelData(c); for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+      verb.buffer = ir;
+      var wet = ac.createGain(); wet.gain.value = .5; verb.connect(wet); wet.connect(master);
+      // drone on D
+      var lp = ac.createBiquadFilter(); lp.type = "lowpass"; lp.Q.value = 5;
+      var drone = ac.createGain(); drone.gain.value = .2;
+      [[36.71, -7], [36.71, 7], [73.42, 0], [110, 4]].forEach(function (p) { var o = ac.createOscillator(); o.type = "sawtooth"; o.frequency.value = p[0]; o.detune.value = p[1]; o.connect(lp); o.start(); });
+      lfo(.045, 110, lp.frequency, 190);
+      var sub = ac.createOscillator(), sg = ac.createGain(); sub.frequency.value = 36.71; sg.gain.value = .35; sub.connect(sg); sg.connect(drone); sub.start();
+      lp.connect(drone); drone.connect(master);
+      var ds = ac.createGain(); ds.gain.value = .25; drone.connect(ds); ds.connect(verb);
+      // a low voice: two saws through moving formants
+      var voice = ac.createGain();
+      lfo(.031, .045, voice.gain, .06);
+      var f1 = ac.createBiquadFilter(), f2 = ac.createBiquadFilter();
+      f1.type = f2.type = "bandpass"; f1.Q.value = 9; f2.Q.value = 12;
+      lfo(.06, 160, f1.frequency, 520); lfo(.05, 260, f2.frequency, 980);
+      [73.42, 110.0].forEach(function (f) { var o = ac.createOscillator(); o.type = "sawtooth"; o.frequency.value = f; lfo(4.6, 7, o.detune); o.connect(f1); o.connect(f2); o.start(); });
+      f1.connect(voice); f2.connect(voice); voice.connect(master); voice.connect(verb);
+      // wind
+      var n = ac.createBufferSource(); n.buffer = noiseBuffer(3); n.loop = true;
+      var bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = .9;
+      lfo(.07, 420, bp.frequency, 650);
+      var wg = ac.createGain(); lfo(.11, .035, wg.gain, .05);
+      n.connect(bp); bp.connect(wg); wg.connect(master); wg.connect(verb); n.start();
+    }
+    function drum(t, v) {
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.frequency.setValueAtTime(v > .7 ? 92 : 74, t); o.frequency.exponentialRampToValueAtTime(36, t + .5);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + 1.5);
+      o.connect(g); g.connect(master);
+      var s = ac.createGain(); s.gain.value = .45; g.connect(s); s.connect(verb);
+      o.start(t); o.stop(t + 1.6);
+      var nb = ac.createBufferSource(); nb.buffer = noiseBuffer(.3);
+      var nl = ac.createBiquadFilter(); nl.type = "lowpass"; nl.frequency.value = 380;
+      var ng = ac.createGain(); ng.gain.setValueAtTime(v * .35, t); ng.gain.exponentialRampToValueAtTime(.0001, t + .28);
+      nb.connect(nl); nl.connect(ng); ng.connect(master); nb.start(t); nb.stop(t + .3);
+    }
+    function note(t, semi, dur) {
+      var f = hz(semi + 12), o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain(), g2 = ac.createGain(), lp = ac.createBiquadFilter();
+      o.type = "triangle"; o2.type = "sine";
+      o.frequency.setValueAtTime(f * .97, t); o.frequency.linearRampToValueAtTime(f, t + .22);
+      o2.frequency.setValueAtTime(f * 2, t);
+      var vib = ac.createOscillator(), vg = ac.createGain(); vib.frequency.value = 5.2; vg.gain.setValueAtTime(0, t); vg.gain.linearRampToValueAtTime(f * .007, t + dur * .5);
+      vib.connect(vg); vg.connect(o.frequency);
+      lp.type = "lowpass"; lp.frequency.value = 1700;
+      g2.gain.value = .25; o2.connect(g2); g2.connect(lp); o.connect(lp); lp.connect(g);
+      g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.075, t + .35); g.gain.setValueAtTime(.075, t + Math.max(.4, dur - .5)); g.gain.linearRampToValueAtTime(.0001, t + dur + .3);
+      var dry = ac.createGain(); dry.gain.value = .55; g.connect(dry); dry.connect(master); g.connect(verb);
+      [o, o2, vib].forEach(function (x) { x.start(t); x.stop(t + dur + .4); });
+    }
+    function scheduleBar(t, n) {
+      if (n >= 2) {
+        drum(t, .85); drum(t + BEAT * 2.5, .4); drum(t + BEAT * 3, .5);
+        if (n % 4 === 3) { drum(t + BEAT * 3.5, .45); drum(t + BEAT * 3.75, .6); }
+      }
+      if (n >= 3 && n % 2 === 1 && Math.random() < .85) {
+        var m = MOTIFS[Math.floor(Math.random() * MOTIFS.length)], lift = Math.random() < .3 ? 7 : 0;
+        m.forEach(function (p) { note(t + p[0] * BEAT, deg(p[1] + lift), p[2] * BEAT); });
+      }
+    }
+    function tick() { while (nextBar < ac.currentTime + 1.2) { scheduleBar(nextBar, bar); nextBar += BAR; bar++; } }
+    function play() {
+      if (!ac) build();
+      ac.resume();
+      master.gain.cancelScheduledValues(ac.currentTime);
+      master.gain.setValueAtTime(master.gain.value, ac.currentTime);
+      master.gain.linearRampToValueAtTime(.8, ac.currentTime + 3);
+      nextBar = ac.currentTime + .15; bar = 0;
+      clearInterval(timer); timer = setInterval(tick, 250); tick();
+      on = true; sync();
+    }
+    function stop(keepPref) {
+      if (ac && on) {
+        master.gain.cancelScheduledValues(ac.currentTime);
+        master.gain.setValueAtTime(master.gain.value, ac.currentTime);
+        master.gain.linearRampToValueAtTime(0, ac.currentTime + 1.2);
+        clearInterval(timer); timer = 0;
+        setTimeout(function () { if (!on && ac) ac.suspend(); }, 1400);
+      }
+      on = false; sync();
+      if (!keepPref) try { localStorage.removeItem("lb_music"); } catch (e) {}
+    }
+    function sync() {
+      btn.setAttribute("aria-pressed", String(on));
+      btn.title = on ? T("Stop the desert music", "Matikan musik gurun") : T("Play desert music", "Putar musik gurun");
+      btn.setAttribute("aria-label", btn.title);
+    }
+    btn.addEventListener("click", function () {
+      if (on) stop(false);
+      else { play(); try { localStorage.setItem("lb_music", "1"); } catch (e) {} }
+    });
+    // browsers only let sound start from a gesture: if it was on last time, the first click starts it
+    function armResume() {
+      var want = false; try { want = localStorage.getItem("lb_music") === "1"; } catch (e) {}
+      if (!want) return;
+      function go(e) {
+        document.removeEventListener("pointerdown", go, true);
+        if (siroSkin() && !on && !(e && e.target && e.target.closest && e.target.closest("#musicBtn"))) play();
+      }
+      document.addEventListener("pointerdown", go, true);
+    }
+    sync();
+    return { stop: stop, arm: armResume, sync: sync };
+  })();
+
+  // the opening titles, once per visit
+  function siroIntro() {
+    if (reduceMotion) return;
+    try { if (sessionStorage.getItem("lb_siro_intro")) return; sessionStorage.setItem("lb_siro_intro", "1"); } catch (e) {}
+    var box = el("div", "siro-intro"), t = el("div", "di-title");
+    box.setAttribute("aria-hidden", "true");
+    "CROWNBOARD".split("").forEach(function (c, i) { var s = el("span", "", c); s.style.animationDelay = (150 + i * 70) + "ms"; t.appendChild(s); });
+    box.appendChild(el("div", "di-pre", T("Notes from the dry season", "Catatan dari musim kering")));
+    box.appendChild(t);
+    box.appendChild(el("div", "di-sub", "Sirocco"));
+    document.body.appendChild(box);
+    setTimeout(function () { box.classList.add("out"); }, 2500);
+    setTimeout(function () { box.remove(); }, 3500);
+  }
+  function siroOn() { siroSky.run(); siroSky.startSoon(); siroMusic.arm(); }
+  if (siroSkin()) { siroIntro(); siroOn(); }
 
   // ---------- start ----------
   if (!document.querySelector('.periods button[data-p="' + period + '"]')) period = "7d";
