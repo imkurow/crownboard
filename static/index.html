@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Hanken+Grotesk:wght@400;500;600&display=swap">
-<script>try{var sk=localStorage.getItem("lb_skin");if(sk==="ascii"){document.documentElement.classList.add("skin-ascii");document.write('<link rel="stylesheet" id="monoFont" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Pixelify+Sans:wght@500;700&display=swap">');}else if(sk==="sirocco"){document.documentElement.classList.add("skin-sirocco");document.write('<link rel="stylesheet" id="siroFont" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Barlow:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,400&display=swap">');}}catch(e){}</script>
+<script>try{var sk=localStorage.getItem("lb_skin");if(sk==="ascii"){document.documentElement.classList.add("skin-ascii");document.write('<link rel="stylesheet" id="monoFont" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Pixelify+Sans:wght@500;700&display=swap">');}else if(sk==="sirocco"){document.documentElement.classList.add("skin-sirocco");document.write('<link rel="stylesheet" id="siroFont" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Barlow:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,400&display=swap">');}else if(sk==="tyrant"){document.documentElement.classList.add("skin-tyrant");document.write('<link rel="stylesheet" id="tyrFont" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;600;700&family=Marcellus&family=Barlow:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,400&display=swap">');}}catch(e){}</script>
 <script>try{var t=localStorage.getItem("lb_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var sn=localStorage.getItem("lb_snow");if(sn==="off"||(sn!=="on"&&matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.classList.add("no-snow");}catch(e){}</script>
 <style>
   :root {
@@ -1344,8 +1344,8 @@
      in the haze, a dark disc behind the champion, basalt monoliths numbered I, II, III, fog
      that rolls in from the horizon, and a storm now and then.
      ===================================================================================== */
-  .siro-gl, .siro-sky, .siro-title, .siro-eyebrow, .siro-intro, .music-btn { display: none; }
-  :root.skin-sirocco {
+  .cine-gl, .siro-sky, .siro-title, .siro-eyebrow, .siro-intro, .music-btn { display: none; }
+  :root:is(.skin-sirocco, .skin-tyrant) {
     --display: "Marcellus", "Barlow", system-ui, sans-serif;
     --text: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
     --stage: transparent; --glow: transparent; --night: 0;
@@ -1356,7 +1356,7 @@
     --glass: rgba(15, 13, 11, .66); --glass-2: rgba(15, 13, 11, .45);
     color-scheme: dark;
   }
-  :root.skin-sirocco[data-theme="dark"] {
+  :root:is(.skin-sirocco, .skin-tyrant)[data-theme="dark"] {
     --ember: #DCC9A4; --sand: #A8977A; --oasis: #F1E6D0; --on-ember: #14110E;
     --fog: #0B0A09; --paper: #1A1714; --panel: #141210; --ink: #EFE8DB; --ink-2: #BDB3A2; --ink-3: #8D8475; --rule: rgba(239, 232, 219, .1); --edge: rgba(239, 232, 219, .2);
     --signal: #DCC9A4; --gold: #A8977A; --up: #8FCB7A; --down: #EE6A45; --err: #EE6A45;
@@ -1365,7 +1365,7 @@
     color-scheme: dark; --night: 1;
   }
   @media (prefers-color-scheme: dark) {
-    :root.skin-sirocco:not([data-theme="light"]) {
+    :root:is(.skin-sirocco, .skin-tyrant):not([data-theme="light"]) {
       --ember: #DCC9A4; --sand: #A8977A; --oasis: #F1E6D0; --on-ember: #14110E;
       --fog: #0B0A09; --paper: #1A1714; --panel: #141210; --ink: #EFE8DB; --ink-2: #BDB3A2; --ink-3: #8D8475; --rule: rgba(239, 232, 219, .1); --edge: rgba(239, 232, 219, .2);
       --signal: #DCC9A4; --gold: #A8977A; --up: #8FCB7A; --down: #EE6A45; --err: #EE6A45;
@@ -1374,86 +1374,86 @@
       color-scheme: dark; --night: 1;
     }
   }
-  :root.skin-sirocco body { font-family: var(--text); background: var(--fog); }
-  :root.skin-sirocco :is(.siro-gl, .siro-sky) { display: block; position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
-  :root.skin-sirocco ::selection { background: var(--ember); color: var(--on-ember); }
-  :root.skin-sirocco :focus-visible { outline: 1px solid var(--ember); outline-offset: 3px; }
+  :root:is(.skin-sirocco, .skin-tyrant) body { font-family: var(--text); background: var(--fog); }
+  :root:is(.skin-sirocco, .skin-tyrant) :is(.cine-gl, .siro-sky) { display: block; position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+  :root:is(.skin-sirocco, .skin-tyrant) ::selection { background: var(--ember); color: var(--on-ember); }
+  :root:is(.skin-sirocco, .skin-tyrant) :focus-visible { outline: 1px solid var(--ember); outline-offset: 3px; }
   /* the holiday dressing does not belong in the desert */
-  :root.skin-sirocco :is(.lights, .snow-fall, .snowcap, .orn.wreath, .orn.crown, .orn.santa, .spark, .ascii-art, .ascii-bubble) { display: none !important; }
+  :root:is(.skin-sirocco, .skin-tyrant) :is(.lights, .snow-fall, .snowcap, .orn.wreath, .orn.crown, .orn.santa, .spark, .ascii-art, .ascii-bubble) { display: none !important; }
 
   /* header: an eyebrow, then the title set wide */
-  :root.skin-sirocco .siro-eyebrow {
+  :root:is(.skin-sirocco, .skin-tyrant) .siro-eyebrow {
     display: flex; align-items: center; gap: 14px; margin: 0 0 14px;
     font: 600 11px/1 var(--text); letter-spacing: .42em; text-transform: uppercase; color: var(--ember);
   }
-  :root.skin-sirocco .siro-eyebrow::after { content: ""; flex: 0 1 120px; height: 1px; background: linear-gradient(90deg, var(--ember), transparent); }
-  :root.skin-sirocco .top h1 {
+  :root:is(.skin-sirocco, .skin-tyrant) .siro-eyebrow::after { content: ""; flex: 0 1 120px; height: 1px; background: linear-gradient(90deg, var(--ember), transparent); }
+  :root:is(.skin-sirocco, .skin-tyrant) .top h1 {
     font: 700 clamp(30px, 5.4vw, 60px)/1.05 var(--display); letter-spacing: .05em; text-transform: uppercase; max-width: none;
     margin-right: 0; text-shadow: 0 2px 24px color-mix(in srgb, var(--ember) 30%, transparent);
   }
-  :root.skin-sirocco .brand-mark { width: .62em; height: .62em; margin-right: .45em; vertical-align: .04em; }
-  :root.skin-sirocco .brand-mark path, :root.skin-sirocco .brand-mark rect { fill: var(--sand); }
-  :root.skin-sirocco .brand-mark .lead { fill: var(--ember); }
-  :root.skin-sirocco .top { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  :root.skin-sirocco .top .tools { order: -1; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
-  :root.skin-sirocco .lede { font-size: 17px; max-width: 60ch; color: var(--ink-2); }
-  :root.skin-sirocco .lede strong { color: var(--ember); font-weight: 600; }
-  :root.skin-sirocco :is(.me-chip, .theme-btn, .picker-btn) {
+  :root:is(.skin-sirocco, .skin-tyrant) .brand-mark { width: .62em; height: .62em; margin-right: .45em; vertical-align: .04em; }
+  :root:is(.skin-sirocco, .skin-tyrant) .brand-mark path, :root:is(.skin-sirocco, .skin-tyrant) .brand-mark rect { fill: var(--sand); }
+  :root:is(.skin-sirocco, .skin-tyrant) .brand-mark .lead { fill: var(--ember); }
+  :root:is(.skin-sirocco, .skin-tyrant) .top { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  :root:is(.skin-sirocco, .skin-tyrant) .top .tools { order: -1; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+  :root:is(.skin-sirocco, .skin-tyrant) .lede { font-size: 17px; max-width: 60ch; color: var(--ink-2); }
+  :root:is(.skin-sirocco, .skin-tyrant) .lede strong { color: var(--ember); font-weight: 600; }
+  :root:is(.skin-sirocco, .skin-tyrant) :is(.me-chip, .theme-btn, .picker-btn) {
     background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     border: 1px solid var(--edge); border-radius: 2px; color: var(--ink); box-shadow: none;
   }
-  :root.skin-sirocco :is(.me-chip, .theme-btn, .picker-btn):hover { border-color: var(--ember); }
-  :root.skin-sirocco .me-chip { font: 600 12px/1 var(--text); letter-spacing: .16em; text-transform: uppercase; }
-  :root.skin-sirocco .wrapped-btn { background: var(--ember); border-color: var(--ember); color: var(--on-ember); }
-  :root.skin-sirocco .wrapped-btn svg { color: inherit; }
-  :root.skin-sirocco .music-btn { display: inline-flex; align-items: center; justify-content: center; }
-  :root.skin-sirocco .music-btn[aria-pressed="true"] { color: var(--ember); border-color: var(--ember); }
+  :root:is(.skin-sirocco, .skin-tyrant) :is(.me-chip, .theme-btn, .picker-btn):hover { border-color: var(--ember); }
+  :root:is(.skin-sirocco, .skin-tyrant) .me-chip { font: 600 12px/1 var(--text); letter-spacing: .16em; text-transform: uppercase; }
+  :root:is(.skin-sirocco, .skin-tyrant) .wrapped-btn { background: var(--ember); border-color: var(--ember); color: var(--on-ember); }
+  :root:is(.skin-sirocco, .skin-tyrant) .wrapped-btn svg { color: inherit; }
+  :root:is(.skin-sirocco, .skin-tyrant) .music-btn { display: inline-flex; align-items: center; justify-content: center; }
+  :root:is(.skin-sirocco, .skin-tyrant) .music-btn[aria-pressed="true"] { color: var(--ember); border-color: var(--ember); }
   .music-btn .eq { display: none; }
   .music-btn[aria-pressed="true"] .note { display: none; }
   .music-btn[aria-pressed="true"] .eq { display: block; }
   .music-btn .eq rect { animation: siro-eq 1s ease-in-out infinite alternate; transform-origin: 50% 100%; transform-box: fill-box; }
   .music-btn .eq rect:nth-child(2) { animation-delay: -.4s; } .music-btn .eq rect:nth-child(3) { animation-delay: -.7s; }
   @keyframes siro-eq { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
-  :root.skin-sirocco .skin-btn { font: 700 15px/1 var(--text); }
-  :root.skin-sirocco .periods { background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--edge); border-radius: 2px; }
-  :root.skin-sirocco .periods button { font: 600 12px/1.2 var(--text); letter-spacing: .16em; text-transform: uppercase; border-radius: 1px; }
-  :root.skin-sirocco .periods button[aria-pressed="true"] { color: var(--on-ember); }
-  :root.skin-sirocco .periods .thumb { background: var(--ember); border-radius: 1px; }
-  :root.skin-sirocco .picker-btn { font: 500 13px/1 var(--text); letter-spacing: .1em; text-transform: uppercase; }
-  :root.skin-sirocco .picker-btn .v { color: var(--ember); }
-  :root.skin-sirocco .periods.picker-menu { background: var(--paper); }
-  :root.skin-sirocco .periods.picker-menu button[aria-pressed="true"] { background: var(--ember); color: var(--on-ember); }
-  :root.skin-sirocco .metric-note { color: var(--ink-2); }
-  :root.skin-sirocco .ny-pill { background: var(--glass); border: 1px solid var(--edge); border-radius: 2px; }
+  :root:is(.skin-sirocco, .skin-tyrant) .skin-btn { font: 700 15px/1 var(--text); }
+  :root:is(.skin-sirocco, .skin-tyrant) .periods { background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--edge); border-radius: 2px; }
+  :root:is(.skin-sirocco, .skin-tyrant) .periods button { font: 600 12px/1.2 var(--text); letter-spacing: .16em; text-transform: uppercase; border-radius: 1px; }
+  :root:is(.skin-sirocco, .skin-tyrant) .periods button[aria-pressed="true"] { color: var(--on-ember); }
+  :root:is(.skin-sirocco, .skin-tyrant) .periods .thumb { background: var(--ember); border-radius: 1px; }
+  :root:is(.skin-sirocco, .skin-tyrant) .picker-btn { font: 500 13px/1 var(--text); letter-spacing: .1em; text-transform: uppercase; }
+  :root:is(.skin-sirocco, .skin-tyrant) .picker-btn .v { color: var(--ember); }
+  :root:is(.skin-sirocco, .skin-tyrant) .periods.picker-menu { background: var(--paper); }
+  :root:is(.skin-sirocco, .skin-tyrant) .periods.picker-menu button[aria-pressed="true"] { background: var(--ember); color: var(--on-ember); }
+  :root:is(.skin-sirocco, .skin-tyrant) .metric-note { color: var(--ink-2); }
+  :root:is(.skin-sirocco, .skin-tyrant) .ny-pill { background: var(--glass); border: 1px solid var(--edge); border-radius: 2px; }
 
   /* podium: open desert, sandstone monoliths */
-  :root.skin-sirocco .stage { background: transparent; border: 0; border-radius: 0; overflow: visible; }
-  :root.skin-sirocco .stage::before { background: radial-gradient(45% 50% at 50% 50%, color-mix(in srgb, var(--ember) 14%, transparent), transparent 70%); }
-  :root.skin-sirocco .stage::after { display: none; }
-  :root.skin-sirocco .seat { text-shadow: 0 1px 12px var(--fog), 0 0 3px var(--fog); }
-  :root.skin-sirocco .ring { background: none; border: 1px solid var(--edge); padding: 4px; }
-  :root.skin-sirocco .seat[data-pos="1"] .ring::before { display: none; }
-  :root.skin-sirocco .seat[data-pos="1"] .ring { border-color: var(--oasis); animation: siro-oasis 4s ease-in-out infinite; }
-  :root.skin-sirocco .ring .av { position: relative; }
+  :root:is(.skin-sirocco, .skin-tyrant) .stage { background: transparent; border: 0; border-radius: 0; overflow: visible; }
+  :root:is(.skin-sirocco, .skin-tyrant) .stage::before { background: radial-gradient(45% 50% at 50% 50%, color-mix(in srgb, var(--ember) 14%, transparent), transparent 70%); }
+  :root:is(.skin-sirocco, .skin-tyrant) .stage::after { display: none; }
+  :root:is(.skin-sirocco, .skin-tyrant) .seat { text-shadow: 0 1px 12px var(--fog), 0 0 3px var(--fog); }
+  :root:is(.skin-sirocco, .skin-tyrant) .ring { background: none; border: 1px solid var(--edge); padding: 4px; }
+  :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="1"] .ring::before { display: none; }
+  :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="1"] .ring { border-color: var(--oasis); animation: siro-oasis 4s ease-in-out infinite; }
+  :root:is(.skin-sirocco, .skin-tyrant) .ring .av { position: relative; }
   @keyframes siro-oasis {
     0%, 100% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--oasis) 30%, transparent), 0 0 22px color-mix(in srgb, var(--oasis) 35%, transparent); }
     50% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--oasis) 25%, transparent), 0 0 38px color-mix(in srgb, var(--oasis) 60%, transparent); }
   }
-  :root.skin-sirocco .siro-title {
+  :root:is(.skin-sirocco, .skin-tyrant) .siro-title {
     display: flex; align-items: center; gap: 8px; position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%);
     font: 600 10px/1 var(--text); letter-spacing: .38em; text-transform: uppercase; color: var(--oasis); white-space: nowrap; pointer-events: none; margin-right: -.38em;
   }
-  :root.skin-sirocco .siro-title::before, :root.skin-sirocco .siro-title::after { content: ""; width: 22px; height: 1px; background: currentColor; opacity: .6; }
-  :root.skin-sirocco .seat[data-pos="1"] .ring:not(.vacant) { margin-top: 26px; }
-  :root.skin-sirocco .who .name { font: 600 16px/1.2 var(--text); letter-spacing: .06em; }
-  :root.skin-sirocco .seat[data-pos="1"] .who .name { font-size: 18px; }
-  :root.skin-sirocco .who .team { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--ink-3); }
-  :root.skin-sirocco .who .num { font: 700 clamp(22px, 3vw, 32px)/1 var(--display); letter-spacing: .04em; }
-  :root.skin-sirocco .seat[data-pos="1"] .who .num { font-size: clamp(30px, 4.4vw, 46px); color: var(--ember); }
-  :root.skin-sirocco .who .unit { font-size: 10.5px; letter-spacing: .28em; text-transform: uppercase; }
-  :root.skin-sirocco :is(.badge, .src, .mv.new) { background: none; border: 1px solid currentColor; border-radius: 1px; font-family: var(--text); letter-spacing: .1em; }
-  :root.skin-sirocco .badge { color: var(--ember); }
-  :root.skin-sirocco .plinth {
+  :root:is(.skin-sirocco, .skin-tyrant) .siro-title::before, :root:is(.skin-sirocco, .skin-tyrant) .siro-title::after { content: ""; width: 22px; height: 1px; background: currentColor; opacity: .6; }
+  :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="1"] .ring:not(.vacant) { margin-top: 26px; }
+  :root:is(.skin-sirocco, .skin-tyrant) .who .name { font: 600 16px/1.2 var(--text); letter-spacing: .06em; }
+  :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="1"] .who .name { font-size: 18px; }
+  :root:is(.skin-sirocco, .skin-tyrant) .who .team { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--ink-3); }
+  :root:is(.skin-sirocco, .skin-tyrant) .who .num { font: 700 clamp(22px, 3vw, 32px)/1 var(--display); letter-spacing: .04em; }
+  :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="1"] .who .num { font-size: clamp(30px, 4.4vw, 46px); color: var(--ember); }
+  :root:is(.skin-sirocco, .skin-tyrant) .who .unit { font-size: 10.5px; letter-spacing: .28em; text-transform: uppercase; }
+  :root:is(.skin-sirocco, .skin-tyrant) :is(.badge, .src, .mv.new) { background: none; border: 1px solid currentColor; border-radius: 1px; font-family: var(--text); letter-spacing: .1em; }
+  :root:is(.skin-sirocco, .skin-tyrant) .badge { color: var(--ember); }
+  :root:is(.skin-sirocco, .skin-tyrant) .plinth {
     background:
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
       repeating-linear-gradient(180deg, transparent 0 17px, rgba(0, 0, 0, .06) 17px 18px),
@@ -1461,76 +1461,76 @@
     box-shadow: inset 0 1px 0 rgba(255, 240, 210, .5), inset -14px 0 24px -12px rgba(60, 30, 5, .45), inset 14px 0 24px -14px rgba(255, 230, 180, .25);
     border-radius: 0;
   }
-  :root.skin-sirocco[data-theme="dark"] .plinth { filter: brightness(.72); }
-  @media (prefers-color-scheme: dark) { :root.skin-sirocco:not([data-theme="light"]) .plinth { filter: brightness(.72); } }
-  :root.skin-sirocco .plinth::before { background: linear-gradient(180deg, #8B8273, #6D6558); clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%); }
-  :root.skin-sirocco .plinth::after { height: 2px; background: rgba(255, 235, 200, .35); }
-  :root.skin-sirocco .seat[data-pos="1"] .plinth::after { background: var(--ember); }
-  :root.skin-sirocco .plinth .rank { position: relative; font-size: 0; background: none; color: transparent; padding-top: 22px; }
-  :root.skin-sirocco .plinth .rank::after {
+  :root:is(.skin-sirocco, .skin-tyrant)[data-theme="dark"] .plinth { filter: brightness(.72); }
+  @media (prefers-color-scheme: dark) { :root:is(.skin-sirocco, .skin-tyrant):not([data-theme="light"]) .plinth { filter: brightness(.72); } }
+  :root:is(.skin-sirocco, .skin-tyrant) .plinth::before { background: linear-gradient(180deg, #8B8273, #6D6558); clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%); }
+  :root:is(.skin-sirocco, .skin-tyrant) .plinth::after { height: 2px; background: rgba(255, 235, 200, .35); }
+  :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="1"] .plinth::after { background: var(--ember); }
+  :root:is(.skin-sirocco, .skin-tyrant) .plinth .rank { position: relative; font-size: 0; background: none; color: transparent; padding-top: 22px; }
+  :root:is(.skin-sirocco, .skin-tyrant) .plinth .rank::after {
     display: block; font: 400 54px/1 "Marcellus", Georgia, "Times New Roman", serif; letter-spacing: .06em; color: rgba(50, 26, 8, .55);
     text-shadow: 0 1px 0 rgba(255, 236, 200, .55), 0 -1px 0 rgba(40, 18, 4, .35);
   }
-  :root.skin-sirocco .plinth .rank::before {
+  :root:is(.skin-sirocco, .skin-tyrant) .plinth .rank::before {
     display: block; margin-bottom: 8px; font: 600 9.5px/1 var(--text); letter-spacing: .4em; text-transform: uppercase; color: rgba(50, 26, 8, .5); margin-right: -.4em;
   }
-  :root.skin-sirocco .seat[data-pos="1"] .plinth .rank::after { content: "I"; font-size: 70px; }
-  :root.skin-sirocco .seat[data-pos="2"] .plinth .rank::after { content: "II"; }
-  :root.skin-sirocco .seat[data-pos="3"] .plinth .rank::after { content: "III"; }
-  :root.skin-sirocco .seat[data-pos="1"] .plinth .rank::before { content: "First stone"; }
-  :root.skin-sirocco .seat[data-pos="2"] .plinth .rank::before { content: "Second stone"; }
-  :root.skin-sirocco .seat[data-pos="3"] .plinth .rank::before { content: "Third stone"; }
-  :root.skin-sirocco[lang="id"] .seat[data-pos="1"] .plinth .rank::before { content: "Batu pertama"; }
-  :root.skin-sirocco[lang="id"] .seat[data-pos="2"] .plinth .rank::before { content: "Batu kedua"; }
-  :root.skin-sirocco[lang="id"] .seat[data-pos="3"] .plinth .rank::before { content: "Batu ketiga"; }
-  :root.skin-sirocco .plinth .mv { position: relative; z-index: 1; background: rgba(30, 15, 5, .35); color: #FBEBD0; }
+  :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="1"] .plinth .rank::after { content: "I"; font-size: 70px; }
+  :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="2"] .plinth .rank::after { content: "II"; }
+  :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="3"] .plinth .rank::after { content: "III"; }
+  :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="1"] .plinth .rank::before { content: "First stone"; }
+  :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="2"] .plinth .rank::before { content: "Second stone"; }
+  :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="3"] .plinth .rank::before { content: "Third stone"; }
+  :root:is(.skin-sirocco, .skin-tyrant)[lang="id"] .seat[data-pos="1"] .plinth .rank::before { content: "Batu pertama"; }
+  :root:is(.skin-sirocco, .skin-tyrant)[lang="id"] .seat[data-pos="2"] .plinth .rank::before { content: "Batu kedua"; }
+  :root:is(.skin-sirocco, .skin-tyrant)[lang="id"] .seat[data-pos="3"] .plinth .rank::before { content: "Batu ketiga"; }
+  :root:is(.skin-sirocco, .skin-tyrant) .plinth .mv { position: relative; z-index: 1; background: rgba(30, 15, 5, .35); color: #FBEBD0; }
 
   /* panels: glass over the sand */
-  :root.skin-sirocco :is(.rest, .rail-card) {
+  :root:is(.skin-sirocco, .skin-tyrant) :is(.rest, .rail-card) {
     background: var(--glass); -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1);
     border: 1px solid var(--edge); border-radius: 2px; box-shadow: 0 20px 50px -30px var(--shadow);
   }
-  :root.skin-sirocco .rest { border-top: 1px solid color-mix(in srgb, var(--ember) 60%, transparent); }
-  :root.skin-sirocco .row { border-top: 1px solid var(--rule); }
-  :root.skin-sirocco .row .pos { font: 700 13px/1 var(--display); letter-spacing: .06em; }
-  :root.skin-sirocco .row .pos .pen { background: none; color: var(--ember); box-shadow: none; clip-path: none; font: 700 13px/1 var(--display); min-width: 0; }
-  :root.skin-sirocco .row .name { font-weight: 600; letter-spacing: .02em; }
-  :root.skin-sirocco .row .team { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
-  :root.skin-sirocco .row .num { font: 700 18px/1 var(--display); letter-spacing: .04em; }
-  :root.skin-sirocco .row.me { background: color-mix(in srgb, var(--ember) 9%, transparent); box-shadow: inset 2px 0 0 var(--ember); }
-  :root.skin-sirocco :is(.row .track, .hl-bar, .model .track, .g-bar, .bd .bprog, .bp-prog, .quote-time) { height: 3px; border-radius: 0; background: var(--rule); }
-  :root.skin-sirocco :is(.row .track, .hl-bar, .model .track, .g-bar, .bd .bprog, .bp-prog) > b {
+  :root:is(.skin-sirocco, .skin-tyrant) .rest { border-top: 1px solid color-mix(in srgb, var(--ember) 60%, transparent); }
+  :root:is(.skin-sirocco, .skin-tyrant) .row { border-top: 1px solid var(--rule); }
+  :root:is(.skin-sirocco, .skin-tyrant) .row .pos { font: 700 13px/1 var(--display); letter-spacing: .06em; }
+  :root:is(.skin-sirocco, .skin-tyrant) .row .pos .pen { background: none; color: var(--ember); box-shadow: none; clip-path: none; font: 700 13px/1 var(--display); min-width: 0; }
+  :root:is(.skin-sirocco, .skin-tyrant) .row .name { font-weight: 600; letter-spacing: .02em; }
+  :root:is(.skin-sirocco, .skin-tyrant) .row .team { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
+  :root:is(.skin-sirocco, .skin-tyrant) .row .num { font: 700 18px/1 var(--display); letter-spacing: .04em; }
+  :root:is(.skin-sirocco, .skin-tyrant) .row.me { background: color-mix(in srgb, var(--ember) 9%, transparent); box-shadow: inset 2px 0 0 var(--ember); }
+  :root:is(.skin-sirocco, .skin-tyrant) :is(.row .track, .hl-bar, .model .track, .g-bar, .bd .bprog, .bp-prog, .quote-time) { height: 3px; border-radius: 0; background: var(--rule); }
+  :root:is(.skin-sirocco, .skin-tyrant) :is(.row .track, .hl-bar, .model .track, .g-bar, .bd .bprog, .bp-prog) > b {
     border-radius: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--ember) 35%, transparent), var(--ember) 70%, var(--sand));
     background-size: 200% 100%; animation: siro-flow 6s linear infinite;
   }
   @keyframes siro-flow { to { background-position: -200% 0; } }
-  :root.skin-sirocco .quote-time b { background: var(--ember); }
-  :root.skin-sirocco .rail-card h2 { gap: 10px; font: 600 11px/1.3 var(--text); letter-spacing: .3em; text-transform: uppercase; color: var(--ink); }
-  :root.skin-sirocco .rail-card h2::before { content: ""; width: 7px; height: 7px; flex: none; background: var(--ember); transform: rotate(45deg); }
-  :root.skin-sirocco .live-dot, :root.skin-sirocco .live-dot::after { background: var(--ember); }
-  :root.skin-sirocco .quotes blockquote { font: italic 400 17px/1.55 "Cormorant Garamond", Georgia, serif; padding-top: 22px; }
-  :root.skin-sirocco .quotes blockquote::before { content: "\201C"; top: -16px; font: 400 52px/1 "Marcellus", Georgia, serif; color: var(--ember); }
-  :root.skin-sirocco .quotes figcaption strong { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--ember); }
-  :root.skin-sirocco .quote-nav button { border-radius: 1px; border-color: var(--edge); }
-  :root.skin-sirocco :is(.act .rate, .hl-row .v) { font: 700 14px/1 var(--display); }
+  :root:is(.skin-sirocco, .skin-tyrant) .quote-time b { background: var(--ember); }
+  :root:is(.skin-sirocco, .skin-tyrant) .rail-card h2 { gap: 10px; font: 600 11px/1.3 var(--text); letter-spacing: .3em; text-transform: uppercase; color: var(--ink); }
+  :root:is(.skin-sirocco, .skin-tyrant) .rail-card h2::before { content: ""; width: 7px; height: 7px; flex: none; background: var(--ember); transform: rotate(45deg); }
+  :root:is(.skin-sirocco, .skin-tyrant) .live-dot, :root:is(.skin-sirocco, .skin-tyrant) .live-dot::after { background: var(--ember); }
+  :root:is(.skin-sirocco, .skin-tyrant) .quotes blockquote { font: italic 400 17px/1.55 "Cormorant Garamond", Georgia, serif; padding-top: 22px; }
+  :root:is(.skin-sirocco, .skin-tyrant) .quotes blockquote::before { content: "\201C"; top: -16px; font: 400 52px/1 "Marcellus", Georgia, serif; color: var(--ember); }
+  :root:is(.skin-sirocco, .skin-tyrant) .quotes figcaption strong { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--ember); }
+  :root:is(.skin-sirocco, .skin-tyrant) .quote-nav button { border-radius: 1px; border-color: var(--edge); }
+  :root:is(.skin-sirocco, .skin-tyrant) :is(.act .rate, .hl-row .v) { font: 700 14px/1 var(--display); }
 
   /* dialogs, buttons, toasts */
-  :root.skin-sirocco dialog { background: var(--paper); border: 1px solid var(--edge); border-top: 2px solid var(--ember); border-radius: 2px; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .55); }
-  :root.skin-sirocco dialog::backdrop { background: rgba(20, 10, 4, .55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
-  :root.skin-sirocco :is(.dlg h2, .dt-head h2, .bp h2) { font: 700 20px/1.2 var(--display); letter-spacing: .14em; text-transform: uppercase; }
-  :root.skin-sirocco .dt-figure .big { font: 700 42px/1 var(--display); color: var(--ember); letter-spacing: .02em; }
-  :root.skin-sirocco .facts dd { font: 700 16px/1.2 var(--display); }
-  :root.skin-sirocco .btn { border-radius: 1px; background: var(--ember); border-color: var(--ember); color: var(--on-ember); font: 600 12.5px/1 var(--text); letter-spacing: .18em; text-transform: uppercase; padding: 12px 18px; }
-  :root.skin-sirocco .btn.ghost { background: transparent; color: var(--ink); border-color: var(--edge); }
-  :root.skin-sirocco .btn.quiet { background: none; color: var(--ink-2); border-color: transparent; }
-  :root.skin-sirocco .chip[aria-pressed="true"] { background: var(--ember); border-color: var(--ember); color: var(--on-ember); }
-  :root.skin-sirocco .toast { background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--edge); border-radius: 2px; }
-  :root.skin-sirocco .bar.on b { background: var(--ember); }
-  :root.skin-sirocco .x { border-radius: 1px; }
-  :root.skin-sirocco .ny-big b { background: none; color: var(--ink); -webkit-background-clip: border-box; background-clip: border-box; filter: none; text-shadow: 0 0 30px var(--ember); font-family: var(--display); }
+  :root:is(.skin-sirocco, .skin-tyrant) dialog { background: var(--paper); border: 1px solid var(--edge); border-top: 2px solid var(--ember); border-radius: 2px; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .55); }
+  :root:is(.skin-sirocco, .skin-tyrant) dialog::backdrop { background: rgba(20, 10, 4, .55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  :root:is(.skin-sirocco, .skin-tyrant) :is(.dlg h2, .dt-head h2, .bp h2) { font: 700 20px/1.2 var(--display); letter-spacing: .14em; text-transform: uppercase; }
+  :root:is(.skin-sirocco, .skin-tyrant) .dt-figure .big { font: 700 42px/1 var(--display); color: var(--ember); letter-spacing: .02em; }
+  :root:is(.skin-sirocco, .skin-tyrant) .facts dd { font: 700 16px/1.2 var(--display); }
+  :root:is(.skin-sirocco, .skin-tyrant) .btn { border-radius: 1px; background: var(--ember); border-color: var(--ember); color: var(--on-ember); font: 600 12.5px/1 var(--text); letter-spacing: .18em; text-transform: uppercase; padding: 12px 18px; }
+  :root:is(.skin-sirocco, .skin-tyrant) .btn.ghost { background: transparent; color: var(--ink); border-color: var(--edge); }
+  :root:is(.skin-sirocco, .skin-tyrant) .btn.quiet { background: none; color: var(--ink-2); border-color: transparent; }
+  :root:is(.skin-sirocco, .skin-tyrant) .chip[aria-pressed="true"] { background: var(--ember); border-color: var(--ember); color: var(--on-ember); }
+  :root:is(.skin-sirocco, .skin-tyrant) .toast { background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--edge); border-radius: 2px; }
+  :root:is(.skin-sirocco, .skin-tyrant) .bar.on b { background: var(--ember); }
+  :root:is(.skin-sirocco, .skin-tyrant) .x { border-radius: 1px; }
+  :root:is(.skin-sirocco, .skin-tyrant) .ny-big b { background: none; color: var(--ink); -webkit-background-clip: border-box; background-clip: border-box; filter: none; text-shadow: 0 0 30px var(--ember); font-family: var(--display); }
 
   /* the opening titles, once per visit */
-  :root.skin-sirocco .siro-intro {
+  :root:is(.skin-sirocco, .skin-tyrant) .siro-intro {
     display: grid; place-content: center; justify-items: center; gap: 18px; position: fixed; inset: 0; z-index: 90; background: #0B0A09; color: #EFE8DB; pointer-events: none; text-align: center;
   }
   .siro-intro .di-pre { font: 500 11px/1 "Barlow", sans-serif; letter-spacing: .6em; text-transform: uppercase; opacity: 0; animation: siro-fade 1s .2s forwards; margin-right: -.6em; }
@@ -1543,54 +1543,209 @@
   @keyframes siro-out { to { opacity: 0; visibility: hidden; } }
 
   @media (max-width: 640px) {
-    :root.skin-sirocco .top h1 { font-size: 24px; letter-spacing: .18em; margin-right: -.18em; }
-    :root.skin-sirocco .siro-eyebrow { font-size: 9.5px; letter-spacing: .3em; }
-    :root.skin-sirocco .plinth .rank { padding-top: 14px; }
-    :root.skin-sirocco .plinth .rank::after { font-size: 34px; }
-    :root.skin-sirocco .seat[data-pos="1"] .plinth .rank::after { font-size: 44px; }
-    :root.skin-sirocco .plinth .rank::before { font-size: 7.5px; letter-spacing: .2em; margin-right: -.2em; }
-    :root.skin-sirocco .who .name, :root.skin-sirocco .seat[data-pos="1"] .who .name { font-size: 13.5px; }
-    :root.skin-sirocco .who .num { font-size: 17px; }
-    :root.skin-sirocco .seat[data-pos="1"] .who .num { font-size: 22px; }
-    :root.skin-sirocco .siro-title { font-size: 8.5px; letter-spacing: .24em; }
-    :root.skin-sirocco .periods button { font-size: 11px; letter-spacing: .08em; }
+    :root:is(.skin-sirocco, .skin-tyrant) .top h1 { font-size: 24px; letter-spacing: .18em; margin-right: -.18em; }
+    :root:is(.skin-sirocco, .skin-tyrant) .siro-eyebrow { font-size: 9.5px; letter-spacing: .3em; }
+    :root:is(.skin-sirocco, .skin-tyrant) .plinth .rank { padding-top: 14px; }
+    :root:is(.skin-sirocco, .skin-tyrant) .plinth .rank::after { font-size: 34px; }
+    :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="1"] .plinth .rank::after { font-size: 44px; }
+    :root:is(.skin-sirocco, .skin-tyrant) .plinth .rank::before { font-size: 7.5px; letter-spacing: .2em; margin-right: -.2em; }
+    :root:is(.skin-sirocco, .skin-tyrant) .who .name, :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="1"] .who .name { font-size: 13.5px; }
+    :root:is(.skin-sirocco, .skin-tyrant) .who .num { font-size: 17px; }
+    :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="1"] .who .num { font-size: 22px; }
+    :root:is(.skin-sirocco, .skin-tyrant) .siro-title { font-size: 8.5px; letter-spacing: .24em; }
+    :root:is(.skin-sirocco, .skin-tyrant) .periods button { font-size: 11px; letter-spacing: .08em; }
   }
-  :root.skin-sirocco .music-btn { position: relative; }
-  :root.skin-sirocco .music-btn svg { position: absolute; inset: 0; margin: auto; width: 18px; height: 18px; }
-  :root.skin-sirocco .who :is(.team, .unit, .chips) { color: var(--ink-2); }
-  :root.skin-sirocco .plinth { text-shadow: none; }
-  :root.skin-sirocco .plinth .rank::before { color: rgba(235, 224, 204, .7); }
-  :root.skin-sirocco .plinth .rank::after { color: rgba(235, 224, 204, .82); }
-  @media (prefers-reduced-motion: reduce) { :root.skin-sirocco :is(.ring, .track > b, .hl-bar > b, .g-bar > b), .music-btn .eq rect { animation: none !important; } }
-  :root.skin-sirocco .who :is(.team, .unit, .chips) { color: var(--ink); opacity: .85; }
+  :root:is(.skin-sirocco, .skin-tyrant) .music-btn { position: relative; }
+  :root:is(.skin-sirocco, .skin-tyrant) .music-btn svg { position: absolute; inset: 0; margin: auto; width: 18px; height: 18px; }
+  :root:is(.skin-sirocco, .skin-tyrant) .who :is(.team, .unit, .chips) { color: var(--ink-2); }
+  :root:is(.skin-sirocco, .skin-tyrant) .plinth { text-shadow: none; }
+  :root:is(.skin-sirocco, .skin-tyrant) .plinth .rank::before { color: rgba(235, 224, 204, .7); }
+  :root:is(.skin-sirocco, .skin-tyrant) .plinth .rank::after { color: rgba(235, 224, 204, .82); }
+  @media (prefers-reduced-motion: reduce) { :root:is(.skin-sirocco, .skin-tyrant) :is(.ring, .track > b, .hl-bar > b, .g-bar > b), .music-btn .eq rect { animation: none !important; } }
+  :root:is(.skin-sirocco, .skin-tyrant) .who :is(.team, .unit, .chips) { color: var(--ink); opacity: .85; }
   :root.skin-ascii .picker-btn { border-radius: 0; border-color: var(--edge); box-shadow: 3px 3px 0 var(--hard); font: 700 12px/1 var(--text); letter-spacing: .06em; text-transform: uppercase; }
   :root.skin-ascii .periods.picker-menu button[aria-pressed="true"] { background: var(--coral); color: var(--on-coral); }
   @media (max-width: 640px) {
     .pickers, .picker-btn, .picker-btn .v { min-width: 0; }
     .picker-btn { padding: 0 8px 0 10px; gap: 6px; }
-    :root.skin-sirocco .picker-btn { font-size: 11px; letter-spacing: .04em; }
+    :root:is(.skin-sirocco, .skin-tyrant) .picker-btn { font-size: 11px; letter-spacing: .04em; }
   }
   @media (min-width: 641px) {
-    :root.skin-sirocco .seat[data-pos="1"] { --plinth: 250px; }
-    :root.skin-sirocco .seat[data-pos="2"] { --plinth: 176px; }
-    :root.skin-sirocco .seat[data-pos="3"] { --plinth: 128px; }
-    :root.skin-sirocco .top h1 { font-size: clamp(44px, 7.4vw, 92px); }
-    :root.skin-sirocco .podium { gap: 0 5px; }
+    :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="1"] { --plinth: 250px; }
+    :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="2"] { --plinth: 176px; }
+    :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="3"] { --plinth: 128px; }
+    :root:is(.skin-sirocco, .skin-tyrant) .top h1 { font-size: clamp(44px, 7.4vw, 92px); }
+    :root:is(.skin-sirocco, .skin-tyrant) .podium { gap: 0 5px; }
   }
-  :root.skin-sirocco .plinth .rank::after, :root.skin-sirocco .plinth .rank::before { text-shadow: none; }
-  :root.skin-sirocco .plinth .rank { text-align: center; }
+  :root:is(.skin-sirocco, .skin-tyrant) .plinth .rank::after, :root:is(.skin-sirocco, .skin-tyrant) .plinth .rank::before { text-shadow: none; }
+  :root:is(.skin-sirocco, .skin-tyrant) .plinth .rank { text-align: center; }
   /* depth on the page itself: monoliths lit from the moon's side, with a shadow on the ground */
-  :root.skin-sirocco .plinth {
+  :root:is(.skin-sirocco, .skin-tyrant) .plinth {
     background:
       linear-gradient(100deg, rgba(0, 0, 0, .62), rgba(0, 0, 0, .12) 46%, rgba(255, 226, 178, .16) 88%, rgba(255, 232, 196, .42) 99%),
       radial-gradient(120% 70% at 80% 0, rgba(255, 224, 176, .2), transparent 60%),
       linear-gradient(180deg, #6A5D4C, #3A3229 55%, #171411);
     box-shadow: inset 0 2px 0 rgba(255, 232, 196, .35), inset 0 -40px 50px -20px rgba(0, 0, 0, .6), -34px 26px 60px -10px rgba(0, 0, 0, .55);
   }
-  :root.skin-sirocco .plinth::before { height: 22px; background: linear-gradient(100deg, #4B4236, #A8957A 70%, #E6D2AE); clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%); }
-  :root.skin-sirocco .ring .av { box-shadow: inset -8px -10px 18px rgba(0, 0, 0, .38), inset 5px 6px 12px rgba(255, 240, 214, .2), 0 14px 26px -8px rgba(0, 0, 0, .6); }
-  :root.skin-sirocco .who .chips * { color: inherit; }
-  :root.skin-sirocco .av { text-shadow: none; }
+  :root:is(.skin-sirocco, .skin-tyrant) .plinth::before { height: 22px; background: linear-gradient(100deg, #4B4236, #A8957A 70%, #E6D2AE); clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%); }
+  :root:is(.skin-sirocco, .skin-tyrant) .ring .av { box-shadow: inset -8px -10px 18px rgba(0, 0, 0, .38), inset 5px 6px 12px rgba(255, 240, 214, .2), 0 14px 26px -8px rgba(0, 0, 0, .6); }
+  :root:is(.skin-sirocco, .skin-tyrant) .who .chips * { color: inherit; }
+  :root:is(.skin-sirocco, .skin-tyrant) .av { text-shadow: none; }
+
+  /* =====================================================================================
+     TYRANT skin: Sirocco's stage, moved indoors. A black hall with two towering leaded
+     windows, the sun behind them, a gold-edged stair and a throne that belongs to number one.
+     Dark mode is gold and green, light mode is embers. The throne is a render of our own model.
+     ===================================================================================== */
+  .for-tyr { display: none; }
+  :root.skin-tyrant .for-tyr { display: inline; } :root.skin-tyrant .for-siro { display: none; }
+  :root.skin-tyrant .siro-gl, :root.skin-sirocco .tyr-gl { display: none !important; }
+  :root.skin-tyrant, :root.skin-tyrant[data-theme="dark"] {
+    --display: "Grenze Gotisch", "Barlow", serif;
+    --ember: #D8C296; --sand: #AE9565; --oasis: #EDDDB4; --on-ember: #120D03;
+    --fog: #050807; --paper: #101815; --panel: #0C1310; --ink: #E9EFE8; --ink-2: #B4C2B8; --ink-3: #83938A; --rule: rgba(220, 240, 226, .1); --edge: rgba(200, 235, 212, .2);
+    --signal: #D8C296; --gold: #C9A35A; --up: #8FE08A; --down: #F07A55; --err: #F07A55; --silver: #AEBBB3; --bronze: #C48A52;
+    --glass: rgba(7, 12, 10, .7); --glass-2: rgba(7, 12, 10, .5);
+    --stone: linear-gradient(180deg, #1B1F1E, #0F1211 55%, #060707); --stone-top: linear-gradient(100deg, #141716, #484A42 70%, #A3916A);
+  }
+  :root.skin-tyrant[data-theme="light"] {
+    --ember: #DDA47E; --sand: #C9A35A; --oasis: #EBC9A0; --on-ember: #1A0A04;
+    --fog: #0A0504; --paper: #1B110D; --panel: #150C09; --ink: #F3EAE2; --ink-2: #CBB7A9; --ink-3: #9B8577; --rule: rgba(245, 225, 210, .1); --edge: rgba(245, 215, 195, .2);
+    --signal: #DDA47E; --glass: rgba(14, 8, 6, .7); --glass-2: rgba(14, 8, 6, .5);
+    --stone: linear-gradient(180deg, #3A2B24, #221713 55%, #0D0806); --stone-top: linear-gradient(100deg, #2B1D17, #77543F 70%, #C08A63);
+  }
+  :root.skin-tyrant .top h1 { font-weight: 600; letter-spacing: .02em; text-transform: none; text-shadow: 0 2px 18px var(--fog), 0 0 50px var(--fog); }
+  :root.skin-tyrant :is(.lede, .siro-eyebrow) { text-shadow: 0 0 10px var(--fog), 0 0 22px var(--fog); }
+  :root.skin-tyrant .skin-btn { font: 400 19px/1 var(--text); }
+  :root.skin-tyrant .stage::before { background: none; }
+  :root.skin-tyrant .plinth {
+    filter: none !important;
+    background: linear-gradient(100deg, rgba(0, 0, 0, .5), rgba(0, 0, 0, .05) 50%, rgba(255, 170, 90, .1) 92%, rgba(255, 190, 120, .22)), var(--stone);
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, .1), inset 0 -40px 50px -20px rgba(0, 0, 0, .7), 0 26px 60px -10px rgba(0, 0, 0, .7);
+  }
+  :root.skin-tyrant .plinth::before { background: var(--stone-top); }
+  :root.skin-tyrant .plinth::after { background: linear-gradient(90deg, transparent, var(--sand) 20% 80%, transparent); opacity: .8; }
+  :root.skin-tyrant .plinth .rank::after { font: 600 60px/1 var(--display); color: var(--sand); }
+  :root.skin-tyrant .seat[data-pos="1"] .plinth .rank::after { font-size: 78px; color: var(--oasis); }
+  :root.skin-tyrant .plinth .rank::before { color: var(--ink-2); }
+  :root.skin-tyrant .seat[data-pos="1"] .plinth .rank::before { content: "The throne"; }
+  :root.skin-tyrant .seat[data-pos="2"] .plinth .rank::before { content: "Next in line"; }
+  :root.skin-tyrant .seat[data-pos="3"] .plinth .rank::before { content: "Still plotting"; }
+  :root.skin-tyrant[lang="id"] .seat[data-pos="1"] .plinth .rank::before { content: "Takhta"; }
+  :root.skin-tyrant[lang="id"] .seat[data-pos="2"] .plinth .rank::before { content: "Calon penerus"; }
+  :root.skin-tyrant[lang="id"] .seat[data-pos="3"] .plinth .rank::before { content: "Masih menyusun siasat"; }
+  /* The throne is part of the scene. The podium is a fixed layer whose three seats are pinned to
+     points in that scene by placeSeats(); scrolling pulls the camera back until the list appears. */
+  :root.skin-tyrant .podium { position: fixed; inset: 0; z-index: 0; display: block; max-width: none; margin: 0; padding: 0; pointer-events: none; }
+  :root.skin-tyrant .stage { padding: 0; min-height: 0; }
+  :root.skin-tyrant :is(.stage-cap, .siro-title) { display: none; }
+  :root.skin-tyrant .seat { position: absolute; left: 0; top: 0; width: 190px; transform-origin: 50% 100%; will-change: transform; visibility: hidden; }
+  :root.skin-tyrant .seat.placed { visibility: visible; }
+  :root.skin-tyrant .seat .who { pointer-events: auto; padding: 0; }
+  :root.skin-tyrant .seat:not([data-pos="1"]) .who::before { content: ""; position: absolute; z-index: -1; inset: -12px -34px -6px; background: radial-gradient(closest-side, rgba(4, 6, 6, .74), rgba(4, 6, 6, .45) 60%, transparent); }
+  :root.skin-tyrant .seat .ring:not(.vacant) { margin: 0 auto 12px; --size: 78px; }
+  :root.skin-tyrant .seat[data-pos="1"] .ring:not(.vacant) { --size: 100px; }
+  :root.skin-tyrant .seat[data-pos="1"] .who .num { font-size: 40px; }
+  :root.skin-tyrant .plinth { position: absolute; top: 100%; left: 0; right: 0; height: auto; padding: 14px 0 0; background: none !important; box-shadow: none; animation: none !important; }
+  :root.skin-tyrant .plinth::before, :root.skin-tyrant .plinth::after, :root.skin-tyrant .seat[data-pos="1"] .plinth .rank { display: none; }
+  :root.skin-tyrant .plinth .rank { padding: 0; }
+  :root.skin-tyrant .plinth .rank::after { font-size: 34px !important; }
+  :root.skin-tyrant .plinth .mv { position: absolute; left: calc(50% + 38px); top: 22px; margin: 0; }
+  :root.skin-tyrant .seat[data-pos="1"] .plinth .mv { left: 50%; top: 14px; transform: translateX(-50%); }
+  :root.skin-tyrant :is(.rest, .rails) { position: relative; z-index: 2; }
+  :root.skin-tyrant .rest { background: rgba(7, 9, 9, .82); }
+  :root.skin-tyrant .tyr-gl { -webkit-mask-image: linear-gradient(#000 84%, transparent); mask-image: linear-gradient(#000 84%, transparent); }
+  @media (min-width: 1500px) { :root.skin-tyrant .rail { margin-top: var(--hero, 100vh) !important; } }
+  :root.skin-tyrant .who .num, :root.skin-tyrant :is(.row .num, .act .rate, .hl-row .v), :root.skin-tyrant .row .pos, :root.skin-tyrant .row .pos .pen, :root.skin-tyrant .dt-figure .big, :root.skin-tyrant .facts dd { font-family: "Marcellus", Georgia, serif; }
+  :root.skin-tyrant .plinth .rank::after { font-family: "Marcellus", Georgia, serif !important; }
+  :root.skin-tyrant :is(.dlg h2, .dt-head h2, .bp h2) { font-size: 27px; font-weight: 600; letter-spacing: .02em; text-transform: none; }
+  :root.skin-tyrant .siro-intro { background: #060604; }
+  :root.skin-tyrant .siro-intro .di-title { font-family: var(--display); font-weight: 600; letter-spacing: .04em; }
+  :root.skin-tyrant .siro-intro .di-sub { color: var(--sand); }
+  /* the title stands between the two windows */
+  /* the spire rises behind the header */
+  :root.skin-tyrant .stage { position: relative; z-index: 0; }
+  :root.skin-tyrant :is(.top, .controls) { position: relative; z-index: 3; }
+  :root.skin-tyrant .brand-mark { margin-right: .28em; }
+  @media (min-width: 641px) {
+  }
+  @media (max-width: 640px) {
+    :root.skin-tyrant body { overflow-x: clip; }
+    :root.skin-tyrant .top h1 { font-size: 40px; letter-spacing: .02em; margin-right: 0; }
+    :root.skin-tyrant .seat { width: 140px; }
+    :root.skin-tyrant .seat[data-pos="1"] .who .num { font-size: 32px; }
+    :root.skin-tyrant .who .unit { font-size: 8.5px; letter-spacing: .12em; }
+  }
+  /* The header stays off the throne: name and summary on the left, buttons and filters on the right. */
+  @media (min-width: 900px) {
+    :root.skin-tyrant .top { position: absolute; left: 0; right: 0; top: 34px; padding: 0 40px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 10px 190px; align-items: start; }
+    :root.skin-tyrant .top > div:first-child { grid-column: 1; grid-row: 1 / 3; }
+    :root.skin-tyrant .top .tools { grid-column: 2; grid-row: 1; order: 0; gap: 6px; }
+    :root.skin-tyrant .top .controls { grid-column: 2; grid-row: 2; margin: 0; gap: 6px; justify-content: flex-end; }
+    :root.skin-tyrant .top .pickers { margin-left: 0; gap: 6px; }
+    :root.skin-tyrant .top .metric-note { text-align: right; max-width: none; }
+    :root.skin-tyrant .top h1 { font-size: clamp(38px, 3.9vw, 58px); line-height: 1; gap: 14px; }
+    :root.skin-tyrant .top .siro-eyebrow { font-size: 10.5px; letter-spacing: .26em; margin-bottom: 12px; }
+    :root.skin-tyrant .lede { margin-top: 12px; font-size: 15.5px; }
+    :root.skin-tyrant .lede .fine { font-size: 13px; }
+    :root.skin-tyrant .top .me-chip { height: 38px; padding: 0 12px; font-size: 11.5px; letter-spacing: .1em; }
+    :root.skin-tyrant .top .theme-btn { width: 38px; height: 38px; }
+    :root.skin-tyrant .top .controls button { font-size: 11.5px; letter-spacing: .08em; }
+    :root.skin-tyrant .top .controls .periods:not(.picker-menu) button { padding-left: 11px; padding-right: 11px; }
+  }
+  @media (min-width: 900px) and (max-width: 1699px) {
+    :root.skin-tyrant .top #meChip { font-size: 0; gap: 0; padding: 0 5px; letter-spacing: 0; }
+    :root.skin-tyrant .top #meChip > :not(.av) { font-size: 0; }
+    :root.skin-tyrant .top .me-chip { padding: 0 10px; }
+  }
+  @media (max-width: 899px) {
+    :root.skin-tyrant .top { text-align: center; justify-items: center; isolation: isolate; }
+    :root.skin-tyrant .top::before { content: ""; position: absolute; z-index: -1; inset: -90px -16px -30px; background: linear-gradient(rgba(5, 7, 7, .94) 72%, transparent); }
+    :root.skin-tyrant .top .tools { width: 100%; justify-content: center; }
+    :root.skin-tyrant .siro-eyebrow { display: none; }
+    :root.skin-tyrant .lede { margin-left: auto; margin-right: auto; max-width: 34ch; font-size: 15.5px; }
+  }
+  .ttl-doom { display: none; } :root.skin-tyrant .ttl { display: none; } :root.skin-tyrant .ttl-doom { display: inline; }
+  /* the theme list */
+  .skin-picker { flex: none !important; }
+  .skin-picker .periods.picker-menu { left: auto; right: 0; min-width: 172px; width: max-content; z-index: 30; }
+  .skin-picker .picker-menu .ic { width: 28px; flex: none; opacity: .75; font: 700 13px/1 "JetBrains Mono", ui-monospace, Menlo, monospace; }
+  /* the opening shot: wide-screen bars, the name over the hall, everything else waiting */
+  :root.skin-tyrant :is(.top, .rest, .rails) { transition: opacity 1.4s ease; }
+  :root.doom-opening :is(.top, .rest, .rails) { transition: none; opacity: 0; pointer-events: none; }
+  .doom-intro { position: fixed; inset: 0; z-index: 90; display: grid; place-content: center; justify-items: center; text-align: center; color: #EEF1EA; animation: dm-in 2.2s ease-out both; }
+  .doom-intro::before, .doom-intro::after { content: ""; position: absolute; left: 0; right: 0; height: 10.5vh; background: #000; transition: transform 1.2s cubic-bezier(.6, 0, .2, 1); }
+  .doom-intro::before { top: 0; } .doom-intro::after { bottom: 0; }
+  .doom-intro .dm-title { font: 400 clamp(19px, 3.6vw, 34px)/1 "Marcellus", serif; letter-spacing: .62em; margin-right: -.62em; color: #DDE3DE; animation: dm-line 5s 3.6s both; }
+  .doom-intro .dm-skip { position: absolute; z-index: 1; right: 28px; bottom: calc(5.25vh - 16px); padding: 9px 12px; background: none; border: 0; color: #7E8A84; font: 500 12px/1 "Barlow", sans-serif; letter-spacing: .08em; cursor: pointer; animation: siro-fade .8s 1.5s both; }
+  .doom-intro .dm-skip:hover { color: #E9EEEA; }
+  .doom-intro.cut :is(.dm-magic, .dm-pre, .dm-title, .dm-skip), .doom-intro.out .dm-skip { opacity: 0; transition: opacity .3s; animation: none; }
+  .doom-intro.out { pointer-events: none; } .doom-intro.out::before { transform: translateY(-101%); } .doom-intro.out::after { transform: translateY(101%); }
+  @keyframes dm-in { from { background: #000; } to { background: transparent; } }
+  @keyframes dm-line { 0% { opacity: 0; } 20%, 78% { opacity: 1; } 100% { opacity: 0; } }
+  @media (max-width: 640px) { .doom-intro .dm-skip { right: 12px; } }
+  .doom-intro :is(.dm-magic, .dm-title) { transform: translateY(23vh); }
+  .doom-intro .dm-magic { height: 300px; }
+  .doom-intro.has-magic .dm-title { display: none; }
+  /* the short titles of the plain themes */
+  .plain-intro { position: fixed; inset: 0; z-index: 90; display: grid; place-content: center; justify-items: center; gap: 14px; background: var(--fog); color: var(--ink); pointer-events: none; animation: siro-fade .25s both; }
+  .plain-intro .brand-mark { width: 74px; height: 74px; animation: pi-rise .8s cubic-bezier(.2, .9, .3, 1.2) both; }
+  .plain-intro .pi-title { font: 500 clamp(34px, 6vw, 60px)/1.1 var(--display); animation: pi-rise .7s .25s ease-out both; }
+  .plain-intro.is-ascii { justify-items: start; gap: 10px; font: 500 15px/1.4 var(--text); }
+  .plain-intro.is-ascii .pi-cmd { color: var(--ink-2); clip-path: inset(0 100% 0 0); animation: pi-type .5s steps(24) forwards; }
+  .plain-intro.is-ascii .pi-bar { color: var(--coral); clip-path: inset(0 100% 0 0); animation: pi-type .6s .45s steps(20) forwards; }
+  .plain-intro.is-ascii .pi-title { font: 700 clamp(34px, 6vw, 60px)/1.1 var(--display); animation: pi-type .3s 1s steps(10) both; }
+  .plain-intro.out { opacity: 0; transition: opacity .5s; animation: none; }
+  @keyframes pi-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes pi-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  .doom-gate { position: fixed; inset: 0; z-index: 91; display: grid; place-content: center; justify-items: center; gap: 26px; background: #020303; }
+  .doom-gate button { background: none; border: 0; cursor: pointer; opacity: 0; transition: opacity .6s; } .doom-gate.ready button { opacity: 1; }
+  .doom-gate .dm-enter { display: grid; justify-items: center; gap: 26px; }
+  .doom-gate .dm-name { font: 400 clamp(19px, 3.6vw, 34px)/1 "Marcellus", serif; letter-spacing: .62em; margin-right: -.62em; color: #DDE3DE; }
+  .doom-gate .dm-cue { padding: 13px 34px; border: 1px solid rgba(226, 207, 160, .5); color: #E2CFA0; font: 500 13px/1 "Barlow", sans-serif; letter-spacing: .3em; text-indent: .3em; text-transform: uppercase; }
+  .doom-gate .dm-enter:hover .dm-cue { background: #E2CFA0; color: #0A0D0B; }
+  .doom-gate .dm-enter:focus-visible { outline: none; } .doom-gate .dm-enter:focus-visible .dm-cue { outline: 2px solid #E2CFA0; outline-offset: 4px; }
+  .doom-gate .dm-quiet { color: #8C9A92; font: 500 13px/1 "Barlow", sans-serif; padding: 8px; } .doom-gate .dm-quiet:hover { color: #DDE5E0; }
 </style>
 </head>
 <body>
@@ -1602,8 +1757,8 @@
       <pre class="ascii-logo" aria-hidden="true">    /\
 /\_/  \_/\
 |________|</pre>
-      <p class="siro-eyebrow" aria-hidden="true">⟦Notes from the dry season‖Catatan dari musim kering⟧</p>
-      <h1><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 44V16L19 32.2V44Z"/><path class="lead" d="M21 44V31.7L32 6L43 31.7V44Z"/><path d="M45 44V33.3L56 26V44Z"/><rect x="8" y="47" width="48" height="9" rx="2"/></svg>__LB_TITLE__</h1>
+      <p class="siro-eyebrow" aria-hidden="true"><span class="for-siro">⟦Notes from the dry season‖Catatan dari musim kering⟧</span><span class="for-tyr">⟦One throne, everyone wants it‖Takhta satu, yang mau semua⟧</span></p>
+      <h1><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 44V16L19 32.2V44Z"/><path class="lead" d="M21 44V31.7L32 6L43 31.7V44Z"/><path d="M45 44V33.3L56 26V44Z"/><rect x="8" y="47" width="48" height="9" rx="2"/></svg><span class="ttl">__LB_TITLE__</span><span class="ttl-doom">Doomboard</span></h1>
       <p class="lede" id="lede">⟦Loading the leaderboard…‖Memuat peringkat…⟧</p>
       <p class="ny-pill" id="nyPill" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9Z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8Z" opacity=".7"/></svg><span class="ny-lbl"></span><span class="ny-time"></span></p>
     </div>
@@ -1614,7 +1769,7 @@
       <button type="button" class="me-chip" id="meChip" hidden></button>
       <button type="button" class="theme-btn lang-btn" data-lang-switch="⟦id‖en⟧" aria-label="⟦Switch to Bahasa Indonesia‖Ganti ke bahasa Inggris⟧" title="⟦Switch to Bahasa Indonesia‖Ganti ke bahasa Inggris⟧">⟦ID‖EN⟧</button>
       <button type="button" class="theme-btn music-btn" id="musicBtn" aria-pressed="false" aria-label="⟦Play desert music‖Putar musik gurun⟧"><svg class="note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><svg class="eq" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="5" width="3.5" height="15" rx="1"/><rect x="10.25" y="5" width="3.5" height="15" rx="1"/><rect x="16.5" y="5" width="3.5" height="15" rx="1"/></svg></button>
-      <button type="button" class="theme-btn skin-btn" id="skinBtn" aria-label="⟦Change theme‖Ganti tema⟧">&gt;_</button>
+      <div class="picker skin-picker"><button type="button" class="theme-btn skin-btn" id="skinBtn" aria-haspopup="true" aria-expanded="false" aria-label="⟦Change theme‖Ganti tema⟧">&gt;_</button><div class="periods picker-menu" id="skinMenu" role="group" aria-label="⟦Theme‖Tema⟧"><span class="thumb" aria-hidden="true"></span></div></div>
       <button type="button" class="theme-btn snow-btn" id="snowBtn" aria-pressed="true" aria-label="⟦Christmas effects‖Efek natal⟧">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M9.6 4.4 12 6.4l2.4-2M9.6 19.6 12 17.6l2.4 2M4.1 10.6l3-.9-.6-3.1M19.9 13.4l-3 .9.6 3.1M4.1 13.4l3 .9-.6 3.1M19.9 10.6l-3-.9.6-3.1"/><path class="slash" d="M4 4l16 16" stroke-width="1.9"/></svg>
       </button>
@@ -2689,8 +2844,8 @@
   // the source and rank-by menus: a button that names the current choice, a small list under it
   function closePickers() { document.querySelectorAll(".picker.open").forEach(function (p) { p._close(); }); }
   document.querySelectorAll(".picker").forEach(function (pk) {
-    var btn = pk.querySelector(".picker-btn"), menu = pk.querySelector(".picker-menu"), v = btn.querySelector(".v");
-    function sync() { var on = menu.querySelector('button[aria-pressed="true"]'); v.textContent = on ? on.textContent : ""; }
+    var btn = pk.querySelector(".picker-btn, .skin-btn"), menu = pk.querySelector(".picker-menu"), v = btn.querySelector(".v");
+    function sync() { if (!v) return; var on = menu.querySelector('button[aria-pressed="true"]'); v.textContent = on ? on.textContent : ""; }
     function setOpen(o) {
       pk.classList.toggle("open", o);
       btn.setAttribute("aria-expanded", String(o));
@@ -2712,7 +2867,7 @@
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
     var o = document.querySelector(".picker.open");
-    if (o) { o._close(); o.querySelector(".picker-btn").focus(); }
+    if (o) { o._close(); o.querySelector(".picker-btn, .skin-btn").focus(); }
   });
 
   window.addEventListener("resize", function () { moveThumb(); });
@@ -2745,17 +2900,24 @@
 
   // ---------- skins: the classic board, or the same board as a terminal (ASCII) ----------
   // Add a skin by listing it here and styling html.skin-<name>; the choice is kept per browser.
-  var SKINS = [{ id: "classic", name: "Classic", icon: ">_" }, { id: "ascii", name: "ASCII", icon: "\u2235" }, { id: "sirocco", name: "Sirocco", icon: "Aa" }];
-  var skinBtn = $("skinBtn");
+  var SKINS = [{ id: "classic", name: "Classic", icon: ">_" }, { id: "ascii", name: "ASCII", icon: "\u2235" }, { id: "sirocco", name: "Sirocco", icon: "Aa" }, { id: "tyrant", name: "Doomboard", icon: "\u265B" }];
+  var skinBtn = $("skinBtn"), skinMenu = $("skinMenu"), plainTitle = document.title;
+  SKINS.forEach(function (k) {
+    var b = el("button"); b.type = "button"; b.dataset.skin = k.id;
+    b.appendChild(el("span", "ic", k.icon)); b.appendChild(el("span", "", k.name));
+    b.addEventListener("click", function () { if (SKINS[currentSkin()] !== k) setSkin(k); });
+    skinMenu.appendChild(b);
+  });
   function currentSkin() { for (var i = 1; i < SKINS.length; i++) if (document.documentElement.classList.contains("skin-" + SKINS[i].id)) return i; return 0; }
   function syncSkinBtn() {
-    var i = currentSkin(), next = SKINS[(i + 1) % SKINS.length];
+    var i = currentSkin();
     skinBtn.textContent = SKINS[i].icon;
-    skinBtn.title = T("Theme: " + SKINS[i].name + ". Switch to " + next.name, "Tema: " + SKINS[i].name + ". Ganti ke " + next.name);
+    skinBtn.title = T("Theme: ", "Tema: ") + SKINS[i].name;
+    skinMenu.querySelectorAll("button").forEach(function (b, k) { b.setAttribute("aria-pressed", String(k === i)); });
+    document.title = SKINS[i].id === "tyrant" ? "Doomboard" : plainTitle;
     skinBtn.setAttribute("aria-label", skinBtn.title);
   }
-  skinBtn.addEventListener("click", function () {
-    var next = SKINS[(currentSkin() + 1) % SKINS.length];
+  function setSkin(next) {
     function apply() {
       SKINS.forEach(function (k) { if (k.id !== "classic") document.documentElement.classList.toggle("skin-" + k.id, k.id === next.id); });
       try { localStorage.setItem("lb_skin", next.id); } catch (e) {}
@@ -2769,15 +2931,22 @@
         l2.rel = "stylesheet"; l2.id = "siroFont"; l2.href = "https://fonts.googleapis.com/css2?family=Marcellus&family=Barlow:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,400&display=swap";
         document.head.appendChild(l2);
       }
+      if (next.id === "tyrant" && !$("tyrFont")) {
+        var l3 = document.createElement("link");
+        l3.rel = "stylesheet"; l3.id = "tyrFont"; l3.href = "https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;600;700&family=Marcellus&family=Barlow:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,400&display=swap";
+        document.head.appendChild(l3);
+      }
       syncSkinBtn();
       lightsW = 0; buildLights();
       moveThumb();
       if (next.id === "ascii") asciiOn(); else { terrain.run(); hoverField.run(); }
-      if (next.id === "sirocco") { siroIntro(); siroOn(); } else { siroSky.run(); siroMusic.stop(true); }
+      siroMusic.stop(true);
+      playIntro(next.id);
+      if (cineSkin()) siroOn(true); else siroSky.run();
       if (lastData) render(lastData, false);
     }
     if (document.startViewTransition && !reduceMotion) document.startViewTransition(apply); else apply();
-  });
+  }
   syncSkinBtn();
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", function () { moveThumb(); });
 
@@ -5269,17 +5438,121 @@
 
   // ---------- Sirocco skin ----------
   function siroSkin() { return document.documentElement.classList.contains("skin-sirocco"); }
+  function tyrSkin() { return document.documentElement.classList.contains("skin-tyrant"); }
+  // Sirocco and Tyrant share one stage: a ray-marched scene, moving light in front of it, music
+  function cineSkin() { return siroSkin() || tyrSkin(); }
   function siroTitle() { return el("span", "siro-title", T("Still standing", "Masih berdiri")); }
 
   // the desert itself, ray-marched on the GPU: lit dunes with cast shadows, slabs in the haze and a
   // smooth black disc in eclipse. It only redraws while the camera moves (on scroll); the 2D canvas above it
   // carries the fog, and paints a flat desert when WebGL is missing.
-  var siroScene = (function () {
+  function makeScene(cls, FS) {
     var cv = document.createElement("canvas"), gl = null, ok = false, scale = 1.25, calm = false, lastDraw = 0, dirty = true;
-    var cam = { x: 0, z: 0 }, night = true;
-    cv.className = "siro-gl"; cv.setAttribute("aria-hidden", "true");
+    var cam = { x: 0, z: 0, y: 0, s: 0, l: 1 }, night = true;
+    cv.className = "cine-gl " + cls; cv.setAttribute("aria-hidden", "true");
     document.body.insertBefore(cv, document.body.firstChild);
-    var FS = [
+    // Two pictures: a quick soft one while the page scrolls, and a sharp one at the screen's own
+    // resolution, built strip by strip over a few frames (4 samples a pixel) once it is still.
+    var scene = null, show = null, soft = null, sharp = null, job = null, fade = 0, perPx = 0;
+    function program(src, names) {
+      function sh(type, code) { var o = gl.createShader(type); gl.shaderSource(o, code); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) { console.warn("desert shader: " + gl.getShaderInfoLog(o)); return null; } return o; }
+      var a = sh(gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"), f = sh(gl.FRAGMENT_SHADER, src);
+      if (!a || !f) return null;
+      var pr = gl.createProgram(), u = {}; gl.attachShader(pr, a); gl.attachShader(pr, f); gl.bindAttribLocation(pr, 0, "p"); gl.linkProgram(pr);
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+      names.forEach(function (n) { u[n] = gl.getUniformLocation(pr, n); });
+      return { p: pr, u: u };
+    }
+    function build() {
+      gl = cv.getContext("webgl", { alpha: false, antialias: false, powerPreference: "low-power" });
+      if (!gl) return false;
+      scene = program(FS, ["R", "C", "N", "J", "V", "L"]);
+      show = program("precision highp float;uniform vec2 R;uniform float F;uniform sampler2D A;uniform sampler2D B;void main(){vec2 u=gl_FragCoord.xy/R;gl_FragColor=vec4(mix(texture2D(A,u).rgb,texture2D(B,u).rgb,F),1.);}", ["R", "F", "A", "B"]);
+      if (!scene || !show) return false;
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      return true;
+    }
+    function target(old, w, h) {
+      if (old && old.w === w && old.h === h) return old;
+      if (old) { gl.deleteTexture(old.t); gl.deleteFramebuffer(old.f); }
+      var o = { w: w, h: h, t: gl.createTexture(), f: gl.createFramebuffer() };
+      gl.bindTexture(gl.TEXTURE_2D, o.t);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (q) { gl.texParameteri(gl.TEXTURE_2D, q[0], q[1]); });
+      gl.bindFramebuffer(gl.FRAMEBUFFER, o.f);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, o.t, 0);
+      return o;
+    }
+    function fit() {
+      var w = window.innerWidth, h = window.innerHeight, d = calm ? 1 : Math.min(2, window.devicePixelRatio || 1);
+      d = Math.min(d, Math.sqrt(7e6 / (w * h)));
+      cv.width = Math.max(2, Math.round(w * d)); cv.height = Math.max(2, Math.round(h * d));
+      soft = target(soft, Math.max(2, Math.round(w * scale)), Math.max(2, Math.round(h * scale)));
+      sharp = target(sharp, cv.width, cv.height);
+    }
+    function render(to, jx, jy, y, rows) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, to.f); gl.viewport(0, 0, to.w, to.h); gl.useProgram(scene.p);
+      gl.uniform2f(scene.u.R, to.w, to.h); gl.uniform2f(scene.u.C, cam.x, cam.z); gl.uniform2f(scene.u.V, cam.y, cam.s); gl.uniform1f(scene.u.L, cam.l); gl.uniform2f(scene.u.J, jx, jy); gl.uniform1f(scene.u.N, night ? 1 : 0);
+      if (rows) { gl.enable(gl.SCISSOR_TEST); gl.scissor(0, y, to.w, rows); }
+      gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.SCISSOR_TEST);
+    }
+    function present() {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.useProgram(show.p);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, sharp.t); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, soft.t);
+      gl.uniform1i(show.u.A, 0); gl.uniform1i(show.u.B, 1); gl.uniform1f(show.u.F, fade); gl.uniform2f(show.u.R, cv.width, cv.height);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    function move() { render(soft, 0, 0); fade = 0; job = { pass: 0, y: 0 }; present(); }
+    var JIT = [[-.125, -.375], [.375, -.125], [-.375, .125], [.125, .375]];
+    function refine() {
+      var rows = Math.max(8, Math.min(sharp.h, Math.floor(7 / (perPx * sharp.w)))), j = JIT[job.pass];
+      if (job.pass) { gl.enable(gl.BLEND); gl.blendColor(0, 0, 0, 1 / (job.pass + 1)); gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA); }
+      render(sharp, j[0], j[1], job.y, rows); gl.disable(gl.BLEND);
+      job.y += rows;
+      if (job.y >= sharp.h) { job.y = 0; job.pass++; if (job.pass >= (calm ? 1 : 4)) job = null; }
+    }
+    function time() { var px = new Uint8Array(4), t0; render(soft, 0, 0); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); t0 = performance.now(); render(soft, 0, 0); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return performance.now() - t0; }
+    cv.addEventListener("webglcontextlost", function () { ok = false; cv.style.visibility = "hidden"; });
+    return {
+      ready: function () { return ok; },
+      calm: function () { return calm; },
+      canvas: cv,
+      // true while the sharp picture is still being built
+      busy: function () { return ok && (!!job || fade < 1); },
+      start: function (dark) {
+        night = dark;
+        if (!gl) {
+          ok = build();
+          if (ok) {
+            // time one frame: a slow GPU gets a smaller, still picture
+            fit(); var ms = time();
+            perPx = Math.max(.5, ms) / (soft.w * soft.h);
+            if (ms > 14) scale = .8;
+            if (ms > 28) scale = .55;
+            if (ms > 60) calm = true;
+          } else cv.style.visibility = "hidden";
+        }
+        if (ok) { fit(); dirty = true; }
+      },
+      // view: a camera run by someone else (Tyrant); without one the camera just drifts forward on scroll
+      update: function (off, now, view) {
+        if (!ok) return;
+        if (view && (dirty || view.moved)) { cam.x = view.x; cam.l = view.l; cam.z = view.z; cam.y = view.y; cam.s = view.s; dirty = false; move(); return; }
+        var dz = view ? 0 : (calm || reduceMotion ? 0 : off * .0045) - cam.z;
+        if (dirty || Math.abs(dz) > .004) {
+          if (!dirty && now - lastDraw < .015) return;
+          cam.z += dz * .16; lastDraw = now; dirty = false; move(); return;
+        }
+        var first = job && job.pass === 0;
+        if (job) refine();
+        if (!first && fade < 1) { fade = Math.min(1, fade + .08); present(); } else if (!first && job) present(); else if (!job && !this.done) present();
+        this.done = !job;
+      }
+    };
+  }
+  var SIRO_FS = [
       "precision highp float;",
       "uniform vec2 R; uniform vec2 C; uniform vec2 J; uniform float N;",
       "float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}",
@@ -5318,102 +5591,217 @@
       " col*=1.-.5*dot(u*vec2(.75,1.),u*vec2(.75,1.));col=col*(1.+col*.18)/(1.+col*.42);col=pow(max(col,0.),vec3(.86));",
       " col+=(hash(FC)-.5)*.013;gl_FragColor=vec4(col,1.);}"
     ].join("\n");
-    // Two pictures: a quick soft one while the page scrolls, and a sharp one at the screen's own
-    // resolution, built strip by strip over a few frames (4 samples a pixel) once it is still.
-    var scene = null, show = null, soft = null, sharp = null, job = null, fade = 0, perPx = 0;
-    function program(src, names) {
-      function sh(type, code) { var o = gl.createShader(type); gl.shaderSource(o, code); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) { console.warn("desert shader: " + gl.getShaderInfoLog(o)); return null; } return o; }
-      var a = sh(gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"), f = sh(gl.FRAGMENT_SHADER, src);
-      if (!a || !f) return null;
-      var pr = gl.createProgram(), u = {}; gl.attachShader(pr, a); gl.attachShader(pr, f); gl.bindAttribLocation(pr, 0, "p"); gl.linkProgram(pr);
-      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
-      names.forEach(function (n) { u[n] = gl.getUniformLocation(pr, n); });
-      return { p: pr, u: u };
+  var siroScene = makeScene("siro-gl", SIRO_FS);
+  // Tyrant: a dark hall, two towering windows with the sun behind them, a wide stair, a polished floor
+  var TYR_FS = [
+    "precision highp float;",
+    "uniform vec2 R; uniform vec2 C; uniform vec2 J; uniform vec2 V; uniform float L; uniform float N;",
+    "float S;",
+    "const float FAR=47.;",
+    "float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}",
+    "float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}",
+    "float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*noise(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}",
+    "// window opening: half width, springing line, then a tall rounded point",
+    "float open(vec2 q){float w=5.*S;q.x=abs(q.x);float k=w*.35;return q.y<19.?max(q.x-w,2.6-q.y):length(vec2(q.x+k,(q.y-19.)*.8))-(w+k);}",
+    "float stairs(vec3 p){float ax=abs(p.x)/mix(1.,S,.8),az=abs(p.z-43.);float m=max(max(ax-21.,az-19.),(ax+az-33.)*.707);float d=p.y;float k=clamp(floor(-m/1.9),0.,6.);",
+    " for(int j=0;j<2;j++){float i=min(k+float(j),6.);d=min(d,max(m+1.9*i,p.y-(i+1.)*.5));}return d;}",
+    "// the throne: a panelled back that climbs out of sight, flared shoulders, a crest, long low arms. Local, feet at 0",
+    "vec3 loc(vec3 p){return vec3(abs(p.x),p.y-3.5,p.z-40.);}",
+    "float flare(float y){return y<5.2?mix(3.4,2.5,y/5.2):mix(2.5,4.1,(y-5.2)/6.8);}",
+    "float slabw(float y){return mix(3.1,2.1,smoothstep(7.,24.,y));}",
+    "float throne(vec3 q){",
+    " float d=max(q.x-slabw(q.y),abs(q.z-2.)-.5);d=max(d,-max(max(q.x-.2,12.5-q.y),q.z-1.85));",
+    " float f=flare(clamp(q.y,0.,12.));d=min(d,max(max(abs(q.x-f+.42)-.42,q.y-12.),abs(q.z-1.-(q.x-2.5)*.2)-.7)*.85);",
+    " d=min(d,max(max(q.x-mix(3.,2.2,clamp(q.y/5.5,0.,1.)),q.y-5.5),abs(q.z-1.2)-.5)*.95);",
+    " d=min(d,max(max(q.x-.95,abs(q.y-10.5)-1.8),abs(q.z-1.2)-.35));",
+    " d=min(d,max(max(q.x-1.75,q.y-1.75),abs(q.z)-1.5));",
+    " d=min(d,max(max(abs(q.x-2.05)-.3,q.y-2.7),abs(q.z-.1)-1.45));",
+    " float s=q.x-1.8;d=min(d,max(max(abs(q.y-2.55-.13*s)-.36+.02*s,abs(q.z+.18*s-.1)-.55),max(-s,s-5.2))*.9);",
+    " return d;}",
+    "float seatx(){return S<.8?4.5:8.3;}",
+    "float ped(vec3 p){vec3 q=abs(vec3(abs(p.x)-seatx(),p.y-3.6,p.z-34.3))-vec3(S<.8?1.5:1.95,.8,1.);return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.);}",
+    "float map(vec3 p){",
+    " float ax=abs(p.x);float d=stairs(p);",
+    " vec2 w=vec2(ax-14.5*S,p.y);float o=open(w);",
+    " d=min(d,FAR-p.z);",
+    " float fr=max(abs(o-.35)-.35,abs(p.z-FAR+.3)-.5);d=min(d,fr);",
+    " // cloth hung over the pier between the windows",
+    " float hx=(14.5-5.-1.7)*S;float fold=sin(p.x*2.1/S+1.6*sin(p.x*.7/S))*.55+sin(p.x*5.3/S)*.14;float gather=1.+.35*smoothstep(3.,24.,p.y);",
+    " d=min(d,max(ax-hx,(FAR-2.2-fold*gather-p.z)*.55));",
+    " for(int i=0;i<2;i++){float x=i==0?14.5-6.:14.5+6.4;vec2 q=vec2(ax-x*S,p.z-FAR+1.2);float c=length(q)-.62;c=min(c,length(vec2(abs(q.x)-.85,q.y-.3))-.28);d=min(d,c);}",
+    " vec2 q=vec2(ax-17.4*S,p.z-28.);float c=length(q)-1.25;vec2 r=abs(q);r=r.x>r.y?r:r.yx;c=min(c,length(r-vec2(1.35,0.))-.42);c=min(c,length(abs(q)-1.)-.34);c=min(c,max(max(r.x,(r.x+r.y)*.72)-2.3,p.y-1.6));d=min(d,c);",
+    " vec2 g=vec2(ax-15.4*S,p.z-14.);c=length(g)-1.5;r=abs(g);r=r.x>r.y?r:r.yx;c=min(c,length(r-vec2(1.6,0.))-.5);d=min(d,c);",
+    " d=min(d,ped(p));if(ax<8.&&p.z>34.)d=min(d,throne(loc(p)));else d=min(d,max(max(ax-7.4,36.5-p.z),.55));",
+    " return d;}",
+    "float seam(float d,float w){return smoothstep(w,w*2.1,abs(d));}",
+    "// tall leaded glass: long flowing cames, uneven bars, grime, and the sun behind the upper half",
+    "vec3 glass(vec2 q,float side){",
+    " q.x/=S;float l=1.;float y=q.y;",
+    " float a=q.x-1.5*sin(y*.21+.4)-.3,b=q.x+2.7-1.1*sin(y*.17+2.2),c=q.x-3.5+.9*sin(y*.26+1.);",
+    " l*=seam(a,.09)*seam(b,.075)*seam(c,.06);",
+    " float e1=length(vec2(q.x+1.2,(y-15.5)*.55))-2.7,e2=length(vec2(q.x-1.6,(y-20.5)*.6))-2.5;l*=seam(e1,.075)*seam(e2,.075);",
+    " float col=step(0.,a)+step(0.,b)*2.+step(0.,c)*4.+step(0.,e1)*8.+step(0.,e2)*16.;",
+    " float v=y/2.7+hash(vec2(col,3.))*1.;float bar=(.5-abs(fract(v)-.5))*2.7;l*=smoothstep(.05,.13,bar);",
+    " float big=min(abs(y-8.),abs(y-14.6));l*=smoothstep(.09,.2,big);",
+    " float id=hash(vec2(col+1.,floor(v)));float grime=fbm(vec2(q.x*3.+id*9.,y*.45))*.75+fbm(q*vec2(6.,2.)+id*20.)*.5;",
+    " vec3 hi=mix(vec3(1.,.68,.42),vec3(1.,.9,.64),N),mid=mix(vec3(.5,.2,.1),vec3(.6,.49,.25),N),lo=mix(vec3(.12,.045,.035),vec3(.17,.175,.085),N);",
+    " float sun=exp(-pow(length(vec2(q.x*.5+.6,(y-17.5)*.3)),1.5)*.5);",
+    " vec3 g=mix(lo,mid,smoothstep(.15,.75,id*.6+sun*.75));g=mix(g,hi,smoothstep(.3,1.,sun+id*.22-.05));",
+    " g*=.22+.4*id+2.3*sun;g*=mix(.12,1.15,smoothstep(.3,.7,grime));g*=.6+.4*smoothstep(1.,14.,y);",
+    " return g*l;}",
+    "float lattice(vec2 p){float a=abs(fract((p.x+p.y*.62)/8.6)-.5)*8.6,b=abs(fract((p.x-p.y*.62)/8.6)-.5)*8.6,c=abs(fract(p.y/13.9)-.5)*13.9;return min(min(a,b)*.85,c);}",
+    "void main(){",
+    " vec2 FC=gl_FragCoord.xy+J;vec2 u=(FC-.5*R)/R.y;float asp=R.x/R.y;S=asp<.8?.5:1.;vec2 v=vec2(u.x,u.y+.11+V.y);",
+    " vec3 ro=vec3(C.x,V.x,C.y),rd=normalize(vec3(v,1.25));",
+    " vec3 sunc=mix(vec3(1.,.56,.32),vec3(1.,.82,.52),N)*L,teal=mix(vec3(.26,.11,.08),vec3(.12,.26,.24),N),grn=mix(vec3(1.,.42,.2),vec3(.42,.9,.5),N);",
+    " float t=.5;vec3 p=ro;for(int i=0;i<190;i++){p=ro+rd*t;float d=map(p);if(d<.4*t/R.y+.001||t>70.)break;t+=d*.82;}",
+    " vec2 e=vec2(.012,0.);vec3 n=normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));",
+    " float ao=1.;for(int i=1;i<5;i++){float h=.35*float(i);ao-=(h-map(p+n*h))*.34/float(i);}ao=clamp(ao,0.,1.);",
+    " float side=p.x<0.?-1.:1.;vec3 c;",
+    " if(open(vec2(abs(p.x)-14.5*S,p.y))<0.&&p.z>FAR-.15){c=glass(vec2(p.x*side-14.5*S,p.y),side)*1.25*L;}",
+    " else{",
+    "  vec2 st=abs(n.y)>.7?p.xz:abs(n.z)>.7?p.xy:p.zy;float tx=fbm(st*.9)*.6+fbm(st*5.)*.5;",
+    "  bool cloth=abs(p.x)<10.7*S&&p.z>FAR-4.5&&p.y>3.6;vec3 al=cloth?vec3(.03,.034,.034):vec3(.1,.098,.09)*(.5+.7*tx);",
+    "  c=al*teal*.05*(.6+.4*n.y)*ao;",
+    "  for(int s=0;s<2;s++){float d0=s==0?-1.:1.;for(int k=0;k<2;k++){vec3 T=vec3(d0*14.5*S,k==0?18.:8.,FAR-1.5)-p;float dt=length(T);vec3 L=T/dt;",
+    "   float dif=max(dot(n,L),0.);c+=al*sunc*dif*(k==0?230.:60.)/(30.+dt*dt)*ao;float spc=pow(max(dot(reflect(rd,n),L),0.),14.);c+=sunc*spc*(cloth?.05:.1)*(k==0?1.:.4)*ao;}}",
+    "  bool th=abs(p.x)<7.5&&p.z>37.&&p.y>3.52&&throne(loc(p))<.03;bool pd=ped(p)<.03;",
+    "  if(th||pd){vec3 q=loc(p);al=vec3(.13,.105,.075)*(.6+.6*tx);float gold=0.,cut=1.,front=step(n.z,-.6);",
+    "   if(pd){gold=front*smoothstep(.07,.04,abs(p.y-4.26));}",
+    "   else{",
+    "    if(q.z<1.6&&q.z>1.3&&q.y>5.4){float e=slabw(q.y)-q.x;cut*=smoothstep(.0,.05,abs(e-.95))*smoothstep(.0,.04,abs(e-1.15));}",
+    "    if(q.y<5.5&&q.x<2.6&&q.z<.8&&q.z>.6){float e=min(mix(3.,2.2,q.y/5.5)-q.x-.15,5.5-q.y);cut*=smoothstep(.0,.05,abs(e-.42))*smoothstep(0.,.035,abs(e-.58));}",
+    "    float f=flare(clamp(q.y,0.,12.));if(q.x>1.9&&q.y>2.9&&front>.0)cut*=smoothstep(0.,.05,abs(q.x-f+.42));",
+    "    if(q.x<.95&&abs(q.y-10.5)<1.8&&q.z<.95&&q.z>.7){vec2 c2=vec2(q.x,abs(q.y-10.5)*1.15);float notch=.16*smoothstep(.75,.0,c2.y);float e=max(c2.x-.72-notch,c2.y-1.92);",
+    "     gold=max(smoothstep(.07,.045,abs(e)),smoothstep(.04,.02,abs(e+.17)));float dm=c2.x*1.25+c2.y*.7;gold=max(gold,smoothstep(.06,.03,abs(dm-.52)));gold=max(gold,.8*smoothstep(.05,.02,abs(dm-.3)));gold=max(gold,step(dm,.12));",
+    "     float fil=abs(fract(c2.y*2.2+sin(c2.x*9.)*.35)-.5);gold=max(gold,.32*smoothstep(.12,.02,fil)*step(e,-.2)*step(.55,dm));al*=.45;}",
+    "    if(q.y<2.8&&q.z<-1.3)gold=max(gold,.5*smoothstep(.05,.03,abs(q.y-2.5))*step(1.75,q.x));",
+    "    if(q.y<1.8&&q.z<-1.4&&q.x<1.75)gold=max(gold,.6*smoothstep(.05,.03,abs(q.y-1.6)));}",
+    "   c*=.0;c+=al*teal*.3*ao;vec3 K=normalize(vec3(-p.x*.05-.25,.5,-.8));",
+    "   c+=al*mix(vec3(1.,.72,.55),vec3(.86,.92,.8),N)*(max(dot(n,K),0.)*1.9+.16)*ao*(.4+.6*smoothstep(0.,8.,q.y))*mix(1.,.35,smoothstep(13.,26.,q.y));",
+    "   for(int s=0;s<2;s++){float d0=s==0?-1.:1.;vec3 L=normalize(vec3(d0*.86,.4,.18));c+=al*sunc*max(dot(n,L),0.)*6.*ao*smoothstep(-6.,2.,p.x*d0+2.);}",
+    "   c*=mix(.3,1.,cut);c=mix(c,mix(vec3(.5,.26,.14),vec3(.62,.47,.2),N)*(.35+.65*tx)*1.15,gold*.9);",
+    "   if(th&&q.x<.21&&q.y>12.5&&q.z>1.6&&q.z<1.95)c=mix(vec3(1.,.4,.12),vec3(1.,.68,.22),N)*(.45+.4*tx)*smoothstep(.05,.1,abs(fract(q.y/3.1)-.5)*3.1)*smoothstep(.0,.03,abs(q.x-.05));}",
+    "  float fres=pow(1.-max(dot(n,-rd),0.),4.);",
+    "  if(p.y>.2&&p.y<3.7&&p.z<FAR-3.&&stairs(p)<.03){float h=fract(p.y/.5+.001);",
+    "   if(n.z<-.4||abs(n.x)>.5){float ed=smoothstep(.80,.9,h);c+=sunc*ed*(.1+.5*exp(-pow(p.x/(11.*S),2.)))*(.6+.6*tx);}}",
+    "  if(n.y>.8){",
+    "   vec3 rn=normalize(n+vec3((noise(p.xz*vec2(1.6,.5))-.5)*.022,0.,(noise(p.xz*vec2(1.,.8)+9.)-.5)*.035));vec3 rr=reflect(rd,rn);",
+    "   vec3 g=vec3(0.);float zz=(FAR-p.z)/max(rr.z,.05);vec2 q=(p+rr*zz).xy;",
+    "   for(int k=0;k<8;k++){vec2 o=(vec2(hash(FC+float(k)*5.1),hash(FC+float(k)*3.7+1.))-.5)*vec2(.9,7.);vec2 w=vec2(abs(q.x+o.x)-14.5*S,q.y+o.y);if(open(w)<0.)g+=glass(w,1.)*.125*L;}",
+    "   bool fl=p.y<.1;c+=g*(fl?.26+.7*fres:.12)*(.55+.6*tx);",
+    "   if(fl){float la=lattice(p.xz);float br=smoothstep(.13,.05,la);float ed=smoothstep(.05,.02,abs(la-.2));",
+    "    c=mix(c,c*.35+sunc*vec3(.5,.42,.25)*(.12+.5*tx)*.55,br);c+=sunc*ed*.05;",
+    "    float sp=smoothstep(.62,.9,noise(p.xz*1.1+4.))*smoothstep(.55,.0,la);c+=grn*sp*mix(.06,1.,min(L,1.))*(.07+.5*pow(noise(p.xz*9.),6.))*1.3;}}",
+    " }",
+    "",
+    " vec3 col=c;",
+    " // the sun behind the glass: a hot core, a wide soft bloom, and a few broad beams leaning into the hall",
+    " float near=smoothstep(10.,45.,t);",
+    " for(int s=0;s<2;s++){float d0=s==0?-1.:1.;vec2 w=vec2(d0*14.5*S-ro.x,18.5-ro.y)*1.25/(FAR-ro.z);vec2 d=v-w;d.x*=d0;d*=mix(1.9,1.,step(.8,S))*(FAR-ro.z)/47.;",
+    "  float hw=.13;float bx=max(abs(d.x)-hw,0.),by=max(max(d.y-.12,-d.y-.36),0.);float edge=length(vec2(bx,by));float r=length(d*vec2(1.,.8));",
+    "  col+=sunc*(exp(-r*r*22.)*.34+exp(-r*4.6)*.2+exp(-edge*7.)*.055)*mix(.3,1.,near);",
+    "  // beams: parallel-ish bands, slanting down and away from the window, soft at both ends",
+    "  for(int k=0;k<2;k++){float sg=k==0?1.:-1.;vec2 ax=normalize(vec2(sg*.86,-.5));float al2=dot(d,ax),ac=dot(d,vec2(-ax.y,ax.x));float band=noise(vec2(ac*9.+d0*4.+sg*7.,2.))*.65+noise(vec2(ac*24.,8.+sg))*.35;",
+    "   band=smoothstep(.4,.95,band)*smoothstep(.34,.05,abs(ac));col+=sunc*band*smoothstep(.06,.22,al2)*exp(-max(al2-.1,0.)*3.4)*(sg>0.?.26:.27);}",
+    "  col+=teal*(exp(-edge*4.2)*.05+exp(-edge*1.7)*.016);}",
+    " col*=1.-1.0*dot(u*vec2(.6,1.),u*vec2(.6,1.));col*=.86;col=mix(vec3(dot(col,vec3(.3,.5,.2))),col,1.05);",
+    " col=col*(1.+col*.12)/(1.+col*.5);{float L=dot(col,vec3(.3,.55,.15));vec3 cold=L*mix(vec3(1.55,.76,.6),vec3(.7,1.08,1.02),N);float k=smoothstep(.05,.42,L);col=mix(cold*mix(.5,1.,smoothstep(0.,.2,L)),col,k);}",
+    " col=max(col-.009,0.);col=pow(col,vec3(.92));",
+    " col+=(hash(gl_FragCoord.xy+J*7.)-.5)*.024;gl_FragColor=vec4(col,1.);}"
+  ].join("\n");
+  var tyrScene = makeScene("tyr-gl", TYR_FS);
+
+  // Tyrant's camera. It opens close to the throne; scrolling one screen pulls it back until the two
+  // other seats and the start of the list are in view, then the whole hall scrolls away with the page.
+  var tyrView = (function () {
+    var W = 1, H = 1, base = 0, baseW = 0, p = -1, last = 0, v = { moved: false, x: 0, l: 1, z: 4, y: 4.2, s: .27 };
+    var OPEN = { z: 4, y: 4.2, s: .27 }, WIDE = { z: -7, y: 2.9, s: -.06 };
+    // the opening shot starts low over the floor, looking down at it, and glides up to the throne
+    var FLOOR = { z: -17, y: .55, s: -.2 }, shot = null;
+    var stage = $("stage"), podium = $("podium");
+    function zoomLen() { return base * .95; }
+    function listAt() { return base * (W < 641 ? .8 : .76); }
+    function hero() {
+      if (!tyrSkin()) return;
+      var top = stage.getBoundingClientRect().top + window.scrollY, end = zoomLen() + listAt();
+      stage.style.height = Math.max(0, Math.round(end - top)) + "px";
+      document.documentElement.style.setProperty("--hero", Math.round(end) + "px");
     }
-    function build() {
-      gl = cv.getContext("webgl", { alpha: false, antialias: false, powerPreference: "low-power" });
-      if (!gl) return false;
-      scene = program(FS, ["R", "C", "N", "J"]);
-      show = program("precision highp float;uniform vec2 R;uniform float F;uniform sampler2D A;uniform sampler2D B;void main(){vec2 u=gl_FragCoord.xy/R;gl_FragColor=vec4(mix(texture2D(A,u).rgb,texture2D(B,u).rgb,F),1.);}", ["R", "F", "A", "B"]);
-      if (!scene || !show) return false;
-      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-      return true;
+    v.seatX = function () { return W / H < .8 ? 4.5 : 8.3; };
+    // a point in the hall, in page pixels before the hall itself scrolls
+    v.at = function (x, y, z) { var k = 1.25 * H / (z - v.z); return { x: W / 2 + x * k, y: H * (.61 + v.s) - (y - v.y) * k, k: k }; };
+    v.fit = function (w, h) {
+      // a phone's address bar sliding away is not a new layout
+      if (w !== baseW || Math.abs(h - base) > 140) { base = h; baseW = w; }
+      W = w; H = h; hero(); v.stale = true;
+    };
+    function place(pan) {
+      for (var i = 0; i < podium.children.length; i++) {
+        var s = podium.children[i], n = s.dataset.pos, a = n === "1" ? v.at(0, 5.5, 38.4) : v.at(n === "2" ? -v.seatX() : v.seatX(), 4.6, 33.4);
+        var k = Math.max(.64, Math.min(1, .3 + .7 * a.k * (n === "1" ? 1 : .85) / 44));
+        s.style.transform = "translate(" + a.x.toFixed(2) + "px," + (a.y - pan).toFixed(2) + "px) translate(-50%,-100%) scale(" + k.toFixed(4) + ")";
+        // a phone has no room for the outer seats until the camera is back
+        s.style.opacity = n !== "1" && W / H < .8 ? Math.max(0, Math.min(1, p * 2.2 - .9)).toFixed(3) : "";
+        if (shot) s.style.opacity = Math.max(0, Math.min(n !== "1" && W / H < .8 ? 0 : 1, shot.q * 7 - 5.6)).toFixed(3);
+        s.classList.add("placed");
+      }
     }
-    function target(old, w, h) {
-      if (old && old.w === w && old.h === h) return old;
-      if (old) { gl.deleteTexture(old.t); gl.deleteFramebuffer(old.f); }
-      var o = { w: w, h: h, t: gl.createTexture(), f: gl.createFramebuffer() };
-      gl.bindTexture(gl.TEXTURE_2D, o.t);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-      [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (q) { gl.texParameteri(gl.TEXTURE_2D, q[0], q[1]); });
-      gl.bindFramebuffer(gl.FRAMEBUFFER, o.f);
-      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, o.t, 0);
-      return o;
-    }
-    function fit() {
-      var w = window.innerWidth, h = window.innerHeight, d = calm ? 1 : Math.min(2, window.devicePixelRatio || 1);
-      d = Math.min(d, Math.sqrt(7e6 / (w * h)));
-      cv.width = Math.max(2, Math.round(w * d)); cv.height = Math.max(2, Math.round(h * d));
-      soft = target(soft, Math.max(2, Math.round(w * scale)), Math.max(2, Math.round(h * scale)));
-      sharp = target(sharp, cv.width, cv.height);
-    }
-    function render(to, jx, jy, y, rows) {
-      gl.bindFramebuffer(gl.FRAMEBUFFER, to.f); gl.viewport(0, 0, to.w, to.h); gl.useProgram(scene.p);
-      gl.uniform2f(scene.u.R, to.w, to.h); gl.uniform2f(scene.u.C, cam.x, cam.z); gl.uniform2f(scene.u.J, jx, jy); gl.uniform1f(scene.u.N, night ? 1 : 0);
-      if (rows) { gl.enable(gl.SCISSOR_TEST); gl.scissor(0, y, to.w, rows); }
-      gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.SCISSOR_TEST);
-    }
-    function present() {
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.useProgram(show.p);
-      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, sharp.t); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, soft.t);
-      gl.uniform1i(show.u.A, 0); gl.uniform1i(show.u.B, 1); gl.uniform1f(show.u.F, fade); gl.uniform2f(show.u.R, cv.width, cv.height);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    }
-    function move() { render(soft, 0, 0); fade = 0; job = { pass: 0, y: 0 }; present(); }
-    var JIT = [[-.125, -.375], [.375, -.125], [-.375, .125], [.125, .375]];
-    function refine() {
-      var rows = Math.max(8, Math.min(sharp.h, Math.floor(7 / (perPx * sharp.w)))), j = JIT[job.pass];
-      if (job.pass) { gl.enable(gl.BLEND); gl.blendColor(0, 0, 0, 1 / (job.pass + 1)); gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA); }
-      render(sharp, j[0], j[1], job.y, rows); gl.disable(gl.BLEND);
-      job.y += rows;
-      if (job.y >= sharp.h) { job.y = 0; job.pass++; if (job.pass >= (calm ? 1 : 4)) job = null; }
-    }
-    function time() { var px = new Uint8Array(4), t0; render(soft, 0, 0); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); t0 = performance.now(); render(soft, 0, 0); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return performance.now() - t0; }
-    cv.addEventListener("webglcontextlost", function () { ok = false; cv.style.visibility = "hidden"; });
-    return {
-      ready: function () { return ok; },
-      // true while the sharp picture is still being built
-      busy: function () { return ok && (!!job || fade < 1); },
-      start: function (dark) {
-        night = dark;
-        if (!gl) {
-          ok = build();
-          if (ok) {
-            // time one frame: a slow GPU gets a smaller, still picture
-            fit(); var ms = time();
-            perPx = Math.max(.5, ms) / (soft.w * soft.h);
-            if (ms > 14) scale = .8;
-            if (ms > 28) scale = .55;
-            if (ms > 60) calm = true;
-          } else cv.style.visibility = "hidden";
+    var lastPan = 0;
+    v.intro = function (sec, done) { shot = { t: 0, sec: sec, q: 0, done: done }; };
+    v.skip = function () { if (shot && !shot.fast) shot.fast = Math.max(4, (1 - shot.q) * shot.sec / .9); };
+    v.clock = function () { return shot ? shot.q * shot.sec : -1; };
+    function endShot() { var f = shot && shot.done; shot = null; v.x = 0; v.l = 1; v.stale = true; if (f) f(); }
+    v.step = function (off, now, still, fx) {
+      var want = still ? 1 : Math.max(0, Math.min(1, off / zoomLen())), pan = Math.max(0, off - zoomLen());
+      v.moved = false; canvas = fx;
+      if (p < 0 || still) { v.moved = p !== want; p = want; }
+      else if (p !== want && now - last > .013) { p += (want - p) * .17; if (Math.abs(want - p) < .0007) p = want; v.moved = true; }
+      if (v.stale) { v.moved = true; v.stale = false; }
+      if (v.moved) last = now;
+      var e = p * p * (3 - 2 * p);
+      for (var q in OPEN) v[q] = OPEN[q] + (WIDE[q] - OPEN[q]) * e;
+      if (shot) {
+        if (still) endShot();
+        else {
+          var dt = shot.t ? Math.min(.05, now - shot.t) : 0; shot.t = now;
+          shot.q = Math.min(1, shot.q + dt * (shot.fast || 1) / shot.sec);
+          // a slow start, one long glide, and a very soft landing; a trace of hand in it, gone by the end
+          var g = shot.q, tm = g * shot.sec, k = 1 - Math.pow(1 - Math.pow(g, 1.7), 2.5), tilt = 1 - Math.pow(1 - Math.pow(g, 1.5), 2.8);
+          v.z = FLOOR.z + (v.z - FLOOR.z) * k; v.y = FLOOR.y + (v.y - FLOOR.y) * Math.pow(k, 1.5); v.s = FLOOR.s + (v.s - FLOOR.s) * tilt;
+          v.x = (.5 * Math.sin(tm * .42 + .6) + .06 * Math.sin(tm * 1.7)) * (1 - k); v.y += .03 * Math.sin(tm * 1.3) * (1 - k);
+          // the hall lies dark until the drums: then the sun comes up behind the glass
+          var up = Math.max(0, Math.min(1, (tm - 3.4) / 1.9)); up = 1 - Math.pow(1 - up, 3);
+          v.l = .05 + .05 * Math.min(1, tm / 3) + .9 * up + .3 * up * Math.max(0, 1 - Math.abs(tm - 4.7) / 1.9);
+          v.moved = true; last = now;
+          if (g >= 1) endShot();
         }
-        if (ok) { fit(); dirty = true; }
-      },
-      update: function (off, now) {
-        if (!ok) return;
-        var dz = (calm || reduceMotion ? 0 : off * .0045) - cam.z;
-        if (dirty || Math.abs(dz) > .004) {
-          if (!dirty && now - lastDraw < .015) return;
-          cam.z += dz * .16; lastDraw = now; dirty = false; move(); return;
-        }
-        var first = job && job.pass === 0;
-        if (job) refine();
-        if (!first && fade < 1) { fade = Math.min(1, fade + .08); present(); } else if (!first && job) present(); else if (!job && !this.done) present();
-        this.done = !job;
+      }
+      // dust and floor glints live on their own layer: they only show once there is light to catch
+      var seen = shot ? Math.max(0, Math.min(1, (v.l - .12) / .8)).toFixed(3) : "";
+      if (fx.style.opacity !== seen) fx.style.opacity = seen;
+      var shift = pan ? "translateY(" + -pan + "px)" : "";
+      if (fx.style.transform !== shift) fx.style.transform = tyrScene.canvas.style.transform = shift;
+      place(lastPan = pan);
+    };
+    // everything this camera wrote on the page goes when another theme comes on
+    var canvas = null;
+    v.leave = function () {
+      endShot();
+      if (p < 0 && !stage.style.height) return;
+      p = -1; lastPan = 0; stage.style.height = "";
+      document.documentElement.style.removeProperty("--hero");
+      if (canvas) canvas.style.transform = canvas.style.opacity = "";
+      tyrScene.canvas.style.transform = "";
+      for (var i = 0; i < podium.children.length; i++) {
+        var s = podium.children[i]; s.style.transform = s.style.opacity = ""; s.classList.remove("placed");
       }
     };
+    new MutationObserver(function () { if (!tyrSkin()) v.leave(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    if (window.ResizeObserver) new ResizeObserver(hero).observe(document.querySelector(".top"));
+    // new numbers rebuild the seats: put them back at once, even when nothing is animating
+    new MutationObserver(function () { if (tyrSkin() && p >= 0) place(lastPan); }).observe(podium, { childList: true });
+    return v;
   })();
 
   // the sky behind the page: gradient, sun or moons, three ranges of dunes that slide as you scroll,
@@ -5421,8 +5809,8 @@
   var siroSky = (function () {
     var cv = document.createElement("canvas"), ctx = cv.getContext("2d");
     cv.className = "siro-sky"; cv.setAttribute("aria-hidden", "true");
-    document.body.insertBefore(cv, document.querySelector(".siro-gl").nextSibling);
-    var W = 0, H = 0, dark = true, raf = 0, last = 0, P = null, sky = null, stars = [], puffs = [], fogKey = "", storm = null, gust = 0, nextStorm = 0;
+    Array.prototype.slice.call(document.querySelectorAll(".cine-gl")).pop().insertAdjacentElement("afterend", cv);
+    var scene = siroScene, tyr = false, W = 0, H = 0, dark = true, raf = 0, last = 0, P = null, sky = null, stars = [], puffs = [], fogKey = "", storm = null, gust = 0, nextStorm = 0;
     var mouse = { x: -9999, y: -9999, vx: 0, vy: 0, t: 0 };
     var LAYERS = [
       { base: .70, amp: .08, len: [.55, .23], ph: [.13, .61], k: .68, par: .04 },
@@ -5430,6 +5818,10 @@
       { base: .91, amp: .085, len: [.95, .4], ph: [.8, .35], k: .7, par: .2 }
     ];
     function palette() {
+      if (tyr) return {
+        sky: dark ? [[0, "#020403"], [.6, "#06100C"], [1, "#0A1A13"]] : [[0, "#080403"], [.55, "#1B0D08"], [1, "#2A160D"]],
+        fog: [0, 0, 0], sun: dark ? "255,216,150" : "255,170,115", spark: dark ? "130,225,165" : "255,165,110"
+      };
       return {
         sky: dark ? [[0, "#050506"], [.5, "#100E0D"], [.75, "#2A2019"], [1, "#443426"]] : [[0, "#0B0A0B"], [.45, "#22170F"], [.7, "#57341B"], [1, "#7A4A25"]],
         dunes: ["#2C231B", "#1B1612", "#0D0B09"], hi: ["rgba(235,200,150,.14)", "rgba(235,200,150,.2)", "rgba(235,200,150,.22)"],
@@ -5440,9 +5832,10 @@
       var dpr = Math.min(2, window.devicePixelRatio || 1);
       W = window.innerWidth; H = window.innerHeight;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      dark = cssv("--night") === "1";
+      dark = cssv("--night") === "1"; tyr = tyrSkin(); scene = tyr ? tyrScene : siroScene;
       P = palette();
-      siroScene.start(dark);
+      scene.start(dark);
+      if (tyr) tyrView.fit(W, H); else tyrView.leave();
       sky = ctx.createLinearGradient(0, 0, 0, H);
       P.sky.forEach(function (s) { sky.addColorStop(s[0], s[1]); });
       stars = [];
@@ -5539,50 +5932,208 @@
       if (storm.t > storm.dur) { storm = null; gust = 0; return; }
       gust = Math.pow(Math.sin(Math.PI * storm.t / storm.dur), 2);
     }
+    // Tyrant: the sun breathing behind the two windows, dust in its light, glints along the inlaid floor.
+    // A passing storm is a cloud break: the windows flare.
+    var dust = [], glints = [];
+    function glow(x, y, r, rgb, a, sy) {
+      var g = ctx.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, "rgba(" + rgb + "," + a + ")"); g.addColorStop(.35, "rgba(" + rgb + "," + a * .35 + ")"); g.addColorStop(1, "rgba(" + rgb + ",0)");
+      ctx.save(); ctx.translate(x, y); ctx.scale(1, sy || 1); ctx.fillStyle = g; ctx.fillRect(-r, -r, r * 2, r * 2); ctx.restore();
+    }
+    // without WebGL: the hall as flat shapes, on the same points
+    function drawHall() {
+      var S = W / H < .8 ? .5 : 1;
+      function poly(rgb, pts) { ctx.fillStyle = rgb; ctx.beginPath(); pts.forEach(function (q, i) { var a = tyrView.at(q[0], q[1], q[2]); if (i) ctx.lineTo(a.x, a.y); else ctx.moveTo(a.x, a.y); }); ctx.fill(); }
+      [-1, 1].forEach(function (d) {
+        var a = tyrView.at(d * 9.5 * S, 24, 47), b = tyrView.at(d * 19.5 * S, 2.6, 47), g = ctx.createLinearGradient(0, a.y, 0, b.y);
+        g.addColorStop(0, "rgba(" + P.sun + ",.25)"); g.addColorStop(.35, "rgba(" + P.sun + ",.8)"); g.addColorStop(1, "rgba(" + P.sun + ",.12)");
+        ctx.fillStyle = g; ctx.fillRect(Math.min(a.x, b.x), a.y, Math.abs(b.x - a.x), b.y - a.y);
+      });
+      for (var i = 0; i < 7; i++) { var w = (21 - 1.9 * i) * (S < 1 ? .6 : 1), z = 24 + 1.9 * i; if (z - tyrView.z > 1) poly(i % 2 ? "#0B0E0D" : "#101413", [[-w, .5 * i, z], [w, .5 * i, z], [w, .5 * i + .5, z], [-w, .5 * i + .5, z]]); }
+      poly("#0A0C0B", [[-3.1, 3.5, 41.5], [-3.1, 12, 41.5], [-2.1, 34, 41.5], [2.1, 34, 41.5], [3.1, 12, 41.5], [3.1, 3.5, 41.5]]);
+      poly("#141614", [[-3.4, 3.5, 40.4], [-2.5, 8.7, 40.4], [-4.1, 13.5, 40.4], [4.1, 13.5, 40.4], [2.5, 8.7, 40.4], [3.4, 3.5, 40.4]]);
+      poly("#0D0F0E", [[-7, 6.2, 39], [-7, 6.9, 39], [0, 6, 39], [7, 6.9, 39], [7, 6.2, 39], [0, 5.3, 39]]);
+      [-1, 1].forEach(function (d) { var x = d * tyrView.seatX(); poly("#151817", [[x - 1.9, 2.8, 33.3], [x - 1.9, 4.4, 33.3], [x + 1.9, 4.4, 33.3], [x + 1.9, 2.8, 33.3]]); });
+    }
+    function drawSunlight(dt, s, off) {
+      var S = W / H < .8 ? .5 : 1, cz = tyrView.z, c = tyrView.at(14.5 * S, 18.5, 47), k = c.k, sunY = c.y, zoom = 47 / (47 - cz);
+      ctx.globalCompositeOperation = "lighter";
+      [-1, 1].forEach(function (d) { glow(W / 2 + d * 14.5 * S * k, sunY, H * zoom * (.3 + gust * .3), P.sun, (.02 + .016 * Math.sin(s * .6 + d) + gust * .28) * tyrView.l, 1.25); });
+      while (dust.length < 70) dust.push({ d: Math.random() < .5 ? -1 : 1, x: (Math.random() - .5) * .42, y: Math.random(), v: .006 + Math.random() * .014, r: .6 + Math.random() * 1.1, w: Math.random() * 6.28 });
+      dust.forEach(function (q) {
+        q.y += q.v * dt; if (q.y > 1) q.y -= 1;
+        var x = W / 2 + q.d * 14.5 * S * k + (q.x + .012 * Math.sin(s * .5 + q.w)) * H * S * zoom, a = Math.sin(q.y * Math.PI) * (.25 + .3 * Math.sin(s * 1.1 + q.w)) * (1 + gust);
+        if (a > .02) { ctx.fillStyle = "rgba(" + P.sun + "," + a.toFixed(3) + ")"; ctx.beginPath(); ctx.arc(x, H * (.72 - q.y * .62), q.r, 0, 6.283); ctx.fill(); }
+      });
+      // glints sit on the same lattice the shader draws in the floor
+      if (dt && glints.length < 46 && Math.random() < .5) {
+        var z = 6 + Math.random() * 17, n = Math.round((Math.random() - .5) * 6) + .5, m = Math.random() < .5 ? .62 : -.62, x0 = n * 8.6 - z * m - 4.3;
+        glints.push({ x: x0, z: z, t: 0, life: 1.2 + Math.random() * 2, h: .3 + Math.random() * .9 });
+      }
+      for (var e = glints.length - 1; e >= 0; e--) {
+        var q = glints[e]; q.t += dt; if (q.t > q.life) { glints.splice(e, 1); continue; }
+        if (q.z - cz < 3) continue;
+        var pt = tyrView.at(q.x, 0, q.z), kk = pt.k, gx = pt.x, gy = pt.y, a2 = Math.sin(q.t / q.life * Math.PI);
+        if (gx < -20 || gx > W + 20 || gy > H + 20) continue;
+        glow(gx, gy, .32 * kk, P.spark, .4 * a2, .4); glow(gx, gy - q.h * .12 * kk, .03 * kk + 1, P.spark, .9 * a2, 1 + q.h * 5);
+        ctx.fillStyle = "rgba(" + P.spark + "," + (.8 * a2).toFixed(2) + ")"; ctx.fillRect(gx + 3 * Math.sin(q.z * 9 + q.t), gy - q.t * .22 * kk, 1.3, 1.3);
+      }
+      ctx.globalCompositeOperation = "source-over";
+    }
     function frame(t) {
       raf = 0;
-      if (!siroSkin()) return;
+      if (!cineSkin()) return;
       var s = t / 1000, dt = last ? Math.min(.05, s - last) : .016; last = s;
       if (!W) size();
       var off = window.scrollY || 0;
-      if (siroScene.ready()) { siroScene.update(off, s); ctx.clearRect(0, 0, W, H); }
+      if (tyr) tyrView.step(off, s, reduceMotion || scene.calm(), cv);
+      if (scene.ready()) { scene.update(off, s, tyr ? tyrView : null); ctx.clearRect(0, 0, W, H); }
       else {
         ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
-        drawSun(s);
-        drawSlabs(off);
-        drawLayer(0, off * LAYERS[0].par);
-        drawLayer(1, off * LAYERS[1].par);
-        drawLayer(2, off * LAYERS[2].par);
+        if (!tyr) drawSun(s); else drawHall();
+        if (!tyr) { drawSlabs(off); for (var i = 0; i < 3; i++) drawLayer(i, off * LAYERS[i].par); }
       }
       if (storm) stepStorm(dt);
-      drawFog(reduceMotion ? 0 : dt, s);
+      if (tyr) drawSunlight(reduceMotion ? 0 : dt, s, off); else drawFog(reduceMotion ? 0 : dt, s);
       if (!reduceMotion && s > nextStorm) { startStorm(); nextStorm = s + 70 + Math.random() * 50; }
-      if (!document.hidden && (!reduceMotion || siroScene.busy())) raf = requestAnimationFrame(frame);
+      if (!document.hidden && (!reduceMotion || scene.busy())) raf = requestAnimationFrame(frame);
     }
     function run() {
       if (raf) cancelAnimationFrame(raf); raf = 0; last = 0;
-      if (!siroSkin()) { ctx.clearRect(0, 0, W, H); return; }
+      if (!cineSkin()) { ctx.clearRect(0, 0, W, H); return; }
       size();
       raf = requestAnimationFrame(frame);
     }
-    window.addEventListener("resize", function () { if (siroSkin()) { size(); if (reduceMotion) frame(performance.now()); } });
-    window.addEventListener("scroll", function () { if (siroSkin() && reduceMotion) frame(performance.now()); }, { passive: true });
-    document.addEventListener("visibilitychange", function () { if (siroSkin() && !document.hidden && !raf) run(); });
+    window.addEventListener("resize", function () { if (cineSkin()) { size(); if (reduceMotion) frame(performance.now()); } });
+    window.addEventListener("scroll", function () { if (cineSkin() && reduceMotion) frame(performance.now()); }, { passive: true });
+    document.addEventListener("visibilitychange", function () { if (cineSkin() && !document.hidden && !raf) run(); });
     window.addEventListener("pointermove", function (e) {
-      if (!siroSkin() || e.pointerType !== "mouse") return;
+      if (!cineSkin() || e.pointerType !== "mouse") return;
       var now = performance.now() / 1000, dtm = Math.max(.008, now - mouse.t);
       if (now - mouse.t < .2) { mouse.vx = (e.clientX - mouse.x) / dtm; mouse.vy = (e.clientY - mouse.y) / dtm; }
       mouse.x = e.clientX; mouse.y = e.clientY; mouse.t = now;
     }, { passive: true });
-    new MutationObserver(function () { if (siroSkin()) size(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    return { run: run, storm: function () { if (siroSkin()) startStorm(); }, startSoon: function () { nextStorm = (performance.now() / 1000) + 3; } };
+    new MutationObserver(function () { if (cineSkin()) size(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    return { run: run, storm: function () { if (cineSkin()) startStorm(); }, startSoon: function () { nextStorm = (performance.now() / 1000) + 3; } };
   })();
+
+  // music for the throne hall, original and generated live: a low drone, brass blasts, a string pulse,
+  // a choir, war drums and a bell in C minor. The first three bars (10 s) build with the opening shot;
+  // bar four lands as the camera reaches the throne.
+  function doomScore(ac, out) {
+    var BEAT = 60 / 72, BAR = BEAT * 4;
+    function hz(semi) { return 32.703 * Math.pow(2, semi / 12); }
+    function gain(v, to) { var g = ac.createGain(); g.gain.value = v; if (to) g.connect(to); return g; }
+    function filt(type, f, q, to) { var b = ac.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; if (to) b.connect(to); return b; }
+    function osc(type, f, det, to, t, end) { var o = ac.createOscillator(); o.type = type; o.frequency.value = f; o.detune.value = det; o.connect(to); o.start(t); if (end) o.stop(end); return o; }
+    var len = Math.floor(ac.sampleRate * 2), nb = ac.createBuffer(1, len, ac.sampleRate), nd = nb.getChannelData(0), i;
+    for (i = 0; i < len; i++) nd[i] = Math.random() * 2 - 1;
+    function noise(to, t, end) { var n = ac.createBufferSource(); n.buffer = nb; n.loop = true; n.connect(to); n.start(t); if (end) n.stop(end); }
+    // a stone hall
+    var irLen = Math.floor(ac.sampleRate * 4.5), ir = ac.createBuffer(2, irLen, ac.sampleRate);
+    for (var c = 0; c < 2; c++) { var d = ir.getChannelData(c), low = 0; for (i = 0; i < irLen; i++) { low += ((Math.random() * 2 - 1) - low) * (.55 - .4 * i / irLen); d[i] = low * Math.pow(1 - i / irLen, 3); } }
+    var hall = ac.createConvolver(); hall.buffer = ir; hall.connect(gain(.8, out));
+    var curve = new Float32Array(1024); for (i = 0; i < 1024; i++) curve[i] = Math.tanh((i / 511.5 - 1) * 2.6);
+    // drone
+    (function () {
+      var t = ac.currentTime, g = gain(0, out), lp = filt("lowpass", 130, 3, g);
+      g.gain.linearRampToValueAtTime(.055, t + 6); g.connect(gain(.2, hall));
+      [[0, -8], [0, 8], [12, -5], [19, 4]].forEach(function (p) { osc("sawtooth", hz(p[0]), p[1], lp, t); });
+      osc("sine", hz(0), 0, gain(.5, g), t);
+      osc("sine", .05, 0, gain(60, lp.frequency), t);
+    })();
+    function brass(t, semi, v, dur) {
+      var g = gain(0, out), sh = ac.createWaveShaper(), lp = filt("lowpass", 110, 1.5, sh); sh.curve = curve; sh.connect(g); g.connect(gain(.55, hall));
+      lp.frequency.setValueAtTime(110, t); lp.frequency.exponentialRampToValueAtTime(3400, t + .3); lp.frequency.exponentialRampToValueAtTime(420, t + dur);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .07); g.gain.setValueAtTime(v, t + dur * .35); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      [[0, -9], [0, 9], [12, -6], [12, 7], [19, 3], [24, -5], [24, 8], [31, 2]].forEach(function (p) { var o = osc("sawtooth", hz(semi + p[0]), p[1], gain(.17, lp), t, t + dur + .1); o.frequency.setValueAtTime(hz(semi + p[0]) * .965, t); o.frequency.exponentialRampToValueAtTime(hz(semi + p[0]), t + .16); });
+    }
+    function string(t, semi, v, pan) {
+      var g = gain(0, null), lp = filt("lowpass", 1300 + v * 9000, .8, g), p = ac.createStereoPanner(); p.pan.value = pan; g.connect(p); p.connect(out); p.connect(gain(.3, hall));
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + .24);
+      osc("sawtooth", hz(semi), -7, lp, t, t + .26); osc("sawtooth", hz(semi), 8, lp, t, t + .26); osc("sawtooth", hz(semi + 12), 0, gain(.35, lp), t, t + .26);
+    }
+    function drum(t, v, f) {
+      var g = gain(0, out); g.connect(gain(.5, hall));
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + .9);
+      var o = osc("sine", f, 0, g, t, t + 1); o.frequency.setValueAtTime(f * 1.9, t); o.frequency.exponentialRampToValueAtTime(f, t + .09); o.frequency.exponentialRampToValueAtTime(f * .75, t + .8);
+      var ng = gain(0, out), lp = filt("lowpass", 900, .7, ng); ng.connect(gain(.6, hall));
+      ng.gain.setValueAtTime(v * .5, t); ng.gain.exponentialRampToValueAtTime(.0001, t + .13); noise(lp, t, t + .15);
+    }
+    function boom(t, v) {
+      var g = gain(0, out); g.connect(gain(.6, hall));
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + 3);
+      var o = osc("sine", 60, 0, g, t, t + 3.1); o.frequency.setValueAtTime(95, t); o.frequency.exponentialRampToValueAtTime(31, t + .7);
+      drum(t, v * .7, 58);
+    }
+    function bell(t, v) {
+      [[1, 1, 7], [2, .6, 5], [2.4, .55, 4.2], [3, .3, 3], [4.5, .22, 2], [5.33, .15, 1.4]].forEach(function (p) {
+        var g = gain(0, hall); g.connect(gain(.5, out));
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * p[1], t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + p[2]);
+        osc("sine", hz(24) * p[0], 0, g, t, t + p[2] + .1);
+      });
+    }
+    function choir(t, notes, dur, v) {
+      var g = gain(0, hall); g.connect(gain(.5, out));
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + 1.1); g.gain.setValueAtTime(v, t + dur - .5); g.gain.linearRampToValueAtTime(0, t + dur + .9);
+      var f = [filt("bandpass", 520, 4, gain(1.7, g)), filt("bandpass", 980, 5, gain(1.5, g)), filt("bandpass", 2600, 7, gain(.5, g))];
+      notes.forEach(function (n, k) {
+        [-9, 8].forEach(function (det) {
+          var mix = gain(.3, null); f.forEach(function (b) { mix.connect(b); });
+          var o = osc("sawtooth", hz(n), det, mix, t, t + dur + 1); osc("sine", 4.4 + k * .35 + det * .02, 0, gain(9, o.detune), t, t + dur + 1);
+        });
+      });
+    }
+    function horn(t, semi, dur, v) {
+      var g = gain(0, hall), lp = filt("lowpass", 300, .9, g); g.connect(gain(.6, out));
+      lp.frequency.setValueAtTime(260, t); lp.frequency.linearRampToValueAtTime(950, t + .4); lp.frequency.linearRampToValueAtTime(420, t + dur);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .22); g.gain.setValueAtTime(v, t + dur * .7); g.gain.linearRampToValueAtTime(0, t + dur + .25);
+      osc("sawtooth", hz(semi), -5, lp, t, t + dur + .3); osc("sawtooth", hz(semi), 6, lp, t, t + dur + .3); osc("triangle", hz(semi - 12), 0, lp, t, t + dur + .3);
+    }
+    function riser(t, dur, v) {
+      var g = gain(0, hall), bp = filt("bandpass", 200, 1.2, g); g.connect(gain(.5, out));
+      bp.frequency.setValueAtTime(180, t); bp.frequency.exponentialRampToValueAtTime(3200, t + dur);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + dur - .05); g.gain.linearRampToValueAtTime(0, t + dur + .08); noise(bp, t, t + dur + .1);
+    }
+    // high strings, shivering: the sound a small speaker carries best, so the opening leans on it
+    function shiver(t, notes, dur, from, to) {
+      var g = gain(0, out), am = gain(.62, g), lp = filt("lowpass", 1500, .7, am); g.connect(gain(.7, hall));
+      lp.frequency.setValueAtTime(1300, t); lp.frequency.linearRampToValueAtTime(3800, t + dur);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(from, t + .25); g.gain.exponentialRampToValueAtTime(to, t + dur - .06); g.gain.linearRampToValueAtTime(0, t + dur + .25);
+      osc("triangle", 11.5, 0, gain(.38, am.gain), t, t + dur + .3);
+      notes.forEach(function (n) { osc("sawtooth", hz(n), -8, gain(.3, lp), t, t + dur + .3); osc("sawtooth", hz(n), 9, gain(.3, lp), t, t + dur + .3); });
+    }
+    var ROOT = [0, 8, 5, 1], CHORD = [[36, 39, 43, 48], [32, 39, 44, 48], [36, 41, 44, 53], [37, 41, 44, 49]];
+    var PULSE = [0, 0, 3, 0, 0, 2, 0, -1], THEME = [[0, 36, 3], [3, 39, 1], [4, 38, 2], [6, 31, 2], [8, 32, 3], [11, 36, 1], [12, 37, 4]];
+    function pulses(t, root, v, up) { for (var k = 0; k < 16; k++) string(t + k * BEAT / 4, 12 + root + PULSE[(k >> 1) % 8] * (k % 2 ? 0 : 1) + (k % 8 === 7 ? 12 : 0), v * (k % 4 ? .62 : 1) * (1 + up * k / 16), k % 2 ? .35 : -.35); }
+    function bar(t, n) {
+      if (n < 3) {
+        if (n === 0) { boom(t, .5); bell(t, .5); shiver(t, [36, 43, 49], BAR, .05, .17); riser(t + BAR * .4, BAR * .6, .16); riser(t + BAR, BAR * 2, .22); }
+        if (n === 1) { boom(t, .6); brass(t, 12, .34, 3.4); bell(t, .4); shiver(t + BEAT, [48, 51, 55], BAR * 2 - BEAT, .05, .2); drum(t + BEAT * 2, .3, 56); choir(t, [36, 39, 43, 48], BAR * 2 - .6, .24); pulses(t, 0, .12, .5); }
+        if (n === 2) { bell(t, .34); brass(t, 8, .24, 3); pulses(t, 0, .16, .7); for (var k = 0; k < 8; k++) drum(t + BEAT * 2 + k * BEAT / 4, .16 + k * .05, 62); }
+        return;
+      }
+      var m = (n - 3) % 16, s = Math.floor(m / 2) % 4, root = ROOT[s] > 6 ? ROOT[s] - 12 : ROOT[s], first = m % 2 === 0;
+      if (m < 12) {
+        if (first) { boom(t, m === 0 ? .7 : .5); brass(t, 12 + root, m === 0 ? .36 : .28, m === 0 ? 5 : 3.6); choir(t, CHORD[s], BAR * 2 - .7, m < 8 ? .2 : .26); }
+        pulses(t, root, m < 8 ? .14 : .17, first ? 0 : .3);
+        drum(t + BEAT * 1.5, .42, 62); drum(t + BEAT * 2, .5, 56); drum(t + BEAT * 3, .4, 62);
+        if (!first) { drum(t, .45, 56); drum(t + BEAT * 3.5, .4, 70); drum(t + BEAT * 3.75, .5, 70); }
+        if (m === 4) THEME.forEach(function (p) { horn(t + p[0] * BEAT, p[1], p[2] * BEAT, .17); });
+      } else {
+        if (m === 12) { bell(t, .4); choir(t, [24, 36, 39, 43], BAR * 4 - .8, .2); THEME.slice(0, 4).forEach(function (p) { horn(t + BAR + p[0] * BEAT, p[1] - 12, p[2] * BEAT, .1); }); }
+        if (m === 14) { bell(t, .34); riser(t, BAR * 2, .16); }
+        if (first) boom(t, .4);
+        if (m === 15) { pulses(t, 0, .13, .8); for (var q = 0; q < 8; q++) drum(t + BEAT * 2 + q * BEAT / 4, .16 + q * .045, 62); }
+      }
+    }
+    return { bar: bar, BAR: BAR };
+  }
 
   // music for the desert: generated live with Web Audio (a drone, a low voice, wind, deep drums,
   // a slow melody in a Phrygian-dominant scale). Starts only from a click; the choice is remembered.
   var siroMusic = (function () {
     var btn = $("musicBtn"), AC = window.AudioContext || window.webkitAudioContext;
-    if (!btn || !AC) return { stop: function () {}, sync: function () {} };
+    if (!btn || !AC) return { stop: function () {}, sync: function () {}, arm: function () {}, wants: function () { return false; }, start: function () {} };
     var ac = null, master = null, verb = null, timer = 0, on = false, nextBar = 0, bar = 0;
     var BPM = 56, BEAT = 60 / BPM, BAR = BEAT * 4, D3 = 146.83;
     var SCALE = [0, 1, 4, 5, 7, 8, 10];
@@ -5675,7 +6226,24 @@
       }
     }
     function tick() { while (nextBar < ac.currentTime + 1.2) { scheduleBar(nextBar, bar); nextBar += BAR; bar++; } }
+    // Doomboard has its own score, in its own audio graph: made on play, thrown away on stop
+    var doom = null;
+    function playDoom() {
+      var c = new AC(), g = c.createGain(), comp = c.createDynamicsCompressor(), at, n = 0, s;
+      var loud = c.createGain(); loud.gain.value = 1.4;
+      g.gain.value = .5; comp.threshold.value = -13; comp.ratio.value = 4; g.connect(comp); comp.connect(loud); loud.connect(c.destination);
+      s = doomScore(c, g); at = c.currentTime + .1; c.resume().catch(function () {});
+      function more() { while (at < c.currentTime + 1.3) { s.bar(at, n++); at += s.BAR; } }
+      more(); doom = { c: c, g: g, timer: setInterval(more, 250) };
+      on = true; sync();
+    }
+    function stopDoom() {
+      var d = doom; doom = null; clearInterval(d.timer);
+      d.g.gain.setValueAtTime(d.g.gain.value, d.c.currentTime); d.g.gain.linearRampToValueAtTime(0, d.c.currentTime + 1);
+      setTimeout(function () { d.c.close(); }, 1200);
+    }
     function play() {
+      if (tyrSkin()) { playDoom(); return; }
       if (!ac) build();
       ac.resume();
       master.gain.cancelScheduledValues(ac.currentTime);
@@ -5686,7 +6254,8 @@
       on = true; sync();
     }
     function stop(keepPref) {
-      if (ac && on) {
+      if (doom) stopDoom();
+      else if (ac && on) {
         master.gain.cancelScheduledValues(ac.currentTime);
         master.gain.setValueAtTime(master.gain.value, ac.currentTime);
         master.gain.linearRampToValueAtTime(0, ac.currentTime + 1.2);
@@ -5694,11 +6263,11 @@
         setTimeout(function () { if (!on && ac) ac.suspend(); }, 1400);
       }
       on = false; sync();
-      if (!keepPref) try { localStorage.removeItem("lb_music"); } catch (e) {}
+      if (!keepPref) try { localStorage.setItem("lb_music", "0"); } catch (e) {}
     }
     function sync() {
       btn.setAttribute("aria-pressed", String(on));
-      btn.title = on ? T("Stop the desert music", "Matikan musik gurun") : T("Play desert music", "Putar musik gurun");
+      btn.title = on ? T("Stop the music", "Matikan musik") : T("Play background music", "Putar musik latar");
       btn.setAttribute("aria-label", btn.title);
     }
     btn.addEventListener("click", function () {
@@ -5706,23 +6275,132 @@
       else { play(); try { localStorage.setItem("lb_music", "1"); } catch (e) {} }
     });
     // browsers only let sound start from a gesture: if it was on last time, the first click starts it
-    function armResume() {
-      var want = false; try { want = localStorage.getItem("lb_music") === "1"; } catch (e) {}
+    function wants() { try { var pref = localStorage.getItem("lb_music"); return pref === "1" || (tyrSkin() && pref !== "0"); } catch (e) { return tyrSkin(); } }
+    // some browsers let this page play at once: find out before asking for a click
+    function allowed(cb) { var c = new AC(); c.resume().catch(function () {}); setTimeout(function () { var ok = c.state === "running"; c.close(); cb(ok); }, 180); }
+    function armResume(picked) {
+      var want = false; if (on) return;
+      // picking Doomboard was a click already, so its music starts with the opening shot
+      if (picked && tyrSkin()) { play(); return; }
+      want = wants();
       if (!want) return;
       function go(e) {
         document.removeEventListener("pointerdown", go, true);
-        if (siroSkin() && !on && !(e && e.target && e.target.closest && e.target.closest("#musicBtn"))) play();
+        if (cineSkin() && !on && !(e && e.target && e.target.closest && e.target.closest("#musicBtn, .dm-quiet"))) play();
       }
       document.addEventListener("pointerdown", go, true);
     }
     sync();
-    return { stop: stop, arm: armResume, sync: sync };
+    return { stop: stop, arm: armResume, sync: sync, wants: wants, allowed: allowed, start: function () { if (!on) play(); } };
   })();
 
   // the opening titles, once per visit
-  function siroIntro() {
+  // the title card of the opening shot: small letters that gather out of smoke and thin back into it
+  var MAGIC_FS = [
+    "precision highp float;uniform vec2 R;uniform float T;uniform sampler2D K;",
+    "float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}",
+    "float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}",
+    "float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*noise(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}",
+    "void main(){",
+    " vec2 u=gl_FragCoord.xy/R;vec2 q=(gl_FragCoord.xy-.5*R)/R.y;float far=abs(u.x-.5)*2.;",
+    " // each letter gathers out of drifting smoke, from the middle outwards, and later thins back into it",
+    " float come=smoothstep(3.5+far*.7,5.3+far*.7,T),go=smoothstep(7.-far*.4,8.5-far*.4,T);float loose=1.-come+go;",
+    " vec2 flow=vec2(fbm(q*2.6+vec2(T*.13,3.))-.47,fbm(q*2.6+vec2(8.,-T*.16))-.47);",
+    " vec2 dir=(flow*vec2(.16,1.1)+vec2(0.,-.2*go+.1*(1.-come)))*loose;",
+    " float s=0.;for(int i=0;i<14;i++){float k=(float(i)+hash(gl_FragCoord.xy))/14.;s+=texture2D(K,u+dir*k*k).a;}s/=14.;",
+    " float ink=s*mix(1.,.0,clamp(loose,0.,1.)*clamp(loose,0.,1.));",
+    " float sweep=exp(-pow((u.x-mix(.1,.95,smoothstep(4.6,7.2,T)))*7.,2.));",
+    " vec3 c=mix(vec3(.3,.5,.4),mix(vec3(.74,.79,.76),vec3(1.,.95,.82),sweep),smoothstep(.0,.8,1.-loose));",
+    " float edge=smoothstep(.5,.2,abs(q.y))*smoothstep(1.,.6,far);",
+    " float haze=pow(max(1.-abs(fbm(q*2.2+flow*2.4+vec2(-T*.05,T*.03))-.5)*5.,0.),2.)*edge*smoothstep(3.,4.6,T)*(1.-smoothstep(7.2,8.6,T));",
+    " float dark=.4*exp(-dot(q*vec2(.7,3.4),q*vec2(.7,3.4)))*edge*smoothstep(3.4,4.6,T)*(1.-go);",
+    " vec3 col=c*ink+vec3(.1,.2,.15)*haze*.34;float al=clamp(max(dark,max(ink,haze*.12)),0.,1.);gl_FragColor=vec4(min(col,vec3(max(al,haze*.12))),al);}"
+  ].join("\n");
+  function doomMagic(box) {
+    var cv = document.createElement("canvas"), gl = cv.getContext("webgl", { alpha: true, antialias: false });
+    if (!gl) return;
+    function sh(type, code) { var o = gl.createShader(type); gl.shaderSource(o, code); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.warn("magic shader: " + gl.getShaderInfoLog(o)); return o; }
+    var pr = gl.createProgram(), w = Math.min(window.innerWidth, 1000), h = 300, d = Math.min(2, window.devicePixelRatio || 1);
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}")); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, MAGIC_FS)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+    cv.className = "dm-magic"; cv.width = Math.round(w * d); cv.height = Math.round(h * d); cv.style.width = w + "px"; box.insertBefore(cv, box.firstChild);
+    gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, "p"); gl.vertexAttribPointer(gl.getAttribLocation(pr, "p"), 2, gl.FLOAT, false, 0, 0);
+    gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(gl.getUniformLocation(pr, "R"), cv.width, cv.height);
+    var uT = gl.getUniformLocation(pr, "T");
+    function draw() {
+      var t = tyrView.clock();
+      if (!cv.isConnected || t < 0 || t > 8.8) { cv.remove(); var x = gl.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); return; }
+      gl.uniform1f(uT, t); gl.drawArrays(gl.TRIANGLES, 0, 3); requestAnimationFrame(draw);
+    }
+    // the name, lettered once on a small canvas in the theme's own typeface
+    function letter() {
+      if (!cv.isConnected) return;
+      var img = document.createElement("canvas"), x = img.getContext("2d"), size = Math.max(19, Math.min(34, w * .036)), track = size * .62, word = "DOOMBOARD";
+      img.width = cv.width; img.height = cv.height; x.scale(d, d);
+      x.font = "400 " + size + 'px Marcellus, serif'; x.fillStyle = "#fff"; x.textBaseline = "middle";
+      var wide = -track; word.split("").forEach(function (c) { wide += x.measureText(c).width + track; });
+      var at = (w - wide) / 2; word.split("").forEach(function (c) { x.fillText(c, at, h / 2); at += x.measureText(c).width + track; });
+      box.classList.add("has-magic");
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+      [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(function (q) { gl.texParameteri(gl.TEXTURE_2D, q[0], q[1]); });
+      requestAnimationFrame(draw);
+    }
+    // the typeface may still be on its way when the theme has just been picked: wait for it, but not past 2 s
+    (function wait() {
+      if (!document.fonts || !document.fonts.load || tyrView.clock() > 2) { letter(); return; }
+      document.fonts.load("400 34px Marcellus", "DOOMBOARD").then(function (f) { if (f.length) letter(); else setTimeout(wait, 80); }, letter);
+    })();
+  }
+  // Classic and ASCII get a short title of their own when they are picked
+  function plainIntro(id) {
     if (reduceMotion) return;
-    try { if (sessionStorage.getItem("lb_siro_intro")) return; sessionStorage.setItem("lb_siro_intro", "1"); } catch (e) {}
+    var ascii = id === "ascii", box = el("div", "plain-intro" + (ascii ? " is-ascii" : ""));
+    box.setAttribute("aria-hidden", "true");
+    if (ascii) { box.appendChild(el("div", "pi-cmd", "$ " + plainTitle.toLowerCase() + " --theme ascii")); box.appendChild(el("div", "pi-bar", "[####################]")); }
+    else { var m = document.querySelector(".brand-mark"); if (m) box.appendChild(m.cloneNode(true)); }
+    box.appendChild(el("div", "pi-title", plainTitle));
+    document.body.appendChild(box);
+    setTimeout(function () { box.classList.add("out"); }, 1500); setTimeout(function () { box.remove(); }, 2100);
+  }
+  // picking a theme always plays its opening; opening the page plays it once per visit
+  function playIntro(id) {
+    document.querySelectorAll(".siro-intro, .plain-intro, .doom-gate").forEach(function (b) { b.remove(); });
+    if (id === "tyrant") { window.scrollTo(0, 0); doomIntro(true); } else if (id === "sirocco") siroIntro(true); else plainIntro(id);
+  }
+  function doomIntro(again) {
+    if (reduceMotion || (window.scrollY || 0) > 40) return;
+    try { if (!again && sessionStorage.getItem("lb_doom_intro")) return; sessionStorage.setItem("lb_doom_intro", "1"); } catch (e) {}
+    if (again || !siroMusic.allowed) { doomOpening(); return; }
+    // sound needs a click first, so the film waits for it: one button, then picture and music together.
+    // Someone who muted it before gets the same choice again, never a silent film they did not ask for.
+    var root = document.documentElement, gate = el("div", "doom-gate"), go = el("button", "dm-enter"), quiet = el("button", "dm-quiet", T("Enter without sound", "Masuk tanpa suara"));
+    go.type = quiet.type = "button"; go.appendChild(el("span", "dm-name", "DOOMBOARD")); go.appendChild(el("span", "dm-cue", T("Enter", "Masuk")));
+    gate.appendChild(go); gate.appendChild(quiet); root.classList.add("doom-opening"); document.body.appendChild(gate);
+    function enter(sound) { if (!gate.isConnected) return; gate.remove(); if (sound) siroMusic.start(); doomOpening(); }
+    go.addEventListener("click", function () { try { localStorage.setItem("lb_music", "1"); } catch (e) {} enter(true); });
+    quiet.addEventListener("click", function () { try { localStorage.setItem("lb_music", "0"); } catch (e) {} enter(false); });
+    siroMusic.allowed(function (ok) { if (ok && siroMusic.wants()) enter(true); else if (gate.isConnected) { gate.classList.add("ready"); go.focus({ preventScroll: true }); } });
+  }
+  function doomOpening() {
+    var root = document.documentElement, box = el("div", "doom-intro"), t = el("div", "dm-title"), skip = el("button", "dm-skip", T("Skip", "Lewati"));
+    t.textContent = "DOOMBOARD"; box.appendChild(t);
+    skip.type = "button"; box.appendChild(skip);
+    root.classList.add("doom-opening"); document.body.appendChild(box); doomMagic(box);
+    function cut() { box.classList.add("cut"); tyrView.skip(); }
+    function key(e) { if (e.key !== "Shift" && e.key !== "Meta" && e.key !== "Control" && e.key !== "Alt") cut(); }
+    // a click only wakes the sound; the button, a key or a scroll skips
+    skip.addEventListener("click", cut);
+    window.addEventListener("wheel", cut, { passive: true }); window.addEventListener("touchmove", cut, { passive: true }); window.addEventListener("keydown", key);
+    tyrView.intro(10, function () {
+      window.removeEventListener("wheel", cut); window.removeEventListener("touchmove", cut); window.removeEventListener("keydown", key);
+      root.classList.remove("doom-opening"); box.classList.add("out"); setTimeout(function () { box.remove(); }, 1300);
+    });
+  }
+  function siroIntro(again) {
+    if (tyrSkin()) { doomIntro(again); return; }
+    if (reduceMotion) return;
+    try { var seen = "lb_siro_intro"; if (!again && sessionStorage.getItem(seen)) return; sessionStorage.setItem(seen, "1"); } catch (e) {}
     var box = el("div", "siro-intro"), t = el("div", "di-title");
     box.setAttribute("aria-hidden", "true");
     "CROWNBOARD".split("").forEach(function (c, i) { var s = el("span", "", c); s.style.animationDelay = (150 + i * 70) + "ms"; t.appendChild(s); });
@@ -5733,8 +6411,8 @@
     setTimeout(function () { box.classList.add("out"); }, 2500);
     setTimeout(function () { box.remove(); }, 3500);
   }
-  function siroOn() { siroSky.run(); siroSky.startSoon(); siroMusic.arm(); }
-  if (siroSkin()) { siroIntro(); siroOn(); }
+  function siroOn(picked) { siroSky.run(); siroSky.startSoon(); siroMusic.arm(picked); }
+  if (cineSkin()) { siroIntro(); siroOn(); }
 
   // ---------- start ----------
   if (!document.querySelector('.periods button[data-p="' + period + '"]')) period = "7d";
