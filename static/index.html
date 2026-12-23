@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&family=Hanken+Grotesk:wght@400;500;600&display=swap">
-<script>try{var sk=localStorage.getItem("lb_skin");if(sk==="ascii"){document.documentElement.classList.add("skin-ascii");document.write('<link rel="stylesheet" id="monoFont" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Pixelify+Sans:wght@500;700&display=swap">');}else if(sk==="sirocco"){document.documentElement.classList.add("skin-sirocco");document.write('<link rel="stylesheet" id="siroFont" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Barlow:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,400&display=swap">');}else if(sk==="tyrant"){document.documentElement.classList.add("skin-tyrant");document.write('<link rel="stylesheet" id="tyrFont" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;600;700&family=Marcellus&family=Barlow:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,400&display=swap">');}}catch(e){}</script>
+<script>try{var sk=localStorage.getItem("lb_skin");if(sk==="ascii"){document.documentElement.classList.add("skin-ascii");document.write('<link rel="stylesheet" id="monoFont" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Pixelify+Sans:wght@500;700&display=swap">');}else if(sk==="sirocco"){document.documentElement.classList.add("skin-sirocco");document.write('<link rel="stylesheet" id="siroFont" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Barlow:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,400&display=swap">');}else if(sk==="tyrant"){document.documentElement.classList.add("skin-tyrant");document.write('<link rel="stylesheet" id="tyrFont" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;600;700&family=Marcellus&family=Barlow:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,400&display=swap">');}else if(sk==="undertow"){document.documentElement.classList.add("skin-undertow");document.write('<link rel="stylesheet" id="undFont" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Barlow:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,400&display=swap">');}}catch(e){}</script>
 <script>try{var t=localStorage.getItem("lb_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var sn=localStorage.getItem("lb_snow");if(sn==="off"||(sn!=="on"&&matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.classList.add("no-snow");}catch(e){}</script>
 <style>
   :root {
@@ -1345,7 +1345,7 @@
      that rolls in from the horizon, and a storm now and then.
      ===================================================================================== */
   .cine-gl, .siro-sky, .siro-title, .siro-eyebrow, .siro-intro, .music-btn { display: none; }
-  :root:is(.skin-sirocco, .skin-tyrant) {
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) {
     --display: "Marcellus", "Barlow", system-ui, sans-serif;
     --text: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
     --stage: transparent; --glow: transparent; --night: 0;
@@ -1356,7 +1356,7 @@
     --glass: rgba(15, 13, 11, .66); --glass-2: rgba(15, 13, 11, .45);
     color-scheme: dark;
   }
-  :root:is(.skin-sirocco, .skin-tyrant)[data-theme="dark"] {
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow)[data-theme="dark"] {
     --ember: #DCC9A4; --sand: #A8977A; --oasis: #F1E6D0; --on-ember: #14110E;
     --fog: #0B0A09; --paper: #1A1714; --panel: #141210; --ink: #EFE8DB; --ink-2: #BDB3A2; --ink-3: #8D8475; --rule: rgba(239, 232, 219, .1); --edge: rgba(239, 232, 219, .2);
     --signal: #DCC9A4; --gold: #A8977A; --up: #8FCB7A; --down: #EE6A45; --err: #EE6A45;
@@ -1365,7 +1365,7 @@
     color-scheme: dark; --night: 1;
   }
   @media (prefers-color-scheme: dark) {
-    :root:is(.skin-sirocco, .skin-tyrant):not([data-theme="light"]) {
+    :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow):not([data-theme="light"]) {
       --ember: #DCC9A4; --sand: #A8977A; --oasis: #F1E6D0; --on-ember: #14110E;
       --fog: #0B0A09; --paper: #1A1714; --panel: #141210; --ink: #EFE8DB; --ink-2: #BDB3A2; --ink-3: #8D8475; --rule: rgba(239, 232, 219, .1); --edge: rgba(239, 232, 219, .2);
       --signal: #DCC9A4; --gold: #A8977A; --up: #8FCB7A; --down: #EE6A45; --err: #EE6A45;
@@ -1374,86 +1374,92 @@
       color-scheme: dark; --night: 1;
     }
   }
-  :root:is(.skin-sirocco, .skin-tyrant) body { font-family: var(--text); background: var(--fog); }
-  :root:is(.skin-sirocco, .skin-tyrant) :is(.cine-gl, .siro-sky) { display: block; position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
-  :root:is(.skin-sirocco, .skin-tyrant) ::selection { background: var(--ember); color: var(--on-ember); }
-  :root:is(.skin-sirocco, .skin-tyrant) :focus-visible { outline: 1px solid var(--ember); outline-offset: 3px; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) body { font-family: var(--text); background: var(--fog); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) :is(.cine-gl, .siro-sky) { display: block; position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) ::selection { background: var(--ember); color: var(--on-ember); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) :focus-visible { outline: 1px solid var(--ember); outline-offset: 3px; }
   /* the holiday dressing does not belong in the desert */
-  :root:is(.skin-sirocco, .skin-tyrant) :is(.lights, .snow-fall, .snowcap, .orn.wreath, .orn.crown, .orn.santa, .spark, .ascii-art, .ascii-bubble) { display: none !important; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) :is(.lights, .snow-fall, .snowcap, .orn.wreath, .orn.crown, .orn.santa, .spark, .ascii-art, .ascii-bubble) { display: none !important; }
 
   /* header: an eyebrow, then the title set wide */
-  :root:is(.skin-sirocco, .skin-tyrant) .siro-eyebrow {
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .siro-eyebrow {
     display: flex; align-items: center; gap: 14px; margin: 0 0 14px;
     font: 600 11px/1 var(--text); letter-spacing: .42em; text-transform: uppercase; color: var(--ember);
   }
-  :root:is(.skin-sirocco, .skin-tyrant) .siro-eyebrow::after { content: ""; flex: 0 1 120px; height: 1px; background: linear-gradient(90deg, var(--ember), transparent); }
-  :root:is(.skin-sirocco, .skin-tyrant) .top h1 {
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .siro-eyebrow::after { content: ""; flex: 0 1 120px; height: 1px; background: linear-gradient(90deg, var(--ember), transparent); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .top h1 {
     font: 700 clamp(30px, 5.4vw, 60px)/1.05 var(--display); letter-spacing: .05em; text-transform: uppercase; max-width: none;
     margin-right: 0; text-shadow: 0 2px 24px color-mix(in srgb, var(--ember) 30%, transparent);
   }
-  :root:is(.skin-sirocco, .skin-tyrant) .brand-mark { width: .62em; height: .62em; margin-right: .45em; vertical-align: .04em; }
-  :root:is(.skin-sirocco, .skin-tyrant) .brand-mark path, :root:is(.skin-sirocco, .skin-tyrant) .brand-mark rect { fill: var(--sand); }
-  :root:is(.skin-sirocco, .skin-tyrant) .brand-mark .lead { fill: var(--ember); }
-  :root:is(.skin-sirocco, .skin-tyrant) .top { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  :root:is(.skin-sirocco, .skin-tyrant) .top .tools { order: -1; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
-  :root:is(.skin-sirocco, .skin-tyrant) .lede { font-size: 17px; max-width: 60ch; color: var(--ink-2); }
-  :root:is(.skin-sirocco, .skin-tyrant) .lede strong { color: var(--ember); font-weight: 600; }
-  :root:is(.skin-sirocco, .skin-tyrant) :is(.me-chip, .theme-btn, .picker-btn) {
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .brand-mark { width: .62em; height: .62em; margin-right: .45em; vertical-align: .04em; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .brand-mark path, :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .brand-mark rect { fill: var(--sand); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .brand-mark .lead { fill: var(--ember); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .top { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .top .tools { order: -1; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .lede { font-size: 17px; max-width: 60ch; color: var(--ink-2); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .lede strong { color: var(--ember); font-weight: 600; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) :is(.me-chip, .theme-btn, .picker-btn) {
     background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     border: 1px solid var(--edge); border-radius: 2px; color: var(--ink); box-shadow: none;
   }
-  :root:is(.skin-sirocco, .skin-tyrant) :is(.me-chip, .theme-btn, .picker-btn):hover { border-color: var(--ember); }
-  :root:is(.skin-sirocco, .skin-tyrant) .me-chip { font: 600 12px/1 var(--text); letter-spacing: .16em; text-transform: uppercase; }
-  :root:is(.skin-sirocco, .skin-tyrant) .wrapped-btn { background: var(--ember); border-color: var(--ember); color: var(--on-ember); }
-  :root:is(.skin-sirocco, .skin-tyrant) .wrapped-btn svg { color: inherit; }
-  :root:is(.skin-sirocco, .skin-tyrant) .music-btn { display: inline-flex; align-items: center; justify-content: center; }
-  :root:is(.skin-sirocco, .skin-tyrant) .music-btn[aria-pressed="true"] { color: var(--ember); border-color: var(--ember); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) :is(.me-chip, .theme-btn, .picker-btn):hover { border-color: var(--ember); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .me-chip { font: 600 12px/1 var(--text); letter-spacing: .16em; text-transform: uppercase; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .wrapped-btn { background: var(--ember); border-color: var(--ember); color: var(--on-ember); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .wrapped-btn svg { color: inherit; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .music-btn { display: inline-flex; align-items: center; justify-content: center; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .music-btn[aria-pressed="true"] { color: var(--ember); border-color: var(--ember); }
   .music-btn .eq { display: none; }
+  /* a track of one's own for Undertow, under the list of themes */
+  .own-music { display: none; }
+  :root.skin-undertow .own-music { display: flex; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--rule); }
+  .own-music .name { overflow: hidden; text-overflow: ellipsis; max-width: 190px; }
+  .own-music button:first-child { flex: 1; min-width: 0; }
+  .own-music button[hidden] { display: none !important; }
   .music-btn[aria-pressed="true"] .note { display: none; }
   .music-btn[aria-pressed="true"] .eq { display: block; }
   .music-btn .eq rect { animation: siro-eq 1s ease-in-out infinite alternate; transform-origin: 50% 100%; transform-box: fill-box; }
   .music-btn .eq rect:nth-child(2) { animation-delay: -.4s; } .music-btn .eq rect:nth-child(3) { animation-delay: -.7s; }
   @keyframes siro-eq { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
-  :root:is(.skin-sirocco, .skin-tyrant) .skin-btn { font: 700 15px/1 var(--text); }
-  :root:is(.skin-sirocco, .skin-tyrant) .periods { background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--edge); border-radius: 2px; }
-  :root:is(.skin-sirocco, .skin-tyrant) .periods button { font: 600 12px/1.2 var(--text); letter-spacing: .16em; text-transform: uppercase; border-radius: 1px; }
-  :root:is(.skin-sirocco, .skin-tyrant) .periods button[aria-pressed="true"] { color: var(--on-ember); }
-  :root:is(.skin-sirocco, .skin-tyrant) .periods .thumb { background: var(--ember); border-radius: 1px; }
-  :root:is(.skin-sirocco, .skin-tyrant) .picker-btn { font: 500 13px/1 var(--text); letter-spacing: .1em; text-transform: uppercase; }
-  :root:is(.skin-sirocco, .skin-tyrant) .picker-btn .v { color: var(--ember); }
-  :root:is(.skin-sirocco, .skin-tyrant) .periods.picker-menu { background: var(--paper); }
-  :root:is(.skin-sirocco, .skin-tyrant) .periods.picker-menu button[aria-pressed="true"] { background: var(--ember); color: var(--on-ember); }
-  :root:is(.skin-sirocco, .skin-tyrant) .metric-note { color: var(--ink-2); }
-  :root:is(.skin-sirocco, .skin-tyrant) .ny-pill { background: var(--glass); border: 1px solid var(--edge); border-radius: 2px; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .skin-btn { font: 700 15px/1 var(--text); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .periods { background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--edge); border-radius: 2px; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .periods button { font: 600 12px/1.2 var(--text); letter-spacing: .16em; text-transform: uppercase; border-radius: 1px; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .periods button[aria-pressed="true"] { color: var(--on-ember); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .periods .thumb { background: var(--ember); border-radius: 1px; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .picker-btn { font: 500 13px/1 var(--text); letter-spacing: .1em; text-transform: uppercase; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .picker-btn .v { color: var(--ember); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .periods.picker-menu { background: var(--paper); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .periods.picker-menu button[aria-pressed="true"] { background: var(--ember); color: var(--on-ember); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .metric-note { color: var(--ink-2); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .ny-pill { background: var(--glass); border: 1px solid var(--edge); border-radius: 2px; }
 
   /* podium: open desert, sandstone monoliths */
-  :root:is(.skin-sirocco, .skin-tyrant) .stage { background: transparent; border: 0; border-radius: 0; overflow: visible; }
-  :root:is(.skin-sirocco, .skin-tyrant) .stage::before { background: radial-gradient(45% 50% at 50% 50%, color-mix(in srgb, var(--ember) 14%, transparent), transparent 70%); }
-  :root:is(.skin-sirocco, .skin-tyrant) .stage::after { display: none; }
-  :root:is(.skin-sirocco, .skin-tyrant) .seat { text-shadow: 0 1px 12px var(--fog), 0 0 3px var(--fog); }
-  :root:is(.skin-sirocco, .skin-tyrant) .ring { background: none; border: 1px solid var(--edge); padding: 4px; }
-  :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="1"] .ring::before { display: none; }
-  :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="1"] .ring { border-color: var(--oasis); animation: siro-oasis 4s ease-in-out infinite; }
-  :root:is(.skin-sirocco, .skin-tyrant) .ring .av { position: relative; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .stage { background: transparent; border: 0; border-radius: 0; overflow: visible; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .stage::before { background: radial-gradient(45% 50% at 50% 50%, color-mix(in srgb, var(--ember) 14%, transparent), transparent 70%); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .stage::after { display: none; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .seat { text-shadow: 0 1px 12px var(--fog), 0 0 3px var(--fog); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .ring { background: none; border: 1px solid var(--edge); padding: 4px; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .seat[data-pos="1"] .ring::before { display: none; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .seat[data-pos="1"] .ring { border-color: var(--oasis); animation: siro-oasis 4s ease-in-out infinite; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .ring .av { position: relative; }
   @keyframes siro-oasis {
     0%, 100% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--oasis) 30%, transparent), 0 0 22px color-mix(in srgb, var(--oasis) 35%, transparent); }
     50% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--oasis) 25%, transparent), 0 0 38px color-mix(in srgb, var(--oasis) 60%, transparent); }
   }
-  :root:is(.skin-sirocco, .skin-tyrant) .siro-title {
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .siro-title {
     display: flex; align-items: center; gap: 8px; position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%);
     font: 600 10px/1 var(--text); letter-spacing: .38em; text-transform: uppercase; color: var(--oasis); white-space: nowrap; pointer-events: none; margin-right: -.38em;
   }
-  :root:is(.skin-sirocco, .skin-tyrant) .siro-title::before, :root:is(.skin-sirocco, .skin-tyrant) .siro-title::after { content: ""; width: 22px; height: 1px; background: currentColor; opacity: .6; }
-  :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="1"] .ring:not(.vacant) { margin-top: 26px; }
-  :root:is(.skin-sirocco, .skin-tyrant) .who .name { font: 600 16px/1.2 var(--text); letter-spacing: .06em; }
-  :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="1"] .who .name { font-size: 18px; }
-  :root:is(.skin-sirocco, .skin-tyrant) .who .team { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--ink-3); }
-  :root:is(.skin-sirocco, .skin-tyrant) .who .num { font: 700 clamp(22px, 3vw, 32px)/1 var(--display); letter-spacing: .04em; }
-  :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="1"] .who .num { font-size: clamp(30px, 4.4vw, 46px); color: var(--ember); }
-  :root:is(.skin-sirocco, .skin-tyrant) .who .unit { font-size: 10.5px; letter-spacing: .28em; text-transform: uppercase; }
-  :root:is(.skin-sirocco, .skin-tyrant) :is(.badge, .src, .mv.new) { background: none; border: 1px solid currentColor; border-radius: 1px; font-family: var(--text); letter-spacing: .1em; }
-  :root:is(.skin-sirocco, .skin-tyrant) .badge { color: var(--ember); }
-  :root:is(.skin-sirocco, .skin-tyrant) .plinth {
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .siro-title::before, :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .siro-title::after { content: ""; width: 22px; height: 1px; background: currentColor; opacity: .6; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .seat[data-pos="1"] .ring:not(.vacant) { margin-top: 26px; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .who .name { font: 600 16px/1.2 var(--text); letter-spacing: .06em; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .seat[data-pos="1"] .who .name { font-size: 18px; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .who .team { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--ink-3); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .who .num { font: 700 clamp(22px, 3vw, 32px)/1 var(--display); letter-spacing: .04em; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .seat[data-pos="1"] .who .num { font-size: clamp(30px, 4.4vw, 46px); color: var(--ember); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .who .unit { font-size: 10.5px; letter-spacing: .28em; text-transform: uppercase; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) :is(.badge, .src, .mv.new) { background: none; border: 1px solid currentColor; border-radius: 1px; font-family: var(--text); letter-spacing: .1em; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .badge { color: var(--ember); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .plinth {
     background:
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
       repeating-linear-gradient(180deg, transparent 0 17px, rgba(0, 0, 0, .06) 17px 18px),
@@ -1461,76 +1467,76 @@
     box-shadow: inset 0 1px 0 rgba(255, 240, 210, .5), inset -14px 0 24px -12px rgba(60, 30, 5, .45), inset 14px 0 24px -14px rgba(255, 230, 180, .25);
     border-radius: 0;
   }
-  :root:is(.skin-sirocco, .skin-tyrant)[data-theme="dark"] .plinth { filter: brightness(.72); }
-  @media (prefers-color-scheme: dark) { :root:is(.skin-sirocco, .skin-tyrant):not([data-theme="light"]) .plinth { filter: brightness(.72); } }
-  :root:is(.skin-sirocco, .skin-tyrant) .plinth::before { background: linear-gradient(180deg, #8B8273, #6D6558); clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%); }
-  :root:is(.skin-sirocco, .skin-tyrant) .plinth::after { height: 2px; background: rgba(255, 235, 200, .35); }
-  :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="1"] .plinth::after { background: var(--ember); }
-  :root:is(.skin-sirocco, .skin-tyrant) .plinth .rank { position: relative; font-size: 0; background: none; color: transparent; padding-top: 22px; }
-  :root:is(.skin-sirocco, .skin-tyrant) .plinth .rank::after {
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow)[data-theme="dark"] .plinth { filter: brightness(.72); }
+  @media (prefers-color-scheme: dark) { :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow):not([data-theme="light"]) .plinth { filter: brightness(.72); } }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .plinth::before { background: linear-gradient(180deg, #8B8273, #6D6558); clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .plinth::after { height: 2px; background: rgba(255, 235, 200, .35); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .seat[data-pos="1"] .plinth::after { background: var(--ember); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .plinth .rank { position: relative; font-size: 0; background: none; color: transparent; padding-top: 22px; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .plinth .rank::after {
     display: block; font: 400 54px/1 "Marcellus", Georgia, "Times New Roman", serif; letter-spacing: .06em; color: rgba(50, 26, 8, .55);
     text-shadow: 0 1px 0 rgba(255, 236, 200, .55), 0 -1px 0 rgba(40, 18, 4, .35);
   }
-  :root:is(.skin-sirocco, .skin-tyrant) .plinth .rank::before {
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .plinth .rank::before {
     display: block; margin-bottom: 8px; font: 600 9.5px/1 var(--text); letter-spacing: .4em; text-transform: uppercase; color: rgba(50, 26, 8, .5); margin-right: -.4em;
   }
-  :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="1"] .plinth .rank::after { content: "I"; font-size: 70px; }
-  :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="2"] .plinth .rank::after { content: "II"; }
-  :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="3"] .plinth .rank::after { content: "III"; }
-  :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="1"] .plinth .rank::before { content: "First stone"; }
-  :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="2"] .plinth .rank::before { content: "Second stone"; }
-  :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="3"] .plinth .rank::before { content: "Third stone"; }
-  :root:is(.skin-sirocco, .skin-tyrant)[lang="id"] .seat[data-pos="1"] .plinth .rank::before { content: "Batu pertama"; }
-  :root:is(.skin-sirocco, .skin-tyrant)[lang="id"] .seat[data-pos="2"] .plinth .rank::before { content: "Batu kedua"; }
-  :root:is(.skin-sirocco, .skin-tyrant)[lang="id"] .seat[data-pos="3"] .plinth .rank::before { content: "Batu ketiga"; }
-  :root:is(.skin-sirocco, .skin-tyrant) .plinth .mv { position: relative; z-index: 1; background: rgba(30, 15, 5, .35); color: #FBEBD0; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .seat[data-pos="1"] .plinth .rank::after { content: "I"; font-size: 70px; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .seat[data-pos="2"] .plinth .rank::after { content: "II"; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .seat[data-pos="3"] .plinth .rank::after { content: "III"; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .seat[data-pos="1"] .plinth .rank::before { content: "First stone"; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .seat[data-pos="2"] .plinth .rank::before { content: "Second stone"; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .seat[data-pos="3"] .plinth .rank::before { content: "Third stone"; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow)[lang="id"] .seat[data-pos="1"] .plinth .rank::before { content: "Batu pertama"; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow)[lang="id"] .seat[data-pos="2"] .plinth .rank::before { content: "Batu kedua"; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow)[lang="id"] .seat[data-pos="3"] .plinth .rank::before { content: "Batu ketiga"; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .plinth .mv { position: relative; z-index: 1; background: rgba(30, 15, 5, .35); color: #FBEBD0; }
 
   /* panels: glass over the sand */
-  :root:is(.skin-sirocco, .skin-tyrant) :is(.rest, .rail-card) {
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) :is(.rest, .rail-card) {
     background: var(--glass); -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1);
     border: 1px solid var(--edge); border-radius: 2px; box-shadow: 0 20px 50px -30px var(--shadow);
   }
-  :root:is(.skin-sirocco, .skin-tyrant) .rest { border-top: 1px solid color-mix(in srgb, var(--ember) 60%, transparent); }
-  :root:is(.skin-sirocco, .skin-tyrant) .row { border-top: 1px solid var(--rule); }
-  :root:is(.skin-sirocco, .skin-tyrant) .row .pos { font: 700 13px/1 var(--display); letter-spacing: .06em; }
-  :root:is(.skin-sirocco, .skin-tyrant) .row .pos .pen { background: none; color: var(--ember); box-shadow: none; clip-path: none; font: 700 13px/1 var(--display); min-width: 0; }
-  :root:is(.skin-sirocco, .skin-tyrant) .row .name { font-weight: 600; letter-spacing: .02em; }
-  :root:is(.skin-sirocco, .skin-tyrant) .row .team { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
-  :root:is(.skin-sirocco, .skin-tyrant) .row .num { font: 700 18px/1 var(--display); letter-spacing: .04em; }
-  :root:is(.skin-sirocco, .skin-tyrant) .row.me { background: color-mix(in srgb, var(--ember) 9%, transparent); box-shadow: inset 2px 0 0 var(--ember); }
-  :root:is(.skin-sirocco, .skin-tyrant) :is(.row .track, .hl-bar, .model .track, .g-bar, .bd .bprog, .bp-prog, .quote-time) { height: 3px; border-radius: 0; background: var(--rule); }
-  :root:is(.skin-sirocco, .skin-tyrant) :is(.row .track, .hl-bar, .model .track, .g-bar, .bd .bprog, .bp-prog) > b {
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .rest { border-top: 1px solid color-mix(in srgb, var(--ember) 60%, transparent); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .row { border-top: 1px solid var(--rule); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .row .pos { font: 700 13px/1 var(--display); letter-spacing: .06em; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .row .pos .pen { background: none; color: var(--ember); box-shadow: none; clip-path: none; font: 700 13px/1 var(--display); min-width: 0; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .row .name { font-weight: 600; letter-spacing: .02em; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .row .team { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .row .num { font: 700 18px/1 var(--display); letter-spacing: .04em; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .row.me { background: color-mix(in srgb, var(--ember) 9%, transparent); box-shadow: inset 2px 0 0 var(--ember); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) :is(.row .track, .hl-bar, .model .track, .g-bar, .bd .bprog, .bp-prog, .quote-time) { height: 3px; border-radius: 0; background: var(--rule); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) :is(.row .track, .hl-bar, .model .track, .g-bar, .bd .bprog, .bp-prog) > b {
     border-radius: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--ember) 35%, transparent), var(--ember) 70%, var(--sand));
     background-size: 200% 100%; animation: siro-flow 6s linear infinite;
   }
   @keyframes siro-flow { to { background-position: -200% 0; } }
-  :root:is(.skin-sirocco, .skin-tyrant) .quote-time b { background: var(--ember); }
-  :root:is(.skin-sirocco, .skin-tyrant) .rail-card h2 { gap: 10px; font: 600 11px/1.3 var(--text); letter-spacing: .3em; text-transform: uppercase; color: var(--ink); }
-  :root:is(.skin-sirocco, .skin-tyrant) .rail-card h2::before { content: ""; width: 7px; height: 7px; flex: none; background: var(--ember); transform: rotate(45deg); }
-  :root:is(.skin-sirocco, .skin-tyrant) .live-dot, :root:is(.skin-sirocco, .skin-tyrant) .live-dot::after { background: var(--ember); }
-  :root:is(.skin-sirocco, .skin-tyrant) .quotes blockquote { font: italic 400 17px/1.55 "Cormorant Garamond", Georgia, serif; padding-top: 22px; }
-  :root:is(.skin-sirocco, .skin-tyrant) .quotes blockquote::before { content: "\201C"; top: -16px; font: 400 52px/1 "Marcellus", Georgia, serif; color: var(--ember); }
-  :root:is(.skin-sirocco, .skin-tyrant) .quotes figcaption strong { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--ember); }
-  :root:is(.skin-sirocco, .skin-tyrant) .quote-nav button { border-radius: 1px; border-color: var(--edge); }
-  :root:is(.skin-sirocco, .skin-tyrant) :is(.act .rate, .hl-row .v) { font: 700 14px/1 var(--display); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .quote-time b { background: var(--ember); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .rail-card h2 { gap: 10px; font: 600 11px/1.3 var(--text); letter-spacing: .3em; text-transform: uppercase; color: var(--ink); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .rail-card h2::before { content: ""; width: 7px; height: 7px; flex: none; background: var(--ember); transform: rotate(45deg); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .live-dot, :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .live-dot::after { background: var(--ember); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .quotes blockquote { font: italic 400 17px/1.55 "Cormorant Garamond", Georgia, serif; padding-top: 22px; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .quotes blockquote::before { content: "\201C"; top: -16px; font: 400 52px/1 "Marcellus", Georgia, serif; color: var(--ember); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .quotes figcaption strong { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--ember); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .quote-nav button { border-radius: 1px; border-color: var(--edge); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) :is(.act .rate, .hl-row .v) { font: 700 14px/1 var(--display); }
 
   /* dialogs, buttons, toasts */
-  :root:is(.skin-sirocco, .skin-tyrant) dialog { background: var(--paper); border: 1px solid var(--edge); border-top: 2px solid var(--ember); border-radius: 2px; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .55); }
-  :root:is(.skin-sirocco, .skin-tyrant) dialog::backdrop { background: rgba(20, 10, 4, .55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
-  :root:is(.skin-sirocco, .skin-tyrant) :is(.dlg h2, .dt-head h2, .bp h2) { font: 700 20px/1.2 var(--display); letter-spacing: .14em; text-transform: uppercase; }
-  :root:is(.skin-sirocco, .skin-tyrant) .dt-figure .big { font: 700 42px/1 var(--display); color: var(--ember); letter-spacing: .02em; }
-  :root:is(.skin-sirocco, .skin-tyrant) .facts dd { font: 700 16px/1.2 var(--display); }
-  :root:is(.skin-sirocco, .skin-tyrant) .btn { border-radius: 1px; background: var(--ember); border-color: var(--ember); color: var(--on-ember); font: 600 12.5px/1 var(--text); letter-spacing: .18em; text-transform: uppercase; padding: 12px 18px; }
-  :root:is(.skin-sirocco, .skin-tyrant) .btn.ghost { background: transparent; color: var(--ink); border-color: var(--edge); }
-  :root:is(.skin-sirocco, .skin-tyrant) .btn.quiet { background: none; color: var(--ink-2); border-color: transparent; }
-  :root:is(.skin-sirocco, .skin-tyrant) .chip[aria-pressed="true"] { background: var(--ember); border-color: var(--ember); color: var(--on-ember); }
-  :root:is(.skin-sirocco, .skin-tyrant) .toast { background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--edge); border-radius: 2px; }
-  :root:is(.skin-sirocco, .skin-tyrant) .bar.on b { background: var(--ember); }
-  :root:is(.skin-sirocco, .skin-tyrant) .x { border-radius: 1px; }
-  :root:is(.skin-sirocco, .skin-tyrant) .ny-big b { background: none; color: var(--ink); -webkit-background-clip: border-box; background-clip: border-box; filter: none; text-shadow: 0 0 30px var(--ember); font-family: var(--display); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) dialog { background: var(--paper); border: 1px solid var(--edge); border-top: 2px solid var(--ember); border-radius: 2px; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .55); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) dialog::backdrop { background: rgba(20, 10, 4, .55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) :is(.dlg h2, .dt-head h2, .bp h2) { font: 700 20px/1.2 var(--display); letter-spacing: .14em; text-transform: uppercase; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .dt-figure .big { font: 700 42px/1 var(--display); color: var(--ember); letter-spacing: .02em; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .facts dd { font: 700 16px/1.2 var(--display); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .btn { border-radius: 1px; background: var(--ember); border-color: var(--ember); color: var(--on-ember); font: 600 12.5px/1 var(--text); letter-spacing: .18em; text-transform: uppercase; padding: 12px 18px; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .btn.ghost { background: transparent; color: var(--ink); border-color: var(--edge); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .btn.quiet { background: none; color: var(--ink-2); border-color: transparent; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .chip[aria-pressed="true"] { background: var(--ember); border-color: var(--ember); color: var(--on-ember); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .toast { background: var(--glass); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid var(--edge); border-radius: 2px; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .bar.on b { background: var(--ember); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .x { border-radius: 1px; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .ny-big b { background: none; color: var(--ink); -webkit-background-clip: border-box; background-clip: border-box; filter: none; text-shadow: 0 0 30px var(--ember); font-family: var(--display); }
 
   /* the opening titles, once per visit */
-  :root:is(.skin-sirocco, .skin-tyrant) .siro-intro {
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .siro-intro {
     display: grid; place-content: center; justify-items: center; gap: 18px; position: fixed; inset: 0; z-index: 90; background: #0B0A09; color: #EFE8DB; pointer-events: none; text-align: center;
   }
   .siro-intro .di-pre { font: 500 11px/1 "Barlow", sans-serif; letter-spacing: .6em; text-transform: uppercase; opacity: 0; animation: siro-fade 1s .2s forwards; margin-right: -.6em; }
@@ -1543,54 +1549,54 @@
   @keyframes siro-out { to { opacity: 0; visibility: hidden; } }
 
   @media (max-width: 640px) {
-    :root:is(.skin-sirocco, .skin-tyrant) .top h1 { font-size: 24px; letter-spacing: .18em; margin-right: -.18em; }
-    :root:is(.skin-sirocco, .skin-tyrant) .siro-eyebrow { font-size: 9.5px; letter-spacing: .3em; }
-    :root:is(.skin-sirocco, .skin-tyrant) .plinth .rank { padding-top: 14px; }
-    :root:is(.skin-sirocco, .skin-tyrant) .plinth .rank::after { font-size: 34px; }
-    :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="1"] .plinth .rank::after { font-size: 44px; }
-    :root:is(.skin-sirocco, .skin-tyrant) .plinth .rank::before { font-size: 7.5px; letter-spacing: .2em; margin-right: -.2em; }
-    :root:is(.skin-sirocco, .skin-tyrant) .who .name, :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="1"] .who .name { font-size: 13.5px; }
-    :root:is(.skin-sirocco, .skin-tyrant) .who .num { font-size: 17px; }
-    :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="1"] .who .num { font-size: 22px; }
-    :root:is(.skin-sirocco, .skin-tyrant) .siro-title { font-size: 8.5px; letter-spacing: .24em; }
-    :root:is(.skin-sirocco, .skin-tyrant) .periods button { font-size: 11px; letter-spacing: .08em; }
+    :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .top h1 { font-size: 24px; letter-spacing: .18em; margin-right: -.18em; }
+    :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .siro-eyebrow { font-size: 9.5px; letter-spacing: .3em; }
+    :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .plinth .rank { padding-top: 14px; }
+    :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .plinth .rank::after { font-size: 34px; }
+    :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .seat[data-pos="1"] .plinth .rank::after { font-size: 44px; }
+    :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .plinth .rank::before { font-size: 7.5px; letter-spacing: .2em; margin-right: -.2em; }
+    :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .who .name, :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .seat[data-pos="1"] .who .name { font-size: 13.5px; }
+    :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .who .num { font-size: 17px; }
+    :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .seat[data-pos="1"] .who .num { font-size: 22px; }
+    :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .siro-title { font-size: 8.5px; letter-spacing: .24em; }
+    :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .periods button { font-size: 11px; letter-spacing: .08em; }
   }
-  :root:is(.skin-sirocco, .skin-tyrant) .music-btn { position: relative; }
-  :root:is(.skin-sirocco, .skin-tyrant) .music-btn svg { position: absolute; inset: 0; margin: auto; width: 18px; height: 18px; }
-  :root:is(.skin-sirocco, .skin-tyrant) .who :is(.team, .unit, .chips) { color: var(--ink-2); }
-  :root:is(.skin-sirocco, .skin-tyrant) .plinth { text-shadow: none; }
-  :root:is(.skin-sirocco, .skin-tyrant) .plinth .rank::before { color: rgba(235, 224, 204, .7); }
-  :root:is(.skin-sirocco, .skin-tyrant) .plinth .rank::after { color: rgba(235, 224, 204, .82); }
-  @media (prefers-reduced-motion: reduce) { :root:is(.skin-sirocco, .skin-tyrant) :is(.ring, .track > b, .hl-bar > b, .g-bar > b), .music-btn .eq rect { animation: none !important; } }
-  :root:is(.skin-sirocco, .skin-tyrant) .who :is(.team, .unit, .chips) { color: var(--ink); opacity: .85; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .music-btn { position: relative; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .music-btn svg { position: absolute; inset: 0; margin: auto; width: 18px; height: 18px; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .who :is(.team, .unit, .chips) { color: var(--ink-2); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .plinth { text-shadow: none; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .plinth .rank::before { color: rgba(235, 224, 204, .7); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .plinth .rank::after { color: rgba(235, 224, 204, .82); }
+  @media (prefers-reduced-motion: reduce) { :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) :is(.ring, .track > b, .hl-bar > b, .g-bar > b), .music-btn .eq rect { animation: none !important; } }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .who :is(.team, .unit, .chips) { color: var(--ink); opacity: .85; }
   :root.skin-ascii .picker-btn { border-radius: 0; border-color: var(--edge); box-shadow: 3px 3px 0 var(--hard); font: 700 12px/1 var(--text); letter-spacing: .06em; text-transform: uppercase; }
   :root.skin-ascii .periods.picker-menu button[aria-pressed="true"] { background: var(--coral); color: var(--on-coral); }
   @media (max-width: 640px) {
     .pickers, .picker-btn, .picker-btn .v { min-width: 0; }
     .picker-btn { padding: 0 8px 0 10px; gap: 6px; }
-    :root:is(.skin-sirocco, .skin-tyrant) .picker-btn { font-size: 11px; letter-spacing: .04em; }
+    :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .picker-btn { font-size: 11px; letter-spacing: .04em; }
   }
   @media (min-width: 641px) {
-    :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="1"] { --plinth: 250px; }
-    :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="2"] { --plinth: 176px; }
-    :root:is(.skin-sirocco, .skin-tyrant) .seat[data-pos="3"] { --plinth: 128px; }
-    :root:is(.skin-sirocco, .skin-tyrant) .top h1 { font-size: clamp(44px, 7.4vw, 92px); }
-    :root:is(.skin-sirocco, .skin-tyrant) .podium { gap: 0 5px; }
+    :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .seat[data-pos="1"] { --plinth: 250px; }
+    :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .seat[data-pos="2"] { --plinth: 176px; }
+    :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .seat[data-pos="3"] { --plinth: 128px; }
+    :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .top h1 { font-size: clamp(44px, 7.4vw, 92px); }
+    :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .podium { gap: 0 5px; }
   }
-  :root:is(.skin-sirocco, .skin-tyrant) .plinth .rank::after, :root:is(.skin-sirocco, .skin-tyrant) .plinth .rank::before { text-shadow: none; }
-  :root:is(.skin-sirocco, .skin-tyrant) .plinth .rank { text-align: center; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .plinth .rank::after, :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .plinth .rank::before { text-shadow: none; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .plinth .rank { text-align: center; }
   /* depth on the page itself: monoliths lit from the moon's side, with a shadow on the ground */
-  :root:is(.skin-sirocco, .skin-tyrant) .plinth {
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .plinth {
     background:
       linear-gradient(100deg, rgba(0, 0, 0, .62), rgba(0, 0, 0, .12) 46%, rgba(255, 226, 178, .16) 88%, rgba(255, 232, 196, .42) 99%),
       radial-gradient(120% 70% at 80% 0, rgba(255, 224, 176, .2), transparent 60%),
       linear-gradient(180deg, #6A5D4C, #3A3229 55%, #171411);
     box-shadow: inset 0 2px 0 rgba(255, 232, 196, .35), inset 0 -40px 50px -20px rgba(0, 0, 0, .6), -34px 26px 60px -10px rgba(0, 0, 0, .55);
   }
-  :root:is(.skin-sirocco, .skin-tyrant) .plinth::before { height: 22px; background: linear-gradient(100deg, #4B4236, #A8957A 70%, #E6D2AE); clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%); }
-  :root:is(.skin-sirocco, .skin-tyrant) .ring .av { box-shadow: inset -8px -10px 18px rgba(0, 0, 0, .38), inset 5px 6px 12px rgba(255, 240, 214, .2), 0 14px 26px -8px rgba(0, 0, 0, .6); }
-  :root:is(.skin-sirocco, .skin-tyrant) .who .chips * { color: inherit; }
-  :root:is(.skin-sirocco, .skin-tyrant) .av { text-shadow: none; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .plinth::before { height: 22px; background: linear-gradient(100deg, #4B4236, #A8957A 70%, #E6D2AE); clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .ring .av { box-shadow: inset -8px -10px 18px rgba(0, 0, 0, .38), inset 5px 6px 12px rgba(255, 240, 214, .2), 0 14px 26px -8px rgba(0, 0, 0, .6); }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .who .chips * { color: inherit; }
+  :root:is(.skin-sirocco, .skin-tyrant, .skin-undertow) .av { text-shadow: none; }
 
   /* =====================================================================================
      TYRANT skin: Sirocco's stage, moved indoors. A black hall with two towering leaded
@@ -1636,74 +1642,74 @@
   :root.skin-tyrant[lang="id"] .seat[data-pos="3"] .plinth .rank::before { content: "Masih menyusun siasat"; }
   /* The throne is part of the scene. The podium is a fixed layer whose three seats are pinned to
      points in that scene by placeSeats(); scrolling pulls the camera back until the list appears. */
-  :root.skin-tyrant .podium { position: fixed; inset: 0; z-index: 0; display: block; max-width: none; margin: 0; padding: 0; pointer-events: none; }
-  :root.skin-tyrant .stage { padding: 0; min-height: 0; }
-  :root.skin-tyrant :is(.stage-cap, .siro-title) { display: none; }
-  :root.skin-tyrant .seat { position: absolute; left: 0; top: 0; width: 190px; transform-origin: 50% 100%; will-change: transform; visibility: hidden; }
-  :root.skin-tyrant .seat.placed { visibility: visible; }
-  :root.skin-tyrant .seat .who { pointer-events: auto; padding: 0; }
-  :root.skin-tyrant .seat:not([data-pos="1"]) .who::before { content: ""; position: absolute; z-index: -1; inset: -12px -34px -6px; background: radial-gradient(closest-side, rgba(4, 6, 6, .74), rgba(4, 6, 6, .45) 60%, transparent); }
-  :root.skin-tyrant .seat .ring:not(.vacant) { margin: 0 auto 12px; --size: 78px; }
-  :root.skin-tyrant .seat[data-pos="1"] .ring:not(.vacant) { --size: 100px; }
-  :root.skin-tyrant .seat[data-pos="1"] .who .num { font-size: 40px; }
-  :root.skin-tyrant .plinth { position: absolute; top: 100%; left: 0; right: 0; height: auto; padding: 14px 0 0; background: none !important; box-shadow: none; animation: none !important; }
-  :root.skin-tyrant .plinth::before, :root.skin-tyrant .plinth::after, :root.skin-tyrant .seat[data-pos="1"] .plinth .rank { display: none; }
-  :root.skin-tyrant .plinth .rank { padding: 0; }
-  :root.skin-tyrant .plinth .rank::after { font-size: 34px !important; }
-  :root.skin-tyrant .plinth .mv { position: absolute; left: calc(50% + 38px); top: 22px; margin: 0; }
-  :root.skin-tyrant .seat[data-pos="1"] .plinth .mv { left: 50%; top: 14px; transform: translateX(-50%); }
-  :root.skin-tyrant :is(.rest, .rails) { position: relative; z-index: 2; }
-  :root.skin-tyrant .rest { background: rgba(7, 9, 9, .82); }
-  :root.skin-tyrant .tyr-gl { -webkit-mask-image: linear-gradient(#000 84%, transparent); mask-image: linear-gradient(#000 84%, transparent); }
-  @media (min-width: 1500px) { :root.skin-tyrant .rail { margin-top: var(--hero, 100vh) !important; } }
-  :root.skin-tyrant .who .num, :root.skin-tyrant :is(.row .num, .act .rate, .hl-row .v), :root.skin-tyrant .row .pos, :root.skin-tyrant .row .pos .pen, :root.skin-tyrant .dt-figure .big, :root.skin-tyrant .facts dd { font-family: "Marcellus", Georgia, serif; }
-  :root.skin-tyrant .plinth .rank::after { font-family: "Marcellus", Georgia, serif !important; }
-  :root.skin-tyrant :is(.dlg h2, .dt-head h2, .bp h2) { font-size: 27px; font-weight: 600; letter-spacing: .02em; text-transform: none; }
-  :root.skin-tyrant .siro-intro { background: #060604; }
-  :root.skin-tyrant .siro-intro .di-title { font-family: var(--display); font-weight: 600; letter-spacing: .04em; }
-  :root.skin-tyrant .siro-intro .di-sub { color: var(--sand); }
+  :root:is(.skin-tyrant, .skin-undertow) .podium { position: fixed; inset: 0; z-index: 0; display: block; max-width: none; margin: 0; padding: 0; pointer-events: none; }
+  :root:is(.skin-tyrant, .skin-undertow) .stage { padding: 0; min-height: 0; }
+  :root:is(.skin-tyrant, .skin-undertow) :is(.stage-cap, .siro-title) { display: none; }
+  :root:is(.skin-tyrant, .skin-undertow) .seat { position: absolute; left: 0; top: 0; width: 190px; transform-origin: 50% 100%; will-change: transform; visibility: hidden; }
+  :root:is(.skin-tyrant, .skin-undertow) .seat.placed { visibility: visible; }
+  :root:is(.skin-tyrant, .skin-undertow) .seat .who { pointer-events: auto; padding: 0; }
+  :root:is(.skin-tyrant, .skin-undertow) .seat:not([data-pos="1"]) .who::before { content: ""; position: absolute; z-index: -1; inset: -12px -34px -6px; background: radial-gradient(closest-side, rgba(4, 6, 6, .74), rgba(4, 6, 6, .45) 60%, transparent); }
+  :root:is(.skin-tyrant, .skin-undertow) .seat .ring:not(.vacant) { margin: 0 auto 12px; --size: 78px; }
+  :root:is(.skin-tyrant, .skin-undertow) .seat[data-pos="1"] .ring:not(.vacant) { --size: 100px; }
+  :root:is(.skin-tyrant, .skin-undertow) .seat[data-pos="1"] .who .num { font-size: 40px; }
+  :root:is(.skin-tyrant, .skin-undertow) .plinth { position: absolute; top: 100%; left: 0; right: 0; height: auto; padding: 14px 0 0; background: none !important; box-shadow: none; animation: none !important; }
+  :root:is(.skin-tyrant, .skin-undertow) .plinth::before, :root:is(.skin-tyrant, .skin-undertow) .plinth::after, :root:is(.skin-tyrant, .skin-undertow) .seat[data-pos="1"] .plinth .rank { display: none; }
+  :root:is(.skin-tyrant, .skin-undertow) .plinth .rank { padding: 0; }
+  :root:is(.skin-tyrant, .skin-undertow) .plinth .rank::after { font-size: 34px !important; }
+  :root:is(.skin-tyrant, .skin-undertow) .plinth .mv { position: absolute; left: calc(50% + 38px); top: 22px; margin: 0; }
+  :root:is(.skin-tyrant, .skin-undertow) .seat[data-pos="1"] .plinth .mv { left: 50%; top: 14px; transform: translateX(-50%); }
+  :root:is(.skin-tyrant, .skin-undertow) :is(.rest, .rails) { position: relative; z-index: 2; }
+  :root:is(.skin-tyrant, .skin-undertow) .rest { background: rgba(7, 9, 9, .82); }
+  :root:is(.skin-tyrant, .skin-undertow) .tyr-gl { -webkit-mask-image: linear-gradient(#000 84%, transparent); mask-image: linear-gradient(#000 84%, transparent); }
+  @media (min-width: 1500px) { :root:is(.skin-tyrant, .skin-undertow) .rail { margin-top: var(--hero, 100vh) !important; } }
+  :root:is(.skin-tyrant, .skin-undertow) .who .num, :root:is(.skin-tyrant, .skin-undertow) :is(.row .num, .act .rate, .hl-row .v), :root:is(.skin-tyrant, .skin-undertow) .row .pos, :root:is(.skin-tyrant, .skin-undertow) .row .pos .pen, :root:is(.skin-tyrant, .skin-undertow) .dt-figure .big, :root:is(.skin-tyrant, .skin-undertow) .facts dd { font-family: "Marcellus", Georgia, serif; }
+  :root:is(.skin-tyrant, .skin-undertow) .plinth .rank::after { font-family: "Marcellus", Georgia, serif !important; }
+  :root:is(.skin-tyrant, .skin-undertow) :is(.dlg h2, .dt-head h2, .bp h2) { font-size: 27px; font-weight: 600; letter-spacing: .02em; text-transform: none; }
+  :root:is(.skin-tyrant, .skin-undertow) .siro-intro { background: #060604; }
+  :root:is(.skin-tyrant, .skin-undertow) .siro-intro .di-title { font-family: var(--display); font-weight: 600; letter-spacing: .04em; }
+  :root:is(.skin-tyrant, .skin-undertow) .siro-intro .di-sub { color: var(--sand); }
   /* the title stands between the two windows */
   /* the spire rises behind the header */
-  :root.skin-tyrant .stage { position: relative; z-index: 0; }
-  :root.skin-tyrant :is(.top, .controls) { position: relative; z-index: 3; }
-  :root.skin-tyrant .brand-mark { margin-right: .28em; }
+  :root:is(.skin-tyrant, .skin-undertow) .stage { position: relative; z-index: 0; }
+  :root:is(.skin-tyrant, .skin-undertow) :is(.top, .controls) { position: relative; z-index: 3; }
+  :root:is(.skin-tyrant, .skin-undertow) .brand-mark { margin-right: .28em; }
   @media (min-width: 641px) {
   }
   @media (max-width: 640px) {
-    :root.skin-tyrant body { overflow-x: clip; }
-    :root.skin-tyrant .top h1 { font-size: 40px; letter-spacing: .02em; margin-right: 0; }
-    :root.skin-tyrant .seat { width: 140px; }
-    :root.skin-tyrant .seat[data-pos="1"] .who .num { font-size: 32px; }
-    :root.skin-tyrant .who .unit { font-size: 8.5px; letter-spacing: .12em; }
+    :root:is(.skin-tyrant, .skin-undertow) body { overflow-x: clip; }
+    :root:is(.skin-tyrant, .skin-undertow) .top h1 { font-size: 40px; letter-spacing: .02em; margin-right: 0; }
+    :root:is(.skin-tyrant, .skin-undertow) .seat { width: 140px; }
+    :root:is(.skin-tyrant, .skin-undertow) .seat[data-pos="1"] .who .num { font-size: 32px; }
+    :root:is(.skin-tyrant, .skin-undertow) .who .unit { font-size: 8.5px; letter-spacing: .12em; }
   }
   /* The header stays off the throne: name and summary on the left, buttons and filters on the right. */
   @media (min-width: 900px) {
-    :root.skin-tyrant .top { position: absolute; left: 0; right: 0; top: 34px; padding: 0 40px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 10px 190px; align-items: start; }
-    :root.skin-tyrant .top > div:first-child { grid-column: 1; grid-row: 1 / 3; }
-    :root.skin-tyrant .top .tools { grid-column: 2; grid-row: 1; order: 0; gap: 6px; }
-    :root.skin-tyrant .top .controls { grid-column: 2; grid-row: 2; margin: 0; gap: 6px; justify-content: flex-end; }
-    :root.skin-tyrant .top .pickers { margin-left: 0; gap: 6px; }
-    :root.skin-tyrant .top .metric-note { text-align: right; max-width: none; }
-    :root.skin-tyrant .top h1 { font-size: clamp(38px, 3.9vw, 58px); line-height: 1; gap: 14px; }
-    :root.skin-tyrant .top .siro-eyebrow { font-size: 10.5px; letter-spacing: .26em; margin-bottom: 12px; }
-    :root.skin-tyrant .lede { margin-top: 12px; font-size: 15.5px; }
-    :root.skin-tyrant .lede .fine { font-size: 13px; }
-    :root.skin-tyrant .top .me-chip { height: 38px; padding: 0 12px; font-size: 11.5px; letter-spacing: .1em; }
-    :root.skin-tyrant .top .theme-btn { width: 38px; height: 38px; }
-    :root.skin-tyrant .top .controls button { font-size: 11.5px; letter-spacing: .08em; }
-    :root.skin-tyrant .top .controls .periods:not(.picker-menu) button { padding-left: 11px; padding-right: 11px; }
+    :root:is(.skin-tyrant, .skin-undertow) .top { position: absolute; left: 0; right: 0; top: 34px; padding: 0 40px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 10px 190px; align-items: start; }
+    :root:is(.skin-tyrant, .skin-undertow) .top > div:first-child { grid-column: 1; grid-row: 1 / 3; }
+    :root:is(.skin-tyrant, .skin-undertow) .top .tools { grid-column: 2; grid-row: 1; order: 0; gap: 6px; }
+    :root:is(.skin-tyrant, .skin-undertow) .top .controls { grid-column: 2; grid-row: 2; margin: 0; gap: 6px; justify-content: flex-end; }
+    :root:is(.skin-tyrant, .skin-undertow) .top .pickers { margin-left: 0; gap: 6px; }
+    :root:is(.skin-tyrant, .skin-undertow) .top .metric-note { text-align: right; max-width: none; }
+    :root:is(.skin-tyrant, .skin-undertow) .top h1 { font-size: clamp(38px, 3.9vw, 58px); line-height: 1; gap: 14px; }
+    :root:is(.skin-tyrant, .skin-undertow) .top .siro-eyebrow { font-size: 10.5px; letter-spacing: .26em; margin-bottom: 12px; }
+    :root:is(.skin-tyrant, .skin-undertow) .lede { margin-top: 12px; font-size: 15.5px; }
+    :root:is(.skin-tyrant, .skin-undertow) .lede .fine { font-size: 13px; }
+    :root:is(.skin-tyrant, .skin-undertow) .top .me-chip { height: 38px; padding: 0 12px; font-size: 11.5px; letter-spacing: .1em; }
+    :root:is(.skin-tyrant, .skin-undertow) .top .theme-btn { width: 38px; height: 38px; }
+    :root:is(.skin-tyrant, .skin-undertow) .top .controls button { font-size: 11.5px; letter-spacing: .08em; }
+    :root:is(.skin-tyrant, .skin-undertow) .top .controls .periods:not(.picker-menu) button { padding-left: 11px; padding-right: 11px; }
   }
   @media (min-width: 900px) and (max-width: 1699px) {
-    :root.skin-tyrant .top #meChip { font-size: 0; gap: 0; padding: 0 5px; letter-spacing: 0; }
-    :root.skin-tyrant .top #meChip > :not(.av) { font-size: 0; }
-    :root.skin-tyrant .top .me-chip { padding: 0 10px; }
+    :root:is(.skin-tyrant, .skin-undertow) .top #meChip { font-size: 0; gap: 0; padding: 0 5px; letter-spacing: 0; }
+    :root:is(.skin-tyrant, .skin-undertow) .top #meChip > :not(.av) { font-size: 0; }
+    :root:is(.skin-tyrant, .skin-undertow) .top .me-chip { padding: 0 10px; }
   }
   @media (max-width: 899px) {
-    :root.skin-tyrant .top { text-align: center; justify-items: center; isolation: isolate; }
-    :root.skin-tyrant .top::before { content: ""; position: absolute; z-index: -1; inset: -90px -16px -30px; background: linear-gradient(rgba(5, 7, 7, .94) 72%, transparent); }
-    :root.skin-tyrant .top .tools { width: 100%; justify-content: center; }
-    :root.skin-tyrant .siro-eyebrow { display: none; }
-    :root.skin-tyrant .lede { margin-left: auto; margin-right: auto; max-width: 34ch; font-size: 15.5px; }
+    :root:is(.skin-tyrant, .skin-undertow) .top { text-align: center; justify-items: center; isolation: isolate; }
+    :root:is(.skin-tyrant, .skin-undertow) .top::before { content: ""; position: absolute; z-index: -1; inset: -90px -16px -30px; background: linear-gradient(rgba(5, 7, 7, .94) 72%, transparent); }
+    :root:is(.skin-tyrant, .skin-undertow) .top .tools { width: 100%; justify-content: center; }
+    :root:is(.skin-tyrant, .skin-undertow) .siro-eyebrow { display: none; }
+    :root:is(.skin-tyrant, .skin-undertow) .lede { margin-left: auto; margin-right: auto; max-width: 34ch; font-size: 15.5px; }
   }
   .ttl-doom { display: none; } :root.skin-tyrant .ttl { display: none; } :root.skin-tyrant .ttl-doom { display: inline; }
   /* the theme list */
@@ -1711,7 +1717,7 @@
   .skin-picker .periods.picker-menu { left: auto; right: 0; min-width: 172px; width: max-content; z-index: 30; }
   .skin-picker .picker-menu .ic { width: 28px; flex: none; opacity: .75; font: 700 13px/1 "JetBrains Mono", ui-monospace, Menlo, monospace; }
   /* the opening shot: wide-screen bars, the name over the hall, everything else waiting */
-  :root.skin-tyrant :is(.top, .rest, .rails) { transition: opacity 1.4s ease; }
+  :root:is(.skin-tyrant, .skin-undertow) :is(.top, .rest, .rails) { transition: opacity 1.4s ease; }
   :root.doom-opening :is(.top, .rest, .rails) { transition: none; opacity: 0; pointer-events: none; }
   .doom-intro { position: fixed; inset: 0; z-index: 90; display: grid; place-content: center; justify-items: center; text-align: center; color: #EEF1EA; animation: dm-in 2.2s ease-out both; }
   .doom-intro::before, .doom-intro::after { content: ""; position: absolute; left: 0; right: 0; height: 10.5vh; background: #000; transition: transform 1.2s cubic-bezier(.6, 0, .2, 1); }
@@ -1746,6 +1752,54 @@
   .doom-gate .dm-enter:hover .dm-cue { background: #E2CFA0; color: #0A0D0B; }
   .doom-gate .dm-enter:focus-visible { outline: none; } .doom-gate .dm-enter:focus-visible .dm-cue { outline: 2px solid #E2CFA0; outline-offset: 4px; }
   .doom-gate .dm-quiet { color: #8C9A92; font: 500 13px/1 "Barlow", sans-serif; padding: 8px; } .doom-gate .dm-quiet:hover { color: #DDE5E0; }
+  /* =====================================================================================
+     UNDERTOW skin: a street of our own at night, and the place under it: a sea whose waves turned
+     to stone, beneath a red storm. The top three stand on the outcrops down there.
+     ===================================================================================== */
+  .for-und, .ttl-und { display: none; }
+  :root.skin-undertow :is(.for-und, .ttl-und) { display: inline; } :root.skin-undertow :is(.for-siro, .ttl) { display: none; }
+  :root.skin-undertow :is(.siro-gl, .tyr-gl), :root:is(.skin-sirocco, .skin-tyrant) .und-gl { display: none !important; }
+  :root.skin-undertow, :root.skin-undertow[data-theme="dark"], :root.skin-undertow[data-theme="light"] {
+    --display: "Josefin Sans", "Barlow", system-ui, sans-serif;
+    --ember: #EC6A54; --sand: #B98A7E; --oasis: #FFC7B2; --on-ember: #1A0403;
+    --fog: #080304; --paper: #190C0B; --panel: #120807; --ink: #F5ECE7; --ink-2: #CBB6AE; --ink-3: #A08780; --rule: rgba(255, 214, 202, .1); --edge: rgba(255, 214, 202, .22);
+    --signal: #EC6A54; --gold: #E0A050; --up: #8FD9B0; --down: #F0B06A; --err: #F2806A; --silver: #BDBBB4; --bronze: #C98B5E;
+    --glass: rgba(15, 6, 6, .68); --glass-2: rgba(15, 6, 6, .5);
+  }
+  :root.skin-undertow .top h1 { font-weight: 300; letter-spacing: .2em; text-transform: uppercase; text-shadow: 0 2px 18px var(--fog), 0 0 50px var(--fog); }
+  :root.skin-undertow .stage::before { background: none; }
+  :root.skin-undertow .skin-btn { font: 600 21px/1 var(--text); }
+  :root.skin-undertow .brand-mark { width: .72em; height: .72em; vertical-align: 0; }
+  :root.skin-undertow .who .num, :root.skin-undertow :is(.row .num, .act .rate, .hl-row .v, .row .pos, .row .pos .pen, .dt-figure .big, .facts dd) { font-family: "Josefin Sans", "Barlow", sans-serif; font-weight: 400; font-variant-numeric: lining-nums; letter-spacing: .02em; }
+  :root.skin-undertow .seat .who .num { font-weight: 300; }
+  :root.skin-undertow .seat[data-pos="1"] .who .num { color: var(--oasis); }
+  :root.skin-undertow .plinth .rank::after { font: 300 30px/1 "Josefin Sans", sans-serif !important; color: var(--oasis); }
+  :root.skin-undertow .plinth .rank::before { color: var(--ink-2); }
+  :root.skin-undertow .seat[data-pos="2"] .plinth .rank::before { content: "Right behind"; }
+  :root.skin-undertow .seat[data-pos="3"] .plinth .rank::before { content: "Still standing"; }
+  :root.skin-undertow[lang="id"] .seat[data-pos="2"] .plinth .rank::before { content: "Nempel di belakang"; }
+  :root.skin-undertow[lang="id"] .seat[data-pos="3"] .plinth .rank::before { content: "Masih berdiri"; }
+  :root.skin-undertow .seat .who { pointer-events: var(--hit, auto) !important; }
+  :root.skin-undertow .seat .who::before { content: ""; position: absolute; z-index: -1; inset: 30px -40px -8px; background: radial-gradient(closest-side, rgba(9, 2, 3, .78), rgba(9, 2, 3, .5) 55%, transparent); }
+  :root.skin-undertow .seat[data-pos="1"] .who::before { inset: 54px -50px -8px; }
+  :root.skin-undertow :is(.rest, .rail-card) { border-color: var(--edge); }
+  :root.skin-undertow .rest { background: rgba(14, 6, 6, .84); border-top: 1px solid rgba(236, 106, 84, .6); }
+  :root.skin-undertow .row .track > b, :root.skin-undertow :is(.hl-bar, .g-bar, .model .track) > b { background: linear-gradient(90deg, #6E1611, #EC6A54); }
+  :root.skin-undertow .und-gl { -webkit-mask-image: linear-gradient(#000 84%, transparent); mask-image: linear-gradient(#000 84%, transparent); }
+  :root.skin-undertow :is(.dlg h2, .dt-head h2, .bp h2) { font-weight: 400; }
+  /* the opening shot */
+  .doom-intro.und::before, .doom-intro.und::after { height: 10.5vh; }
+  .und-word { position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0; }
+  .und-act { position: absolute; z-index: 1; left: 30px; bottom: 0; height: 10.5vh; display: flex; align-items: center; gap: 14px; color: #BDB4A8; font: 400 12px/1 "Josefin Sans", "Barlow", sans-serif; letter-spacing: .24em; text-transform: uppercase; animation: siro-fade .5s both; }
+  .und-act b { font-weight: 400; color: #EC6A54; letter-spacing: .1em; } .und-act.deep b { color: #FFC7B2; }
+  .doom-intro.und .dm-skip { bottom: calc(5.25vh - 16px); color: #968B7D; }
+  .doom-intro.cut :is(.und-word, .und-act), .doom-intro.out :is(.und-word, .und-act) { opacity: 0 !important; transition: opacity .3s; animation: none; }
+  :root.skin-undertow .doom-gate { background: #040607; }
+  :root.skin-undertow .doom-gate .dm-name { font: 300 clamp(20px, 3.8vw, 36px)/1 "Josefin Sans", "Barlow", sans-serif; color: #EFE6DA; }
+  :root.skin-undertow .doom-gate .dm-cue { border-color: rgba(236, 106, 84, .6); color: #F08A76; }
+  :root.skin-undertow .doom-gate .dm-enter:hover .dm-cue { background: #EC6A54; color: #1A0403; }
+  @media (max-width: 899px) { :root.skin-undertow .top::before { background: linear-gradient(rgba(8, 3, 4, .92) 70%, transparent); } }
+  @media (max-width: 640px) { :root.skin-undertow .top h1 { font-size: 30px; letter-spacing: .16em; margin-right: -.16em; } .und-act { left: 14px; font-size: 10.5px; } }
 </style>
 </head>
 <body>
@@ -1757,8 +1811,8 @@
       <pre class="ascii-logo" aria-hidden="true">    /\
 /\_/  \_/\
 |________|</pre>
-      <p class="siro-eyebrow" aria-hidden="true"><span class="for-siro">⟦Notes from the dry season‖Catatan dari musim kering⟧</span><span class="for-tyr">⟦One throne, everyone wants it‖Takhta satu, yang mau semua⟧</span></p>
-      <h1><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 44V16L19 32.2V44Z"/><path class="lead" d="M21 44V31.7L32 6L43 31.7V44Z"/><path d="M45 44V33.3L56 26V44Z"/><rect x="8" y="47" width="48" height="9" rx="2"/></svg><span class="ttl">__LB_TITLE__</span><span class="ttl-doom">Doomboard</span></h1>
+      <p class="siro-eyebrow" aria-hidden="true"><span class="for-siro">⟦Notes from the dry season‖Catatan dari musim kering⟧</span><span class="for-tyr">⟦One throne, everyone wants it‖Takhta satu, yang mau semua⟧</span><span class="for-und">⟦Do not trust the reflection‖Jangan percaya pantulannya⟧</span></p>
+      <h1><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 44V16L19 32.2V44Z"/><path class="lead" d="M21 44V31.7L32 6L43 31.7V44Z"/><path d="M45 44V33.3L56 26V44Z"/><rect x="8" y="47" width="48" height="9" rx="2"/></svg><span class="ttl">__LB_TITLE__</span><span class="ttl-doom">Doomboard</span><span class="ttl-und">Undertow</span></h1>
       <p class="lede" id="lede">⟦Loading the leaderboard…‖Memuat peringkat…⟧</p>
       <p class="ny-pill" id="nyPill" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9Z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8Z" opacity=".7"/></svg><span class="ny-lbl"></span><span class="ny-time"></span></p>
     </div>
@@ -2900,7 +2954,7 @@
 
   // ---------- skins: the classic board, or the same board as a terminal (ASCII) ----------
   // Add a skin by listing it here and styling html.skin-<name>; the choice is kept per browser.
-  var SKINS = [{ id: "classic", name: "Classic", icon: ">_" }, { id: "ascii", name: "ASCII", icon: "\u2235" }, { id: "sirocco", name: "Sirocco", icon: "Aa" }, { id: "tyrant", name: "Doomboard", icon: "\u265B" }];
+  var SKINS = [{ id: "classic", name: "Classic", icon: ">_" }, { id: "ascii", name: "ASCII", icon: "\u2235" }, { id: "sirocco", name: "Sirocco", icon: "Aa" }, { id: "tyrant", name: "Doomboard", icon: "\u265B", title: "Doomboard" }, { id: "undertow", name: "Undertow", icon: "\u224B", title: "Undertow" }];
   var skinBtn = $("skinBtn"), skinMenu = $("skinMenu"), plainTitle = document.title;
   SKINS.forEach(function (k) {
     var b = el("button"); b.type = "button"; b.dataset.skin = k.id;
@@ -2913,8 +2967,8 @@
     var i = currentSkin();
     skinBtn.textContent = SKINS[i].icon;
     skinBtn.title = T("Theme: ", "Tema: ") + SKINS[i].name;
-    skinMenu.querySelectorAll("button").forEach(function (b, k) { b.setAttribute("aria-pressed", String(k === i)); });
-    document.title = SKINS[i].id === "tyrant" ? "Doomboard" : plainTitle;
+    skinMenu.querySelectorAll("button[data-skin]").forEach(function (b, k) { b.setAttribute("aria-pressed", String(k === i)); });
+    document.title = SKINS[i].title || plainTitle;
     skinBtn.setAttribute("aria-label", skinBtn.title);
   }
   function setSkin(next) {
@@ -2935,6 +2989,11 @@
         var l3 = document.createElement("link");
         l3.rel = "stylesheet"; l3.id = "tyrFont"; l3.href = "https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;600;700&family=Marcellus&family=Barlow:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,400&display=swap";
         document.head.appendChild(l3);
+      }
+      if (next.id === "undertow" && !$("undFont")) {
+        var l4 = document.createElement("link");
+        l4.rel = "stylesheet"; l4.id = "undFont"; l4.href = "https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Barlow:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,400&display=swap";
+        document.head.appendChild(l4);
       }
       syncSkinBtn();
       lightsW = 0; buildLights();
@@ -5439,8 +5498,10 @@
   // ---------- Sirocco skin ----------
   function siroSkin() { return document.documentElement.classList.contains("skin-sirocco"); }
   function tyrSkin() { return document.documentElement.classList.contains("skin-tyrant"); }
-  // Sirocco and Tyrant share one stage: a ray-marched scene, moving light in front of it, music
-  function cineSkin() { return siroSkin() || tyrSkin(); }
+  function undSkin() { return document.documentElement.classList.contains("skin-undertow"); }
+  // Sirocco, Tyrant and Undertow share one stage: a ray-marched scene, moving light in front of it, music
+  function filmSkin() { return tyrSkin() || undSkin(); }
+  function cineSkin() { return siroSkin() || filmSkin(); }
   function siroTitle() { return el("span", "siro-title", T("Still standing", "Masih berdiri")); }
 
   // the desert itself, ray-marched on the GPU: lit dunes with cast shadows, slabs in the haze and a
@@ -5722,8 +5783,10 @@
     var stage = $("stage"), podium = $("podium");
     function zoomLen() { return base * .95; }
     function listAt() { return base * (W < 641 ? .8 : .76); }
+    var held = false;
     function hero() {
       if (!tyrSkin()) return;
+      held = true;
       var top = stage.getBoundingClientRect().top + window.scrollY, end = zoomLen() + listAt();
       stage.style.height = Math.max(0, Math.round(end - top)) + "px";
       document.documentElement.style.setProperty("--hero", Math.round(end) + "px");
@@ -5788,8 +5851,8 @@
     var canvas = null;
     v.leave = function () {
       endShot();
-      if (p < 0 && !stage.style.height) return;
-      p = -1; lastPan = 0; stage.style.height = "";
+      if (!held) return;
+      held = false; p = -1; lastPan = 0; stage.style.height = "";
       document.documentElement.style.removeProperty("--hero");
       if (canvas) canvas.style.transform = canvas.style.opacity = "";
       tyrScene.canvas.style.transform = "";
@@ -5806,11 +5869,744 @@
 
   // the sky behind the page: gradient, sun or moons, three ranges of dunes that slide as you scroll,
   // fog that rolls in from the horizon, and now and then a storm
+  // Undertow: a sea of stone waves under a red storm, and the wet street it is reached through
+  var UND_ROCK = [
+    "#version 300 es",
+    "precision highp float;",
+    "uniform vec2 R; out vec4 F;",
+    "float h1(vec2 p,float n){p=mod(p,n);vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973)+n*.0137);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}",
+    "vec2 h2(vec2 p,float n){return vec2(h1(p,n),h1(p+17.,n));}",
+    "float vn(vec2 p,float n){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h1(i,n),h1(i+vec2(1,0),n),f.x),mix(h1(i+vec2(0,1),n),h1(i+vec2(1,1),n),f.x),f.y);}",
+    "float fb(vec2 u,float n,int o){float a=.5,s=0.,w=0.;for(int i=0;i<o;i++){s+=a*vn(u*n+float(i)*3.,n);w+=a;a*=.5;n*=2.;}return s/w;}",
+    "float rg(vec2 u,float n,int o){float a=.5,s=0.,w=0.,k=1.;for(int i=0;i<o;i++){float v=1.-abs(vn(u*n+float(i)*5.,n)*2.-1.);v*=v;s+=a*v*k;w+=a;k=clamp(v*1.6,0.,1.);a*=.52;n*=2.;}return s/w;}",
+    "vec3 vo(vec2 u,float n){vec2 p=u*n,i=floor(p),f=fract(p);float a=9.,b=9.,c=0.;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 g=vec2(x,y);vec2 o=h2(i+g,n);float d=length(g+o-f);if(d<a){b=a;a=d;c=h1(i+g+31.,n);}else b=min(b,d);}return vec3(a,b,c);}",
+    "void main(){",
+    " vec2 u=gl_FragCoord.xy/R;vec2 w=vec2(fb(u,4.,5),fb(u+.37,4.,5))-.5;vec2 q=u+w*.13;",
+    " vec3 A=vo(q,6.),B=vo(q+w*.05,15.),C=vo(u+w*.04,38.);",
+    " float cr=min(smoothstep(0.,.10,A.y-A.x),smoothstep(-.02,.13,B.y-B.x)*.6+.4);",
+    " float blk=A.z*.5+B.z*.3+C.z*.12;",
+    " float ht=blk*.52+rg(q,5.,7)*.34+fb(u,24.,5)*.2;ht*=.45+.55*cr;ht-=.10*(1.-smoothstep(0.,.12,C.y-C.x));",
+    " float gr=fb(u,64.,4)*.6+rg(u,40.,4)*.4;gr-=.4*smoothstep(.32,.1,vo(u,70.).x)*step(.55,vo(u,70.).z);",
+    " F=vec4(clamp(ht,0.,1.),clamp(gr,0.,1.),fb(u+w*.06,3.,8),1.-cr);",
+    "}"
+  ].join("\n");
+  var UND_FS = [
+    "precision highp float; precision highp sampler2D;",
+    "uniform vec2 R; uniform vec2 C; uniform vec2 J; uniform vec2 V; uniform float L; uniform float N; uniform float T; uniform float O; uniform vec4 A; uniform vec4 B; uniform vec4 PL; uniform sampler2D K; // PL: the part of the view a kept picture covers",
+    "float LU=0.;float LD; // detail level for the distance being drawn",
+    "vec4 tx(vec2 p){return textureLod(K,p,LD);}",
+    "float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}",
+    "float smax(float a,float b,float k){float h=clamp(.5+.5*(a-b)/k,0.,1.);return mix(b,a,h)+k*h*(1.-h);}",
+    "float smin(float a,float b,float k){return -smax(-a,-b,k);}",
+    "mat2 rot(float a){float s=sin(a),c=cos(a);return mat2(c,-s,s,c);}",
+    "const int NW=8;",
+    "const vec4 WV[NW]=vec4[NW](vec4(-22.,33.,17.,15.),vec4(26.,43.,17.,19.),vec4(-44.,78.,24.,27.),vec4(52.,98.,28.,30.),vec4(-6.,152.,20.,17.),vec4(-98.,165.,40.,50.),vec4(46.,205.,26.,30.),vec4(132.,235.,50.,64.));",
+    "const vec2 WD[NW]=vec2[NW](vec2(1.,.22),vec2(-1.,-.18),vec2(1.,.30),vec2(-1.,-.26),vec2(1.,.12),vec2(1.,.16),vec2(1.,.10),vec2(-1.,-.1));",
+    "float ground(vec2 p){",
+    " float s=tx(p*.0065).b,m=tx(p*.0031+.4).b;float d=1.9*(s-.5)+4.*max(0.,m-.52);",
+    " float r=smoothstep(.49,.62,tx(p*.0112+.21).b)*smoothstep(4.,16.,p.y);float l=tx(p*.021).r;d+=r*(1.5*l+.35*floor(l*5.)/5.);",
+    " d+=.055*sin((p.y*.9+p.x*.35+9.*s)*3.1)*(1.-r)*smoothstep(70.,20.,p.y);",
+    " float k=smoothstep(15.,5.,p.y+3.*sin(p.x*.23))*smoothstep(-9.,-3.,p.y);d+=k*(.70*tx(p*vec2(.040,.026)).r+.10*tx(p*.17).r+.7*tx(p*.021).b-.3);",
+    " return d+.0012*max(0.,abs(p.x)-14.)*max(0.,abs(p.x)-14.)*step(p.y,400.);}",
+    "float breaker(vec3 p,vec4 w,vec2 d,out float lay){",
+    " vec3 q=p-vec3(w.x*(B.x<5.&&w.y<60.?.62:1.)+d.x*B.y*w.w*.05,0.,w.y);q.xz=rot(d.y)*q.xz;q.x*=d.x;float e=abs(q.z)/w.z;",
+    " lay=0.;float bound=max(max(abs(q.z)-w.z*1.1,p.y-w.w*1.12),max(q.x-w.w*.9,-q.x-w.w*1.7));if(bound>3.)return bound*.9;",
+    " float n=tx(vec2(q.z*.011+w.x,w.y*.13)).b,n2=tx(vec2(q.z*.037+w.y,w.x*.17)).b;",
+    " float H=w.w*(.66+.72*n)*(1.-.55*smoothstep(.45,1.05,e+(n2-.5)*.5));vec2 a=vec2(q.x,q.y)/H;",
+    " float Y=a.x<.08?pow(clamp(1.+(a.x-.08)/2.3,0.,1.),1.9):1.-pow((a.x-.08)/(.56+.16*n2),2.7);",
+    " vec2 c=(a-vec2(.36,.39))/vec2(.45,.44);float rho=length(c);lay=rho;",
+    " float hill=(a.y-Y)*.62,cut=(1.-rho)*.40;float r=smax(hill,cut,.05)*H;",
+    " float st=rho*8.5+(n-.5)*2.+q.z*.012;float f=abs(fract(st)-.5)*2.;float tube=smoothstep(1.9,1.1,rho)*smoothstep(.42,.05,a.x);r-=H*.17*(textureLod(K,vec2(q.z*.6+q.x*.5,q.y)*.42/w.w+w.x,max(LD,3.2)).r-.42)*smoothstep(.95,.3,a.x);r+=(H*.010*smoothstep(.15,.85,f)+H*.005*abs(fract(st*3.3)-.5))*tube-H*.012;",
+    " return max(r,(e-1.+.5*(n2-.5))*w.z*.6);}",
+    "float rocks(vec3 p,out float lay){float d=1e3,l;lay=0.;for(int i=0;i<NW;i++){float b=breaker(p,WV[i],WD[i],l);if(b<d){d=b;lay=l;}}return d;}",
+    "const int NC=9;",
+    "const vec4 CK[NC]=vec4[NC](vec4(24.,33.,108.,9.),vec4(-29.,30.,122.,8.5),vec4(-13.,49.,165.,12.),vec4(47.,58.,190.,16.),vec4(-60.,54.,205.,17.),vec4(9.,27.,250.,9.),vec4(-46.,27.,265.,10.),vec4(33.,74.,300.,20.),vec4(-20.,38.,330.,11.));",
+    "float adrift(vec3 p,vec4 c,float s){",
+    " vec3 q=p-c.xyz;q.y-=B.y*.45*sin(s*7.);float b=length(q*vec3(1.,1.3,1.))-c.w*1.35;if(b>5.)return b*.75;",
+    " q.xz=rot(.38*sin(s*3.1))*q.xz;q.xy=rot(.13*sin(s*5.))*q.xy;vec3 a=q/c.w;if(sin(s*9.)<0.)a.x=-a.x;",
+    " float n=textureLod(K,a.xz*.10+s*.37,3.).b,n2=textureLod(K,a.xz*.17+s*.19,3.5).r;",
+    " float edge=1.-length(a.xz*vec2(.92,1.35))+(n-.5)*.75;float X=(a.x+.12)/.78;",
+    " float Y=X<.08?pow(clamp(1.+(X-.08)/1.5,0.,1.),2.2):1.-pow((X-.08)/.62,2.7);float hh=.74*smoothstep(.02,.40,edge+.1);Y=max(Y*hh,.03);",
+    " vec2 e=vec2((X-.40)/.43,(a.y/.74-.44)/.40);float top=smax((a.y-Y)*.6,(1.-length(e))*.24,.025);",
+    " float st=abs(fract(length(e)*5.5+n*2.)-.5)*2.;top+=.012*st*smoothstep(1.7,1.,length(e));",
+    " float bot=-(.05+.30*pow(clamp(edge,0.,1.),.7)*(.3+1.1*n2)+.42*smoothstep(.50,.72,n2)*smoothstep(.1,.6,edge))-a.y;",
+    " return max(max(top,bot*.5),-edge*.5)*c.w*.8;}",
+    "float loose(vec3 p){float k=max(9.-p.y,60.-p.z);if(k>2.)return k;float d=1e3;for(int i=0;i<NC;i++)d=min(d,adrift(p,CK[i],float(i)+1.));return d;}",
+    "float stone(vec3 p,vec3 c,vec3 b,float a){p-=c;p.xz=rot(a)*p.xz;p.x+=p.y*.12;b.xz*=1.-.22*clamp(p.y/b.y,-1.,1.);vec3 q=abs(p)-b;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-.18;}",
+    "float seats(vec3 p){float x=B.x;",
+    " float d=stone(p,vec3(0.,.55,25.6),vec3(2.25,.95,1.7),.12);d=min(d,stone(p,vec3(-x,.15,25.4),vec3(1.9,.72,1.4),-.3));d=min(d,stone(p,vec3(x,.15,25.4),vec3(1.95,.72,1.4),.35));",
+    " d=min(d,stone(p,vec3(-x*.55,.0,22.6),vec3(.8,.42,.6),.8));d=min(d,stone(p,vec3(x*.53,-.05,21.9),vec3(1.05,.4,.7),-.5));d=min(d,stone(p,vec3(-x*1.62,.2,28.5),vec3(1.4,1.1,1.1),.5));return min(d,stone(p,vec3(x*1.7,.3,29.5),vec3(1.7,1.3,1.2),-.7));}",
+    "bool quick(){return J.x==0.&&J.y==0.;}",
+    "float isoL(vec3 p,float s,float l){return (textureLod(K,p.xy*s,l).r+textureLod(K,p.zy*s+.31,l).r+textureLod(K,p.xz*s+.67,l).r)*.3333;}",
+    "float iso(vec3 p,float s){return (tx(p.xy*s).r+tx(p.zy*s+.31).r+tx(p.xz*s+.67).r)*.3333;}",
+    "float KG=.72,KR=.9; // how far a ray may go towards the ground in one step",
+    "float map(vec3 p,out float id,out float lay){",
+    " float g=p.y>7.5&&abs(p.x)<60.?p.y-5.5:(p.y-ground(p.xz))*KG;float r=rocks(p,lay),fl=loose(p);bool up=fl<r;if(up)r=fl;if(r<4.)r-=(isoL(p,up?.06:.034,max(LD,up?2.6:3.))-.40)*(up?.8:1.7);",
+    " float s=1e3;if(p.z<34.&&p.z>18.&&p.y<5.){s=seats(p);if(s<1.5)s-=(isoL(p,.085,max(LD,1.6))-.42)*1.05;}",
+    " id=0.;float d=g;if(r*.75<d){d=r*.75;id=up?1.4:1.;}if(s*.8<d){d=s*.8;id=2.;}return d;}",
+    "float fine(vec3 p,float t){float a,b;float d=map(p,a,b);{float far=smoothstep(60.,200.,t);d-=(isoL(p,mix(.13,.05,step(.5,far)),max(0.,LU+.5-1.4*step(.5,far)))-.42)*mix(.40,a>1.2&&a<1.6?.75:1.9,far)*step(.5,a);d-=(isoL(p,.47,max(0.,LU+2.3))-.42)*.085*smoothstep(60.,10.,t);}return d;}",
+    "vec3 emb(){return mix(vec3(1.1,.20,.09),vec3(.92,.098,.044),N);}",
+    "vec3 heat(float g){g=clamp(g,0.,1.5);return emb()*g*mix(vec3(.70,.50,.56),mix(vec3(1.08,1.45,1.3),vec3(1.18,2.05,1.35),N),g*g*.62);}",
+    "vec3 waste(vec3 rd){",
+    " float y=max(rd.y,0.);float gx=rd.x-.10;float gl=exp(-gx*gx*3.4);vec3 e=emb();",
+    " vec3 c=mix(heat(.05+1.12*gl*exp(-y*9.)),vec3(.030,.009,.009),smoothstep(0.,.20,y));c=mix(c,vec3(.0065,.0075,.0085),smoothstep(.10,.40,y));",
+    " LD=0.;vec2 p=rd.xz/(y+.10);",
+    " for(int i=0;i<3;i++){float k=float(i);float s=.040+.033*k;vec2 q=p*s*vec2(1.,.55)+vec2(T*.0022,-T*.0030)*(1.+k*.7)+k*.37;q+=(vec2(tx(q*.8).b,tx(q*.8+.5).b)-.5)*.62;",
+    "  float d=tx(q).b*.60+tx(q*2.3+.2).b*.27+tx(q*6.1).b*.13;vec2 g=vec2(-gx*.03,.045);float d2=tx(q+g).b*.60+tx(q*2.3+.2+g*1.4).b*.27+.065;",
+    "  float m=smoothstep(.40,.52,d);float lit=clamp(.30+(d-d2)*5.5,0.,1.6);",
+    "  vec3 cc=mix(vec3(.007,.0065,.006),vec3(.027,.027,.025),smoothstep(.45,.7,d))+heat(lit*lit*(.03+.86*gl)*exp(-y*(4.2+k*1.3)));",
+    "  if(A.w>.003){vec2 f=vec2(B.z,.17+.05*k);float fd=length((rd.xy-f)*vec2(1.,1.6));cc+=vec3(1.,.10,.055)*A.w*(exp(-fd*fd*22.)*2.2+exp(-fd*fd*3.5)*.5)*(.12+lit)*(.3+d);}",
+    "  c=mix(c,cc,m*(.94-.14*k)*smoothstep(-.01,.05,y+.015*k));}",
+    " return c;}",
+    "float jag(float y,float s){float o=0.,a=.5,f=5.;for(int i=0;i<6;i++){float u=y*f+s*17.3,k=floor(u);o+=(mix(hash(vec2(k,s*7.1)),hash(vec2(k+1.,s*7.1)),fract(u))-.5)*a;a*=.54;f*=2.15;}return o;}",
+    "vec3 bolt(vec3 rd,float px){float y=rd.y/rd.z,s=floor(B.y),pw=fract(B.y),x=rd.x/rd.z-B.z,ln=(hash(vec2(s,3.))-.5)*.7,b=0.,gw=0.;if(y<-.01||y>.7||abs(x)>.55)return vec3(0.);",
+    " px*=mix(.75,1.45,pw);",
+    " for(int i=0;i<6;i++){if(float(i)>1.2+4.6*pw)break;float h=hash(vec2(s,float(i)+9.)),y0=i==0?.7:.10+.38*h,k=y0-y;if(k<0.)continue;float r0=(jag(y0,s)*.34+(y0-.2)*ln),dr=(mod(float(i),2.)<.5?-1.:1.)*(.35+.8*hash(vec2(s,float(i)+31.)));",
+    "  float at=i==0?jag(y,s)*.34+(y-.2)*ln:r0+dr*k+(jag(y,s+float(i))-jag(y0,s+float(i)))*.30,d=abs(x-at)*(i==0?.72:.62),w=i==0?1.:.55*smoothstep(.09+.16*h,0.,k);",
+    "  b+=w*smoothstep(px*(1.+1.3*w),0.,d);gw+=w*(px*1.3/(d+px*1.5)*.30+exp(-d*34.)*.16);}",
+    " float e=smoothstep(-.01,.03,y)*smoothstep(.62,.42,y);return (vec3(1.,.36,.27)*b*2.6+vec3(1.,.055,.030)*gw*1.5)*e;}",
+    "vec3 air(vec3 rd){float gx=rd.x-.10;return heat(.045+.46*exp(-gx*gx*3.6))*.86+vec3(.004,.004,.0045);}",
+    "#ifdef GEO",
+    "float ao(vec3 p,vec3 n){float a=0.,w=1.,i1,i2;for(int i=1;i<6;i++){if(i>3&&quick())break;float h=.16*float(i)*float(i);a+=w*max(0.,h-map(p+n*h,i1,i2));w*=.52;}return clamp(1.-.62*a,0.,1.);}",
+    "float shade(vec3 p,vec3 l,float mx){float t=.35,r=1.,a,b;for(int i=0;i<26;i++){if(i>12&&quick())break;float h=map(p+l*t,a,b);r=min(r,7.*h/t);if(r<.01||t>mx)break;t+=clamp(h*1.1,.3,6.);}return clamp(r,0.,1.);}",
+    "vec3 far(vec3 ro,vec3 rd,out float t,out vec3 fz){fz=vec3(0.);",
+    " t=.6;float id=0.,lay=0.,d;bool hit=false;float px=1./(R.y*1.25);",
+    " for(int i=0;i<130;i++){if(i>84&&quick()){hit=t<200.&&d<t*.02;break;}vec3 p=ro+rd*t;LD=max(0.,log2(t*px*1024.*.05));KG=t>45.?max(.72,1./(max(-rd.y,0.)+.34)):.72;d=map(p,id,lay);if(d<t*px*1.1){hit=true;break;}t+=d;if(t>460.)break;}",
+    " KG=.72;vec3 c=vec3(0.);if(!hit)t=1e4;else{",
+    "  vec3 p=ro+rd*t;LU=log2(t*px*1024.*.10);LD=max(0.,LU);vec2 e=vec2(max(.012,t*px*1.3),0.);",
+    "  vec2 h4=vec2(1.,-1.)*e.x;vec3 n=normalize(h4.xyy*fine(p+h4.xyy,t)+h4.yyx*fine(p+h4.yyx,t)+h4.yxy*fine(p+h4.yxy,t)+h4.xxx*fine(p+h4.xxx,t));",
+    "  float id2,l2;map(p,id2,l2);float o=ao(p,n);vec3 an=pow(abs(n),vec3(5.));an/=an.x+an.y+an.z;",
+    "  vec4 a=tx(p.zy*.13)*an.x+tx(p.xz*.13)*an.y+tx(p.xy*.13)*an.z,b;{float lb=max(0.,LU+2.3);b=textureLod(K,p.zy*.47,lb)*an.x+textureLod(K,p.xz*.47,lb)*an.y+textureLod(K,p.xy*.47,lb)*an.z;}",
+    "  float cav=mix(.22,1.35,smoothstep(.2,.68,a.r))*mix(.45,1.25,smoothstep(.2,.7,b.r));",
+    "  vec3 al;float wet=0.;float shelf=smoothstep(16.,6.,p.z+3.*sin(p.x*.23));",
+    "  if(id2<.5){float r=smoothstep(.49,.62,tx(p.xz*.0112+.21).b);r=max(r,shelf);al=mix(vec3(.205,.105,.072)*(.8+.4*b.g),vec3(.052,.042,.038)*(.6+.9*a.r),r);wet=max(shelf,.25*r);}",
+    "  else{al=mix(vec3(.050,.040,.036),vec3(.115,.082,.066),a.r*.8+.25*b.g);",
+    "   float str=tx(vec2((abs(n.x)>.6?p.z:p.x)*.06,p.y*.006)).b;al*=mix(.55,1.35,smoothstep(.35,.65,str));al=mix(al,vec3(.15,.085,.06)*(.7+.5*b.g),smoothstep(.62,.95,n.y)*.75);wet=.22;}",
+    "  al*=cav;",
+    "  vec3 E=emb();vec3 kl=normalize(vec3(.10,.20,1.));",
+    "  float back=max(dot(n,kl),0.);float ks=back>.01?shade(p+n*.12,kl,70.):0.;",
+    "  vec3 amb=vec3(.060,.052,.050)*(.35+.65*max(n.y,0.))+E*.15*pow(clamp(.5+.5*dot(n,normalize(vec3(.1,.05,1.))),0.,1.),1.6)+E*.050*max(-n.y*.6+.4,0.);",
+    "  c=al*(amb*o*o*1.9+E*back*ks*7.6);",
+    "  c+=al*vec3(.60,.47,.42)*max(dot(n,normalize(vec3(-.45,.75,-.6))),0.)*o*mix(.30,.40,smoothstep(75.,14.,t));",
+    "  float fd=smoothstep(42.,105.,t);",
+    "  if(fd>0.){vec3 gl=normalize(vec3(clamp(44.-p.x,-70.,70.),10.,58.));float wr=max(dot(n,gl)*.8+.2,0.),rim=pow(1.-max(dot(n,-rd),0.),2.6);float cr=mix(.35,1.45,smoothstep(.30,.60,isoL(p,.055,max(1.,LU))));",
+    "   float hl=id2>.5&&id2<1.2?fd:0.,side=smoothstep(-.35,.75,dot(n,normalize(vec3(gl.x,.25,gl.z*.35))));cr=mix(cr,mix(.72,1.18,smoothstep(.30,.60,isoL(p,.030,max(1.,LU)))),hl*.7);",
+    "   c*=mix(1.,.55,fd);c+=fd*o*cr*(al*heat(1.)*mix(wr*wr*6.2,side*side*4.6,hl)+heat(.85)*rim*wr*mix(.17,.30,hl)+al*vec3(.34,.33,.37)*max(n.y+.15,0.)*1.5+al*heat(.55)*max(dot(n,normalize(vec3(p.x>10.?-1.:1.,.1,-.35))),0.)*1.5);",
+    "   if(id2>1.2&&id2<1.6)c+=fd*o*cr*al*heat(1.05)*pow(max(-n.y*.85+.2,0.),1.5)*5.5;}",
+    "  vec3 h=reflect(rd,n);float fr=pow(1.-max(dot(n,-rd),0.),4.);float gz=clamp(1.-b.r*.8,0.,1.);",
+    "  vec3 rf=mix(air(h),vec3(.05,.045,.043),smoothstep(-.05,.5,h.y));c+=rf*(.03+fr)*wet*o*(.5+1.6*gz);c+=E*pow(max(dot(h,kl),0.),mix(9.,46.,wet))*ks*wet*1.9*(.3+gz);",
+    "  {vec3 fl=normalize(vec3(B.z*1.6,.62,.55));float fs=quick()?1.:shade(p+n*.15,fl,45.);fz=al*vec3(1.,.40,.27)*(max(dot(n,fl),0.)*fs*mix(6.5,2.6,step(id2,.5)*(1.-shelf))+.30*o)+vec3(1.,.46,.34)*pow(max(dot(h,fl),0.),24.)*wet*fs*1.6;}",
+    "  float ck=smoothstep(.55,.95,tx(p.xz*.045).a)*(1.-step(.5,id2))*smoothstep(80.,20.,t)*(1.-shelf);c+=vec3(1.,.16,.04)*ck*.10*(.7+.3*sin(T*.7+p.x*.2));",
+    " }",
+    " return c;}",
+    "#endif",
+    "const float ZC=19.;",
+    "float powr(float z){return step(.03+.9*clamp((z+34.)/140.,0.,1.)+.05*hash(vec2(floor(z/7.),3.)),A.x);}",
+    "vec3 lamppos(float i){float s=mod(i,2.)<.5?-1.:1.;return vec3(s*7.1,7.5,i*17.+6.);}",
+    "#ifdef GEO",
+    "float bx(vec3 p,vec3 b){vec3 q=abs(p)-b;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.);}",
+    "float DT=0.,TW=.01,GD=0.;bool SH=false,UP=false; // distance of the ray, the thinnest thing it can see, and whether it only looks for shadow",
+    "const vec3 MO=vec3(-.2731,.3095,.9108); // towards the moon",
+    "float house(vec3 p,out vec3 q,out vec4 h,out float m){",
+    " float sd=p.x<0.?-1.:1.,c=floor(p.z/ZC),r=hash(vec2(c,sd*3.+7.)),r2=hash(vec2(c,sd*5.+19.)),ax=abs(p.x);h=vec4(4.6+1.6*r,r2>.45?6.1:3.5,5.2+1.7*r2,r);",
+    " q=vec3(ax-18.-2.5*r2,p.y,p.z-(c+.5)*ZC);m=0.;float w=h.z,nb=max(ZC*.5+.3-abs(q.z),8.9-ax),d=bx(q-vec3(-1.45,5.4,0.),vec3(h.x+1.5,5.7,9.1));if(d>.7)return min(d,nb);",
+    " float e;bool gb=r>.5;float a=gb?abs(q.z)/w:abs(q.x)/h.x,span=gb?w:h.x,top=h.y+span*.72*(1.06-a),wall=max(abs(q.x)-h.x,abs(q.z)-w);",
+    " d=max(wall,(q.y-top+.12)*.8);",
+    " e=max(max((q.y-top)*.8,(top-.22-q.y)*.8),max(abs(q.x)-h.x-.42,abs(q.z)-w-.42));if(e<d){d=e;m=1.;}",
+    " e=bx(q-vec3(0.,.22,0.),vec3(h.x+.07,.30,w+.07));if(e<d){d=e;m=2.;}",
+    " e=min(bx(q-vec3(h.x*.35,h.y+2.6,w*.4),vec3(.40,2.,.46)),bx(q-vec3(h.x*.35,h.y+4.55,w*.4),vec3(.48,.09,.54)));if(e<d){d=e;m=3.;}",
+    " if(!gb){float z=abs(q.z)-w*.45,y=h.y+h.x*.20;e=bx(vec3(q.x+h.x*.48,q.y-y-.55,z),vec3(h.x*.30,.75,.70));if(e<d){d=e;m=0.;}",
+    "  e=max(max((q.y-y-1.98+abs(z)*.78)*.79,(y+1.78-abs(z)*.78-q.y)*.79),max(abs(z)-.96,abs(q.x+h.x*.48)-h.x*.30-.2));if(e<d){d=e;m=1.;}e=max((q.y-y-1.85+abs(z)*.78)*.79,max(abs(z)-.70,abs(q.x+h.x*.48)-h.x*.30));if(e<d){d=e;m=0.;}}",
+    " float g=(9.-w)*.5;if(g>1.35){float u=q.z+w+g;float pl=(q.y-2.55-.30*(u+g))*.958;e=max(bx(vec3(q.x-.9,q.y-2.,u),vec3(h.x-1.2,2.,g)),pl);if(e<d){d=e;m=0.;}e=max(abs(pl-.05)-.08,max(abs(q.x-.9)-h.x+.85,abs(u)-g-.12));if(e<d){d=e;m=1.;}}",
+    " float x=q.x+h.x+1.15,zz=abs(q.z);e=min(bx(vec3(x,q.y-.22,q.z),vec3(1.3,.22,w*.62)),bx(vec3(x+1.55,q.y-.10,q.z),vec3(.34,.16,.85)));if(e<d){d=e;m=2.;}",
+    " e=max(abs(q.y-3.02-.24*x)*.97-.07,max(abs(x)-1.5,zz-w*.62-.12));if(e<d){d=e;m=1.;}",
+    " float pz=abs(zz-w*.39)-w*.19;e=min(bx(vec3(x+1.2,q.y-1.55,pz),vec3(.075,1.15,.075)),bx(vec3(x+1.2,q.y-2.62,q.z),vec3(.06,.12,w*.62)));",
+    " if(DT<70.){float rz=zz-w*.39;e=min(e,bx(vec3(x+1.2,abs(q.y-.90)-.32,rz),vec3(.035,.03,w*.19)));if(DT<34.)e=min(e,max(bx(vec3(x+1.2,q.y-.90,mod(q.z,.17)-.085),vec3(.016,.32,.016)),abs(rz)-w*.19));}",
+    " if(e<d){d=e;m=4.;}",
+    " e=length(q-vec3(-h.x-.14,2.12,.78))-.085;if(e<d){d=e;m=5.;}",
+    " return min(d,nb);}",
+    "float pines(vec3 p){float ax=abs(p.x);if(ax<27.)return 27.-ax+.8;vec2 c=floor(p.xz/6.5);float r=hash(c),r2=hash(c+9.);vec2 q=p.xz-(c+.5+.38*(vec2(r,r2)-.5))*6.5;float H=9.+11.*r*r2+3.*r,y=p.y/H,l=length(q);",
+    " float w=(1.-y)*2.5*(.55+.45*fract(-y*(8.+4.*r2)))*(.86+.20*sin(q.x*2.9+y*23.)*sin(q.y*3.3-y*17.));return max((l-w)*.45,(p.y-H)*.7);}",
+    "float bough(vec3 p,float s){float r=.21,l=2.25,d=1e3;p.xz=rot(s*6.28)*p.xz;p.x+=.15*sin(p.y*.9+s*9.);p.z+=.12*sin(p.y*1.3+s*5.);int n=DT>70.?5:SH?6:PL.z<=0.?7:9;",
+    " for(int i=0;i<n;i++){float y=clamp(p.y,0.,l);d=min(d,length(vec3(p.x,p.y-y,p.z))-max(r*(1.-.36*y/l),TW));p.y-=l*.93;p.xz=mat2(-.48,-.877,.877,-.48)*p.xz;",
+    "  bool k=p.x>0.;p.x=abs(p.x);p.xy=(k?mat2(.825,.565,-.565,.825):mat2(.925,.38,-.38,.925))*p.xy;p.x+=.05*l*sin(p.y*2.1/l);l*=k?.74:.86;r*=.62;}",
+    " return d*.86;}",
+    "float car(vec3 v){float ax=abs(v.x),k=clamp((v.y-.86)/.52,0.,1.);",
+    " vec3 a=abs(vec3(v.x,v.y-.63+.012*v.z*v.z,v.z))-vec3(.80-.014*v.z*v.z,.20,2.20);float d=length(max(a,0.))+min(max(a.x,max(a.y,a.z)),0.)-.075;",
+    " a=abs(vec3(v.x,v.y-1.08,v.z+.25))-vec3(.735-.15*k,.26,1.28-.56*k);d=smin(d,(length(max(a,0.))+min(max(a.x,max(a.y,a.z)),0.)-.045)*.84,.035);",
+    " float wh=length(vec2(v.y-.32,abs(v.z)-1.38));d=max(d,-max(wh-.40,.56-ax));d=min(d,max(wh-.315,abs(ax-.70)-.115));",
+    " return min(d,min(bx(vec3(v.x,v.y-.47,abs(v.z)-2.31),vec3(.80,.055,.05))-.02,bx(vec3(ax-.88,v.y-.98,v.z-.62),vec3(.07,.05,.04))-.02));}",
+    "float yard(vec3 p,out float id){",
+    " float sd=p.x<0.?-1.:1.,ax=abs(p.x),c=floor(p.z/ZC),z=p.z-(c+.5)*ZC,r2=hash(vec2(c,sd*5.+19.)),r3=hash(vec2(c,sd*7.+31.)),r4=hash(vec2(c,sd*11.+43.)),w=5.2+1.7*r2,ed=ZC*.5-abs(z),d=ed+5.,e;id=16.;",
+    " if(r3>.40){vec3 v=vec3(ax-5.32,p.y,(z-2.4*(r4-.5))*sd);e=bx(v-vec3(0.,.7,0.),vec3(.95,.72,2.42));d=min(d,e>.35?e:car(v));}",
+    " {vec3 v=vec3(ax-6.98,p.y-.17,z-1.9);e=length(vec3(v.x,max(abs(v.y-.6)-.6,0.),v.z))-.36;if(e<.25){e=bx(v-vec3(0.,.5,0.),vec3(.045,.52,.045));vec3 b=v-vec3(0.,1.08,0.);e=min(e,max(length(vec2(b.z,max(b.y,0.)))-.115,max(abs(b.x)-.25,-b.y-.10)));e=min(e,bx(b-vec3(.08,.12,.125),vec3(.05,.085,.006)));}if(e<d){d=e;id=15.;}}",
+    " if(r4>.50){vec3 v=vec3(ax-7.45,p.y-.17,abs(z+4.6)-.37);float l=length(v.xz);e=max(l-.27-.02*v.y,abs(v.y-.42)-.42);e=min(e,max(l-.325,abs(v.y-.87)-.045));e=min(e,max(abs(l-.07)-.012,abs(v.y-.94)-.03));if(e<d){d=e;id=17.;}}",
+    " else{vec3 v=vec3(ax-7.05,p.y-.17,z+6.1);float l=length(v.xz);e=min(max(l-.115,abs(v.y-.3)-.3),length(vec3(v.x,(v.y-.6)*1.3,v.z))-.135);e=min(e,max(l-.17,abs(v.y-.06)-.05));e=min(e,max(length(v.zy-vec2(0.,.42))-.06,abs(v.x)-.2));if(e<d){d=e;id=18.;}}",
+    " if(r4<.74){float g=(9.-w)*.5,lo=g>1.35?-w+.1:-8.5,mid=(8.5+lo)*.5,hw=(8.5-lo)*.5,gate=1.05-abs(z);",
+    "  if(r4<.32){e=max(bx(vec3(ax-9.75,p.y-.55,z-mid),vec3(.34,.50,hw))-.08,gate);if(e<.45){e-=(tx(p.zy*.42+.3).r+tx(p.xy*.42).r-.86)*.30+(tx(p.zy*1.7).r+tx(p.xz*1.7).g-.9)*.11;e*=.62;}if(e<d){d=e;id=13.;}}",
+    "  else{e=max(bx(vec3(ax-9.55,p.y-.62,z-mid),vec3(.045,.50,hw)),gate);if(e<.12&&DT<60.){float u=mod(z,.20)-.10;e=max(bx(vec3(ax-9.55,p.y-.60,u),vec3(.012,.50-.55*abs(u),.062)),max(abs(z-mid)-hw,gate));e=min(e,max(bx(vec3(ax-9.585,abs(p.y-.60)-.26,z-mid),vec3(.018,.04,hw)),gate));}if(e<d){d=e;id=14.;}}}",
+    " float ct=floor(p.z/ZC+.5),h1=hash(vec2(ct,sd*13.+3.));e=ZC*.5-abs(p.z-ct*ZC)+4.;",
+    " if(h1>.30){vec3 v=vec3(ax-10.5-1.2*fract(h1*17.),p.y,p.z-ct*ZC);float b=min(length(v-vec3(0.,6.4,0.))-5.1,max(length(v.xz)-.5,p.y-5.));e=min(e,b>.6?b:bough(v,fract(h1*31.)));}",
+    " if(e<d){d=e;id=12.;}",
+    " return d;}",
+    "float town(vec3 p,out float id,out vec3 q,out vec4 h){",
+    " float ax=abs(p.x),d=1e3,m,t;id=0.;q=vec3(0.);h=vec4(0.);",
+    " if(UP&&p.y>12.6){id=10.;return SH?50.:pines(p);} // above the roofs, going up: only the wood is that high",
+    " if(!SH){float kerb=smoothstep(6.5,6.62,ax)*.17;d=(p.y-kerb-.05*smoothstep(9.,14.,ax)*tx(p.xz*.06).b)*.9;d=max(d,(p.y-.25)*GD);}",
+    " t=house(p,q,h,m)*.93;if(t<d){d=t;id=1.+m;}",
+    " t=yard(p,m);if(t<d){d=t;id=m;}",
+    " if(!SH){t=pines(p);if(t<d){d=t;id=10.;}}",
+    " float zi=floor((p.z-6.)/17.+.5);vec3 lp=lamppos(zi);float s=sign(lp.x);vec3 v=p-vec3(s*8.7,0.,lp.z);float po=max(length(v.xz)-.155+.004*p.y,p.y-9.6);",
+    " if(SH);else if(p.y>5.5){po=min(po,bx(v-vec3(0.,8.9,0.),vec3(1.05,.07,.06)));po=min(po,bx(v-vec3(0.,8.25,0.),vec3(.72,.05,.05)));vec3 u=v-vec3(-s*.95,7.70+.10*sin(clamp(-s*v.x*.8,0.,1.6)),0.);po=min(po,max(length(u.yz)-.035,abs(u.x)-.95));",
+    "  u=v-vec3(-s*1.68,7.70,0.);u.y-=.03*u.x*s;float hd=length(u/vec3(.38,.085,.15))-1.;po=min(po,hd*.085);po=min(po,length(vec3(abs(abs(v.x)-.6)-.32,v.y-9.03,v.z))-.055);",
+    "  if(mod(zi,3.)<.5){u=v-vec3(s*.36,7.75,0.);po=min(po,max(length(u.xz)-.23,abs(u.y)-.40)-.02);}}",
+    " else po=min(po,max(.6,5.6-p.y));",
+    " if(!SH)for(int i=0;i<2;i++){float sg=i==0?-1.:1.;if(p.x*sg<0.)continue;float f=fract((p.z-6.-(i==0?0.:17.))/34.),f4=4.*f*(1.-f);vec2 w=vec2(ax-8.7,p.y-9.+1.14*f4);float wr=max(.018,TW*.7);po=min(po,min(length(w-vec2(.95,0.)),min(length(w+vec2(.95,0.)),length(vec2(w.x+.28,p.y-8.98+.95*f4))))-wr);po=min(po,length(vec2(w.x+.18,p.y-7.15+1.0*f4))-wr*1.7);}",
+    " if(po<d){d=po;id=11.;}return d;}",
+    "float dark(vec3 p,vec3 l,float mx,float k,int n){UP=l.y>0.;float t=.14,r=1.,o=1e9,i1;vec3 q;vec4 h;for(int i=0;i<n;i++){float d=town(p+l*t,i1,q,h),y=d*d/(2.*o);r=min(r,k*sqrt(max(d*d-y*y,0.))/max(.02,t-y));o=d;if(r<.01||t>mx)break;t+=clamp(d,.07,3.);}UP=false;r=clamp(r,0.,1.);return r*r*(3.-2.*r);}",
+    "vec3 room(vec2 f,vec3 d,float r,vec3 wc){vec3 b=vec3(.975,1.375,2.5),o=vec3(f,0.),e=(sign(d)*vec3(b.xy,b.z)-o)/d;float t=min(e.x,min(e.y,e.z));vec3 H=o+d*t,lp=vec3((r-.5)*1.1,-.30+.9*fract(r*7.),1.55);",
+    " float l=1./(1.+1.5*dot(H-lp,H-lp)),wl=t==e.z?1.:t==e.y?(d.y>0.?1.1:.35):.72;vec3 c=mix(vec3(.80,.66,.46),vec3(.52,.62,.50),step(.6,fract(r*13.)));c=wc*c*wl*(.13+1.35*l);",
+    " if(t==e.z){float u=fract(r*23.);c*=1.-.62*step(abs(H.x-(u-.5)),.30)*step(abs(H.y+.05),.26);c*=1.-.55*step(H.y,-.62-.25*u);}",
+    " float g=length(cross(d,lp-o));return c+wc*vec3(1.1,.92,.66)*(smoothstep(.21,.15,g)*1.5+.16/(1.+g*g*22.));}",
+    "vec3 hall(vec3 d){float y=max(d.y,0.);return mix(mix(vec3(.26,.105,.035),vec3(.020,.040,.054),N*(1.-A.z)),mix(vec3(.022,.044,.060),vec3(.005,.011,.020),N*(1.-A.z)),smoothstep(0.,.45,y))+vec3(.26,.38,.44)*pow(max(dot(d,MO),0.),40.)*N;}",
+    "vec3 near(vec3 ro,vec3 rd,out float t){",
+    " t=.05;float id=0.,d;vec3 q;vec4 h;bool hit=false;float px=1./(R.y*1.25),tg=rd.y<-1e-4?ro.y/-rd.y:1e5;UP=rd.y>=0.;GD=rd.y<-1e-4?.98/-rd.y:0.;",
+    " for(int i=0;i<170;i++){vec3 p=ro+rd*t;LD=0.;DT=t;TW=t*px*.55;d=town(p,id,q,h);if(d<t*px){hit=true;break;}t+=d;if(t>240.||(UP&&p.y>24.))break;}",
+    " UP=false;GD=0.;if(!hit&&tg<455.){hit=true;if(t>200.)t=tg;}",
+    " if(!hit){t=1e4;return vec3(0.);}",
+    " vec3 p=ro+rd*t;LD=max(0.,log2(t*px*1024.*.2));float ee=max(.004,t*px*.8);vec3 qq,n=vec3(0.);vec4 hh;",
+    " for(int i=0;i<5;i++){vec3 k=i>3?vec3(0.):vec3(i==0||i==3?1.:-1.,i>1?1.:-1.,i==1||i==3?1.:-1.);n+=k*town(p+k*ee,id,q,h);}n=normalize(n);vec3 n0=n;",
+    " vec3 al,em=vec3(0.),warm=vec3(1.,.60,.26);float gl=.05,ex=26.,pud=0.,thin=0.,sd=p.x<0.?-1.:1.,ax=abs(p.x),c0=floor(p.z/ZC),zl=p.z-(c0+.5)*ZC,on=powr(p.z);",
+    " float r2=hash(vec2(c0,sd*5.+19.)),r1=hash(vec2(c0,sd*3.+7.)),r3=hash(vec2(c0,sd*7.+31.)),r4=hash(vec2(c0,sd*11.+43.)),w=5.2+1.7*r2,g=(9.-w)*.5,front=18.+2.5*r2-4.6-1.6*r1;",
+    " if(id<.5){vec4 k=tx(p.xz*.31),k2=tx(p.xz*.047),k3=tx(p.xz*1.3);bool way=ax>8.9&&abs(zl)<.72||(g>1.35&&ax>6.6&&abs(zl+w+g)<g*.86);",
+    "  if(ax<6.55){float tr=exp(-pow((abs(ax-3.)-.75)*2.1,2.));al=vec3(.040,.042,.045)*(.50+.55*k.g+.45*k3.r)*(1.-.22*tr);vec2 pc=floor(p.xz/vec2(3.25,6.5)),pf=fract(p.xz/vec2(3.25,6.5));float pr=hash(pc+3.);",
+    "   if(pr>.80){vec2 b=abs(pf-.5)-vec2(.36,.30+.12*fract(pr*37.));float s=max(b.x*3.25,b.y*6.5);al*=mix(1.,.62,step(s,0.));al*=1.-.55*smoothstep(.05,.02,abs(s));}",
+    "   float ck=abs(tx(p.xz*.085+.17).b-.5+(k.r-.5)*.045);al*=1.-.75*smoothstep(.0075,.002,ck)*smoothstep(.42,.60,k2.g+.12);",
+    "   al=mix(al,vec3(.36,.25,.075),step(ax,.065)*step(.42,fract(p.z/6.))*.85*smoothstep(.28,.50,k.g*.6+k3.g*.4+.06));",
+    "   {vec2 m=vec2(p.x-1.75,mod(p.z+5.,41.)-20.5);float l=length(m);if(l<.40){vec2 z=abs(fract(m*7.)-.5);al=mix(vec3(.050,.046,.042)*(.5+.9*step(.22,max(z.x,z.y))),vec3(.018),smoothstep(.345,.355,l)*smoothstep(.385,.375,l));gl=.7;}}",
+    "   n=normalize(n+vec3(k.r-.5+.8*(k3.r-.5),0.,k.g-.5+.8*(k3.g-.5))*.34);pud=smoothstep(.505,.545,k2.b*.8+tx(p.xz*.013).b*.35-.05*k.r);float damp=smoothstep(.40,.52,k2.b*.8+tx(p.xz*.013).b*.35);",
+    "   al*=1.-.30*damp-.35*pud;n=normalize(mix(n,vec3(0.,1.,0.),pud*.985));gl=max(gl,mix(.42,.95,damp))*(1.-.9*pud);ex=mix(46.,150.,damp);}",
+    "  else if(ax<8.9||way){float jt=way&&ax>8.9?min(abs(fract(p.x/1.25)-.5),1.):min(abs(fract(p.z/1.6)-.5),1.);al=vec3(.155,.148,.136)*(.42+.55*k.g+.35*k3.g)*(1.-.35*smoothstep(.44,.62,k2.b));al*=1.-.75*smoothstep(.482,.494,jt);",
+    "   al*=1.-.6*smoothstep(.010,.003,abs(tx(p.xz*.10+.6).b-.47));if(ax<6.78)al*=1.25;n=normalize(n+vec3(k.r-.5+k3.r-.5,0.,k.g-.5+k3.g-.5)*.20);gl=.24;ex=60.;}",
+    "  else{float bl=tx(p.xz*vec2(1.9,.9)).r;al=mix(vec3(.020,.032,.014),vec3(.052,.048,.022),smoothstep(.35,.65,k2.g))*(.25+1.3*k3.r*bl*2.);n=normalize(n+vec3(k3.r-.5,0.,k3.b-.5)*1.5+vec3(bl-.5,0.,k.b-.5)*.8);gl=.10;}",
+    "  {float ct=floor(p.z/ZC+.5),tr=hash(vec2(ct,sd*13.+3.))>.30?exp(-pow(length(vec2(ax-9.5,p.z-ct*ZC))/5.2,2.)):0.,den=(.05+.62*tr+.42*exp(-pow((ax-6.2)*2.1,2.)))*smoothstep(.30,.62,k2.r+.12);",
+    "   if(t*px<.045)for(int i=0;i<2;i++){vec2 s=p.xz*(i==0?4.2:6.1)+float(i)*3.7,a=floor(s),f=fract(s)-.5;float u=hash(a+17.*float(i)),v=fract(u*71.);if(u>den)continue;f=rot(v*6.28)*(f-(vec2(fract(u*33.),fract(u*57.))-.5)*.4);f.y+=.35*f.x*f.x;float l=length(f*vec2(1.,2.1+v));",
+    "     if(l<.34){al=mix(vec3(.17,.070,.020),vec3(.20,.125,.036),v)*(.55+.6*fract(u*91.))*(1.-.4*smoothstep(.03,.0,abs(f.y)));n=normalize(n0+vec3(v-.5,0.,fract(v*9.)-.5)*.9);gl=.35;ex=30.;pud=0.;}}",
+    "   else al=mix(al,vec3(.13,.068,.022),den*.45);}",
+    " }else if(id<1.5){",
+    "  float lap=fract(q.y*5.);vec3 a=mix(mix(vec3(.25,.235,.205),vec3(.19,.105,.082),step(.55,fract(h.w*7.))),mix(vec3(.095,.135,.135),vec3(.21,.185,.115),step(.5,fract(h.w*11.))),step(.4,h.w));vec4 gr=tx(p.zy*.12+p.x*.12);",
+    "  al=a*(.50+.50*smoothstep(0.,.16,lap))*(.62+.60*gr.r)*(1.-.40*smoothstep(1.6,.2,q.y)*gr.g)*(1.-.35*smoothstep(h.y-.9,h.y,q.y)*tx(vec2(p.z*.9+p.x*.9,p.y*.05)).r);",
+    "  bool side=abs(n0.x)>.6,fr0=side&&q.x<0.;float u=side?q.z:q.x,W=side?w:h.x,gar=step(w+.02,-q.z),cu;n=normalize(n-vec3(0.,.40*smoothstep(.14,0.,lap),0.));",
+    "  al=mix(al,vec3(.40,.385,.35)*(.7+.4*gr.g),step(W-.11,abs(u))*(1.-gar)*step(abs(n0.y),.5)); // corner boards",
+    "  vec2 cell=vec2(1.95,2.75),v=vec2(u/cell.x+.5,(q.y-.75)/cell.y),wi=floor(v),f=fract(v)-.5;float ok=step(abs(wi.x*1.95),W-1.2)*step(0.,wi.y)*step((wi.y+1.)*2.75+.2,h.y+.4)*(1.-gar);",
+    "  if(fr0&&q.y>h.y-.1){ok=h.w>.5?step(abs(q.z),1.2)*step(h.y+.35,q.y):1.;wi=vec2(h.w>.5?0.:sign(q.z),7.);f=h.w>.5?vec2(q.z/1.95,(q.y-h.y-1.35)/2.3):vec2((abs(q.z)-w*.45)/1.75,(q.y-h.y-h.x*.20-.62)/2.05);}",
+    "  float r=hash(wi*3.1+vec2(c0,h.w*91.));ok*=step(.22,r)*step(abs(n0.y),.5);bool door=fr0&&gar<.5&&q.y<3.&&abs(q.z)<.975;",
+    "  if(door){vec2 b=vec2(abs(q.z)-.47,abs(q.y-1.50)-1.08);float s=max(b.x,b.y);al=mix(al,vec3(.40,.385,.35),step(s,.12));if(s<0.){vec2 z=abs(fract(vec2(q.z/.94+.5,(q.y-.42)/1.08)*vec2(2.,1.))-.5);float pn=smoothstep(.36,.33,max(z.x,z.y));al=mix(vec3(.17,.030,.022),vec3(.030,.075,.070),step(.5,fract(h.w*17.)))*(.75+.35*pn);gl=.3;ex=50.;",
+    "    if(abs(q.z)<.30&&abs(q.y-2.20)<.20){al=vec3(.01);em=warm*on*.55*(.6+.4*step(.03,abs(q.z)))*step(.35,r1);gl=.6;}}ok=0.;}",
+    "  else if(gar>.5&&fr0){vec2 b=vec2(abs(q.z+w+g)-g*.80,abs(q.y-1.15)-1.12);float s=max(b.x,b.y);al=mix(al,vec3(.36,.345,.31),step(s,.1));if(s<0.){vec2 z=abs(fract(vec2((q.z+w+g)/(g*1.6)*4.,q.y/.56))-.5);al=vec3(.27,.26,.235)*(.60+.4*smoothstep(.47,.42,max(z.x,z.y)))*(.7+.45*gr.r);}ok=0.;}",
+    "  if(ok>.5){vec2 aw=abs(f);float fr=step(aw.x,.295)*step(aw.y,.305),pane=step(aw.x,.25)*step(aw.y,.265)*(1.-step(aw.x,.014))*(1.-step(abs(f.y),.013));",
+    "   if(wi.y<6.&&fract(h.w*29.)>.42&&aw.x>.30&&aw.x<.455&&aw.y<.30){float lv=fract(f.y*34.);al=mix(vec3(.022,.045,.040),vec3(.060,.020,.016),step(.5,fract(h.w*43.)))*(.55+.7*lv);n=normalize(n0+vec3(0.,.5*(lv-.5),0.));}",
+    "   al=mix(al,vec3(.42,.405,.37)*(.75+.35*gr.r),fr);if(f.y<-.265&&f.y>-.335&&aw.x<.33)al=vec3(.46,.44,.40)*(f.y>-.30?1.:.45);",
+    "   if(pane>.5){al=vec3(.008);n=n0;gl=.9;ex=300.;float lit=step(.54,r)*on;vec3 wc=mix(warm,vec3(1.,.74,.42),hash(wi+7.));bool tv=r>.95;if(tv)wc=vec3(.30,.62,.90)*(.45+.75*tx(vec2(T*.9,.3)).g);",
+    "    vec3 dl=side?vec3(rd.z,rd.y,abs(rd.x)):vec3(rd.x*sd,rd.y,abs(rd.z));em=room(f*vec2(1.95,2.75),dl,fract(r*53.),wc)*lit*.95;",
+    "    float cw=.10+.11*fract(r*19.);if(fract(r*61.)>.74){float bl=fract(f.y*46.);em=mix(em,wc*.50*lit,.80*smoothstep(.15,.45,bl));}else{float cl=smoothstep(cw,cw+.012,aw.x);em=mix(em,wc*(.36+.10*sin(f.x*95.+hash(wi)*9.)+.08*sin(f.x*41.+f.y*1.5))*lit*vec3(1.,.84,.62),cl*.92);}",
+    "    em*=smoothstep(.268,.225,f.y)*.35+.65;}}",
+    " }else if(id<2.5){float a=fract(q.y*3.9),b=hash(vec2(floor(q.y*3.9),floor((p.z+p.x)*2.6+floor(q.y*3.9)*.5)));al=mix(vec3(.052,.054,.056),vec3(.060,.042,.034),step(.5,fract(h.w*5.)))*(.62+.42*b)*(.55+.45*smoothstep(0.,.25,a));vec4 k=tx(vec2(p.z,p.x)*.09);al=mix(al,vec3(.030,.045,.020),smoothstep(.56,.70,k.b)*.6);n=normalize(n+vec3(0.,.35*(a-.5),0.)+vec3(b-.5,0.,b-.5)*.07);gl=.16;ex=26.;if(abs(n0.y)<.35){al=vec3(.36,.345,.31);gl=.1;}}",
+    " else if(id<3.5){al=vec3(.15,.143,.13)*(.5+.8*tx(p.xz*.4+p.y*.3).g);gl=.18;}",
+    " else if(id<4.5){vec2 b=vec2((abs(n0.x)>.6?p.z:p.x)*4.6,p.y*12.);b.x+=.5*mod(floor(b.y),2.);vec2 f=abs(fract(b)-.5);al=mix(vec3(.17,.060,.038)*(.6+.7*hash(floor(b))),vec3(.13,.12,.11),max(step(.455,f.x),step(.40,f.y)));}",
+    " else if(id<5.5){al=vec3(.42,.405,.37)*(.62+.5*tx(p.zy*.5+p.x).r);}",
+    " else if(id<6.5){al=vec3(.2);em=vec3(1.,.70,.36)*3.2*on*step(.30,r1);}",
+    " else if(id<10.5){float k=tx(p.zy*.30+p.x*.1).r;al=vec3(.012,.022,.017)*(.25+1.5*k);n=normalize(n+(vec3(tx(p.zy*.5).r,tx(p.xy*.5).r,tx(p.xy*.5).g)-.5)*1.7);thin=.25;}",
+    " else if(id<11.5){al=mix(vec3(.080,.062,.046),vec3(.055,.058,.060),step(7.2,p.y)*step(.2,abs(ax-8.7)))*(.5+.9*tx(vec2(p.x*1.3+p.z*1.3,p.y*.12)).r);n=normalize(n+vec3(tx(vec2(p.x*3.+p.z*3.,p.y*.2)).r-.5,0.,0.)*.5);if(p.y>7.5&&ax<7.4&&n0.y<-.55)em=vec3(1.,.66,.30)*3.2*on;}",
+    " else if(id<12.5){float k=tx(vec2(p.x*1.1+p.z*1.1,p.y*.22)).r;al=vec3(.072,.058,.046)*(.35+1.15*k);n=normalize(n+vec3(k-.5,0.,tx(p.zy*vec2(1.3,.3)).g-.5)*.9);gl=.16;}",
+    " else if(id<13.5){float k=tx(p.zy*1.7).r*tx(p.xz*1.7).g*2.2;al=mix(vec3(.018,.036,.015),vec3(.055,.055,.020),k)*(.25+1.4*k);n=normalize(n+(vec3(tx(p.zy*1.3).r,tx(p.xz*1.3).g,tx(p.xy*1.3).r)-.5)*1.9);gl=.22;thin=.2;}",
+    " else if(id<14.5){al=vec3(.44,.43,.395)*(.45+.75*tx(p.zy*vec2(1.4,.35)).r)*(1.-.5*smoothstep(.45,.10,p.y));}",
+    " else if(id<15.5){al=p.y>1.1?vec3(.085,.10,.11)*(.7+.5*tx(p.zy*.7).r):vec3(.10,.075,.05);if(n0.z>.5&&p.y>1.3&&abs(ax-7.06)<.06)al=vec3(.35,.04,.02);gl=p.y>1.1?.6:.05;ex=70.;}",
+    " else if(id<16.5){vec3 v=vec3(ax-5.32,p.y,(zl-2.4*(r4-.5))*sd);float av=abs(v.x),wh=length(vec2(v.y-.32,abs(v.z)-1.38)),hu=fract(r3*41.);",
+    "  al=hu<.28?vec3(.115,.018,.014):hu<.52?vec3(.022,.052,.045):hu<.76?vec3(.20,.175,.125):vec3(.050,.066,.080);gl=.85;ex=130.;n=normalize(n+(vec3(tx(p.zy*2.1).r,tx(p.xz*2.1).r,tx(p.xy*2.1).r)-.5)*.10);",
+    "  float kk=clamp((v.y-.86)/.52,0.,1.),ez=abs(v.z+.25),gz=1.28-.56*kk;bool gs=v.y>.885&&v.y<1.30&&(abs(n0.x)>.5?ez<gz-.10&&abs(ez-.06)>.035:av<.60-.1*kk&&ez>gz-.12);",
+    "  if(wh<.33&&av>.56){float ho=step(.5,fract(atan(v.y-.32,abs(v.z)-1.38)*1.592));al=wh<.19?vec3(.13,.13,.128)*(wh<.07?1.3:.35+.65*ho):vec3(.012);gl=wh<.19?.8:.08;ex=60.;}",
+    "  else if(gs){al=vec3(.006,.008,.009);gl=1.6;ex=420.;n=normalize(n0+vec3(0.,.10,0.));}",
+    "  else if(abs(v.z)>2.28&&v.y<.56||abs(v.y-.70+.012*v.z*v.z)<.016&&abs(n0.x)>.6){al=vec3(.24,.24,.235);gl=1.3;ex=180.;}",
+    "  else if(abs(v.z)>2.19&&abs(v.y-.655)<.075&&av<.76){bool bk=v.z<0.;if(av>.42){al=bk?vec3(.34,.012,.008):vec3(.42,.43,.41)*(.6+.4*step(.3,fract(av*22.)));em=bk?vec3(.060,.004,.001):vec3(.010,.014,.016);gl=1.4;ex=200.;}else if(!bk)al*=.25+.75*step(.4,fract(v.y*34.));else if(av<.20)al=vec3(.38,.37,.33);}",
+    "  else if(abs(n0.x)>.6&&min(abs(v.z-.42),abs(v.z+.72))<.008)al*=.2;al*=.8+.4*tx(p.zy*.3+p.x*.3).g;}",
+    " else if(id<17.5){float a=atan(p.z,ax-7.45);al=vec3(.15,.155,.16)*(.55+.6*tx(vec2(p.y*.4,a)).r)*(.8+.2*sin(p.y*0.+(p.z*1.)*70.));gl=.55;ex=40.;}",
+    " else{al=vec3(.26,.050,.022)*(.6+.6*tx(p.zy*.9).r);gl=.4;ex=60.;}",
+    " bool live=PL.z<=0.;SH=true;DT=60.;TW=.012;vec3 so=p+n0*max(.055,t*px*3.);float i1;float dusk=1.-N*(1.-A.z);",
+    " float occ=1.;{float o=0.,k=1.;SH=false;DT=t;for(int i=1;i<(live?3:5);i++){float s=.14*float(i)*float(i);o+=k*max(0.,s-town(p+n0*s,i1,qq,hh))/s;k*=.62;}SH=true;DT=60.;occ=clamp(1.-.62*o,0.,1.);}",
+    " vec3 sky=mix(vec3(.030,.062,.086),vec3(.062,.082,.094),dusk)*1.10;vec3 c=al*(sky*(.32+.68*max(n.y,0.)+.18*max(n.z,0.))*occ)+em;",
+    " float zi=floor((p.z-6.)/17.+.5),Em=1e-4,E[6];vec3 V[6],mc=mix(vec3(.42,.64,.76)*.62,vec3(1.,.40,.13)*.46,dusk);",
+    " for(int i=0;i<5;i++){vec3 lp=lamppos(zi+float(i)-2.)-vec3(0.,.1,0.),v=lp-p;float d2=dot(v,v);v/=sqrt(d2);V[i]=v;E[i]=powr(lp.z)*smoothstep(.12,.72,v.y)*58./(1.+d2);Em=max(Em,E[i]*(max(dot(n,v),0.)+.12));}V[5]=MO;E[5]=1.;",
+    " for(int i=0;i<6;i++){if(E[i]<.002)continue;bool mo=i==5;vec3 v=V[i];float dn=dot(n,v),nl=max(dn,0.)+thin*max(-dn,0.),x=E[i]*(nl+.02),s=1.,k=mo?1.:live?smoothstep(.45,.70,x/Em):smoothstep(.10,.34,x/Em);if(mo&&nl<.01)continue;",
+    "  if(k>0.&&nl>0.&&t<(mo?130.:110.))s=mix(1.,dark(so,v,mo?(live?30.:46.):min(7.3/max(v.y,.05)-1.2,30.),mo?11.:13.,live?10:mo?30:26),k);",
+    "  vec3 H=normalize(v-rd);float F=.04+.96*pow(1.-max(dot(H,v),0.),5.),sp=gl*F*pow(max(dot(n,H),0.),ex)*(ex+8.);c+=mo?mc*s*(al*nl*1.5+sp*.10*nl):warm*E[i]*s*(al*nl+sp*.075*max(dn,0.));}",
+    " SH=false;DT=t;",
+    " if(on>.5&&t<140.&&id!=10.){vec3 Q=vec3(ax-front,p.y,zl);float o=.3+.7*occ;if(r1>.30){vec3 v=vec3(-.30,2.12,.78)-Q;float d2=dot(v,v);v/=sqrt(d2);vec3 nq=vec3(n.x*sd,n.yz);c+=al*vec3(1.,.62,.28)*(max(dot(nq,v),0.)*.92+.08)*2.1/(.25+d2)*o;}",
+    "  if(Q.x<0.&&Q.x>-9.){float s=0.;for(int i=-1;i<2;i++){float wx=floor(zl/1.95+.5)+float(i);if(abs(wx*1.95)>w-1.2||wx==0.)continue;float r=hash(vec2(wx,0.)*3.1+vec2(c0,r1*91.));if(r<.54||r>.95)continue;float a=(zl-wx*1.95)/(.42-Q.x*.30);s+=exp(-a*a)/(1.+Q.x*Q.x*.45);}c+=al*vec3(1.,.62,.28)*s*.85*o*(.25+.75*max(n.y,max(n.x*sd,0.)));}}",
+    " if(gl>.3&&pud<.5){vec3 m=reflect(rd,n);float F=.04+.96*pow(1.-max(dot(n,-rd),0.),5.);c+=hall(m)*F*min(gl,1.)*(id<.5?.35:1.)*occ;}",
+    " return c;}",
+    "layout(location=0) out vec4 G0; layout(location=1) out vec4 G1;",
+    "#else",
+    "uniform sampler2D P0; uniform sampler2D P1; uniform sampler2D Q0; uniform sampler2D Q1; uniform sampler2D S0; uniform sampler2D S1,CS,BL; uniform vec2 M; uniform vec4 PS; uniform vec4 E; uniform vec4 CR; uniform vec4 CT; out vec4 F;",
+    "bool slab(vec2 p,float h,float D){if(p.y>-1e-4)return true;float z=h*1.25/-p.y;if(z>D*3.6)return true;if(z<D*.42)return false;vec2 w=vec2(p.x*.62,p.y*1.25)+h*.37;",
+    " float n=textureLod(K,w,1.).b*.56+textureLod(K,w*2.7,1.7).b*.28+textureLod(K,w*7.3,2.7).r*.16;return z*(1.+(n-.5)*3.2)>D;}",
+    "bool rock(vec2 q,vec2 cov,out bool dn){bool low=q.y>0.;dn=!low;float e=low?E.x:E.y,gh=low?CR.y:CT.y;vec2 g=vec2(q.x,-max(abs(q.y),1e-4));",
+    " if(E.z>0.&&abs(q.y)<E.z*4.6){float cv=low?.2:.7;if(abs(q.y)<E.z*(.35+max(0.,3.4*textureLod(K,vec2(q.x*.41,cv),1.).b+1.5*textureLod(K,vec2(q.x*1.9,cv+.13),1.5).b+.7*textureLod(K,vec2(q.x*6.3,cv+.31),2.5).r-1.6)))return true;}",
+    " if(e<=0.){dn=low;return false;}if(e>=1.)return false;",
+    " float D=gh*1.25/(1.3*(1.-e))*smoothstep(0.,.12,e);",
+    " if(slab(g,gh,D)){dn=low;float co=low?cov.x:cov.y;return co>0.&&(co>.999||!slab(g*vec2(1.,1./(1.-co)),gh,D));}",
+    " for(int i=1;i<7;i++)if(slab(g*vec2(1.,1.-.05*float(i)),gh,D))return true;return false;}",
+    "const vec3 MO=vec3(-.2731,.3095,.9108); // towards the moon",
+    "float vn(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}",
+    "vec3 night(vec3 rd){float y=max(rd.y,0.),du=1.-N*(1.-A.z),md=max(dot(rd,MO),0.);",
+    " vec3 c=mix(vec3(.017,.036,.050),vec3(.0018,.0052,.0100),smoothstep(-.02,.36,y));if(du>0.)c=mix(c,mix(mix(vec3(.50,.170,.034),vec3(.150,.098,.062),smoothstep(.0,.13,y)),mix(vec3(.036,.070,.084),vec3(.007,.022,.036),smoothstep(.16,.52,y)),smoothstep(.05,.27,y)),du);",
+    " c+=vec3(.105,.050,.016)*exp(-y*11.)*(.20+.80*A.x)*(1.-du*.6);",
+    " vec2 q=vec2(rd.x*1.15,1.)/(y+.24)*vec2(1.,.62)+vec2(T*.010,-T*.004),tm=normalize(vec2(MO.x*1.15-rd.x,(rd.y-MO.y)*1.6)+1e-4)*.13;q.x+=.55*vn(q*.9+4.);",
+    " float a=vn(q*1.5),b=vn(q*vec2(3.1,3.7)+7.3),e=vn(q*vec2(6.6,8.1)+1.7),f=vn(q*vec2(14.,18.)+3.1),d=a*.50+b*.27+e*.15+f*.08,d2=vn((q+tm)*1.5)*.50+vn((q+tm)*vec2(3.1,3.7)+7.3)*.27+e*.15+f*.08;",
+    " float cv=smoothstep(.40,.66,d),lt=clamp(.42+(d-d2)*3.4,0.,1.);",
+    " vec3 mc=mix(vec3(.56,.84,1.),vec3(1.,.80,.62),du)*(1.-.72*du);",
+    " c+=mc*(pow(md,1600.)*.30+pow(md,170.)*.070+pow(md,16.)*.016)*(1.-.5*cv);",
+    " vec3 cl=mix(vec3(.0026,.0056,.0082),vec3(.014,.020,.025)+vec3(.42,.125,.028)*exp(-y*6.5)*(.30+.70*(1.-smoothstep(.46,.66,d))),du)+mc*(.006+.030*pow(md,6.)+.46*pow(md,70.))*(.06+.94*lt*lt)*(1.-.72*smoothstep(.50,.74,d))+vec3(.060,.027,.008)*exp(-y*8.)*(.25+.75*A.x);",
+    " c=mix(c,cl,cv*(.94-.25*du));c+=mc*cv*(1.-smoothstep(.46,.62,d))*pow(md,150.)*.34;",
+    " vec2 m=(rd.xy/rd.z-MO.xy/MO.z)/.0195;float r=length(m);if(r<1.15){vec2 u=mat2(.80,.60,-.60,.80)*m;float se=vn(u*1.35+3.3)*.50+vn(mat2(.55,.835,-.835,.55)*u*2.6+8.4)*.30+vn(m*6.1+1.7)*.20;c=mix(c,mix(vec3(.80,.90,.92),vec3(1.,.70,.44),du)*(1.-.36*smoothstep(.36,.68,se))*(1.-.34*r*r),smoothstep(1.03,.96,r)*(1.-.90*smoothstep(.40,.60,d))*(1.-.5*du));}",
+    " vec2 s=rd.xy/max(rd.z,.2)*170.;float h=hash(floor(s)+3.);c+=vec3(.75,.90,1.)*step(.988,h)*(1.-cv)*smoothstep(.08,.35,y)*(1.-du)*(1.-pow(md,40.))*(.03+.50*pow(fract(h*517.),4.))*smoothstep(.16,.0,length(fract(s)-.5));",
+    " float hl=.030+.050*textureLod(K,vec2(rd.x*.23+.11,.31),1.).b+.012*textureLod(K,vec2(rd.x*2.9,.7),1.).r+.05*rd.x*rd.x;c=mix(c,mix(vec3(.007,.014,.019),vec3(.060,.040,.028),du)+vec3(.040,.019,.006)*A.x,smoothstep(hl+.004,hl-.004,rd.y)*.78);",
+    " return c;}",
+    "vec2 seen(vec3 r){vec2 u=r.xy/r.z*1.25;if(CT.w>.5){u=rot(O)*u;u.y+=V.y;return u*R.y/R+.5;}return (u-PS.xy)/PS.zw;}",
+    "vec4 kept(vec2 uv){return mix(textureLod(S0,uv,0.),textureLod(S1,uv,0.),M.y);}",
+    "vec4 mirror(vec3 w,vec3 m,vec3 ro){float s=.7,ps=0.;for(int i=0;i<15;i++){vec3 r=w+m*s-ro;vec2 uv=seen(r);if(r.z<.3||uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.)break;float a=kept(uv).a,t=a*a*470.,l=length(r);",
+    "   if(a<.992&&l>t&&l-t<1.+s*.42){float lo=ps,hi=s;for(int k=0;k<4;k++){float mi=.5*(lo+hi);vec3 q=w+m*mi-ro;float b=kept(seen(q)).a;if(length(q)>b*b*470.)hi=mi;else lo=mi;}uv=seen(w+m*hi-ro);vec4 c=kept(uv);vec2 ed=min(uv,1.-uv);return vec4(c.rgb*c.rgb*4.,smoothstep(0.,.05,min(ed.x,ed.y))*(1.-smoothstep(45.,95.,s)));}",
+    "   ps=s;s*=1.40;}return vec4(0.);}",
+    "#endif",
+    "#ifdef CLOUD",
+    "float puffs(vec2 p){float o=0.,a=.5;for(int i=0;i<5;i++){float n=vn(p);o+=a*mix(n,1.-abs(2.*n-1.),.35);p=mat2(1.6,1.2,-1.2,1.6)*p+3.7;a*=.5;}return o;}",
+    "void main(){",
+    " vec2 uv=(gl_FragCoord.xy-J)/R,z=PL.xy;vec3 ro=CR.xyz,rd=normalize(vec3(vec2(PL.x,-.03)+uv*vec2(PL.z,PL.y+PL.w+.03),1.25));int i=int(E.x);vec4 k=CK[i];",
+    " float fi=float(i),far=clamp((k.z-100.)/230.,0.,1.);vec2 p=ro.xy+rd.xy*(k.z-7.-ro.z)/rd.z;F=vec4(0.);",
+    " vec2 q=p*vec2(.021,.046)*mix(1.25,.62,far)+fi*vec2(7.3,3.9)+vec2(T*.012*(1.-.45*far),0.);q+=(vec2(vn(q*.9+T*.006),vn(q*.9+9.))-.5)*1.1;",
+    " float n=puffs(q),h=(p.y-(k.y-1.25*k.w))/(k.w*1.5),th=mix(.30,.74,smoothstep(-1.5,1.3,h)),d=n-th;",
+    " F.r=smoothstep(0.,.30,d)*smoothstep(3.2,1.6,h)*smoothstep(-2.,7.,p.y);",
+    " if((i&1)==1&&i!=3){q=p*vec2(.0125,.030)*mix(1.7,.62,far)+fi*vec2(4.1,2.7)+vec2(-T*.010*(1.-.45*far),T*.0015);q+=(vec2(vn(q*.8+T*.005),vn(q*.8+7.))-.5)*1.3;n=puffs(q);",
+    "  h=(uv.y*(PL.y+PL.w+.03)-.03)/.67;d=n-mix(.66,.30,smoothstep(.30,.86,h));F.r=smoothstep(0.,.30,d);}",
+    " F.g=clamp(.95-d*2.3+(n-puffs(q+vec2(.05-rd.x*.5,-.22)))*1.5,0.,1.5)/1.5;",
+    " float x=(p.x-k.x)/k.w,y=(p.y-k.y)/k.w+.62;q=vec2(x*.75-T*.02,y*2.1)+fi*5.1;q+=(vec2(vn(q*1.2),vn(q*1.2+5.))-.5)*.9;n=puffs(q);d=n*1.25-.28-(x*x*.13+y*y*1.25);",
+    " F.b=smoothstep(0.,.42,d);F.a=clamp(.80-d*1.2+(n-puffs(q+vec2(.05,-.25)))*1.6,0.,1.4)/1.4;}",
+    "#elif defined(TAA)",
+    "uniform vec4 PC; uniform vec4 PV;",
+    "vec4 cub(vec2 uv){vec2 p=uv*R,c=floor(p-.5)+.5,f=p-c;vec2 w0=f*(-.5+f*(1.-.5*f)),w1=1.+f*f*(-2.5+1.5*f),w2=f*(.5+f*(2.-1.5*f)),w3=f*f*(-.5+.5*f),w12=w1+w2,a=(c-1.)/R,d=(c+2.)/R,b=(c+w2/w12)/R;",
+    " vec4 s=textureLod(Q0,vec2(b.x,a.y),0.)*w12.x*w0.y+textureLod(Q0,vec2(a.x,b.y),0.)*w0.x*w12.y+textureLod(Q0,b,0.)*w12.x*w12.y+textureLod(Q0,vec2(d.x,b.y),0.)*w3.x*w12.y+textureLod(Q0,vec2(b.x,d.y),0.)*w12.x*w3.y;",
+    " return s/(w12.x*w0.y+w0.x*w12.y+w12.x*w12.y+w3.x*w12.y+w12.x*w3.y);}",
+    "void main(){",
+    " vec2 lp=gl_FragCoord.xy/R*PV.zw;ivec2 m=ivec2(PV.zw)-1,b=ivec2(floor(lp-J));vec4 cur=texelFetch(P0,clamp(b,ivec2(0),m),0),lo=cur,hi=cur;",
+    " for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec4 s=texelFetch(P0,clamp(b+ivec2(x,y),ivec2(0),m),0);lo=min(lo,s);hi=max(hi,s);}",
+    " vec2 d=(vec2(b)+.5+J-lp)*R/PV.zw,q=(gl_FragCoord.xy-.5*R)/R.y;q.y-=V.y;q=rot(-O)*q;float t=lo.a>.9995?1e4:lo.a*lo.a*470.;",
+    " vec3 w=vec3(C.x,V.x,C.y)+normalize(vec3(q,1.25))*t-PC.xyz;vec2 u=rot(PC.w)*(w.xy/w.z*1.25);u.y+=PV.x;u=u*R.y/R+.5;",
+    " vec4 soft=textureLod(P0,(lp-J)/PV.zw,0.);if(PV.y<.5||w.z<.05||u.x<0.||u.y<0.||u.x>1.||u.y>1.){F=soft;return;}",
+    " F=mix(clamp(cub(u),lo,hi),cur,max(.025,.34*exp(-dot(d,d)*1.1)));}",
+    "#else",
+    "void main(){",
+    " vec2 q=(gl_FragCoord.xy+J-.5*R)/R.y;q.y-=V.y;q=rot(-O)*q;",
+    "#ifdef GEO",
+    " if(PL.z>0.){q=PL.xy+(gl_FragCoord.xy+J)/R.y;if(V.x<0.)q.y=-q.y;}",
+    "#endif",
+    "#ifdef GEO",
+    " vec3 ro=vec3(C.x,V.x,C.y),rd=normalize(vec3(q,1.25));bool dn=ro.y<0.;if(dn){ro.y=-ro.y;rd.y=-rd.y;}",
+    " float t;vec3 z=vec3(0.),c;",
+    "#ifdef TOWN",
+    " c=near(ro,rd,t);",
+    "#else",
+    " c=far(ro,rd,t,z);",
+    "#endif",
+    "",
+    " G0=vec4(sqrt(clamp(c*.25,0.,1.)),t>9e3?1.:sqrt(min(t,460.)/470.));G1=vec4(sqrt(clamp(z*.25,0.,1.)),1.);",
+    "#else",
+    " bool dn;float rk=0.;vec2 ye=1.3*(1.-E.xy)/max(smoothstep(0.,.12,E.xy),1e-3),cov=smoothstep(.87,.95,E.xy);",
+    " if(E.z>0.||E.x>0.&&E.x<1.||E.y>0.&&E.y<1.){dn=q.y<=0.;for(int i=0;i<4;i++){vec2 o=vec2(i==0?.125:i==1?-.375:i==2?.375:-.125,i==0?.375:i==1?.125:i==2?-.125:-.375);bool d;if(rock(q+o/R.y,cov,d))rk+=.25;else dn=d;}}",
+    " else if(rock(q,cov,dn))rk=1.;",
+    " vec3 ro=dn?CR.xyz:CT.xyz,rd=normalize(vec3(q.x,dn?-q.y:q.y,1.25)),c,z=vec3(0.);float t,open;",
+    " {vec2 p=vec2(q.x,dn?-q.y:q.y);vec4 a;",
+    "  if(dn){vec2 uv=(p-PL.xy)/PL.zw;a=mix(textureLod(P0,uv,0.),textureLod(Q0,uv,0.),M.x);vec4 b=mix(textureLod(P1,uv,0.),textureLod(Q1,uv,0.),M.x);z=b.rgb*b.rgb*4.;}",
+    "  else{vec2 uv=(p-PS.xy)/PS.zw;a=mix(textureLod(S0,CT.w>.5?gl_FragCoord.xy/R:uv,0.),textureLod(S1,uv,0.),M.y);}",
+    "  c=a.rgb*a.rgb*4.;t=a.a*a.a*470.;open=smoothstep(.992,.9995,a.a);}",
+    " if(rk>=1.){",
+    " }else if(dn){",
+    "  c+=z*vec3(1.,.46,.40)*A.w;c*=B.w;float gx=rd.x-.10,gl=exp(-gx*gx*3.4);vec3 hp=ro+rd*min(t,460.);LD=0.;",
+    "  float hg=exp(-max(hp.y,0.)/mix(11.,30.,smoothstep(90.,260.,t))),f=(1.-exp(-pow(t*.0062,1.9)))*(.10+.80*hg)+.12*smoothstep(150.,400.,t);",
+    "  vec3 am=heat((.05+.74*gl)*mix(.62,1.,smoothstep(90.,250.,t)))*mix(.95,.30,smoothstep(0.,.17,rd.y))*(.4+.6*B.w)+vec3(1.,.13,.08)*A.w*.13*exp(-pow((rd.x-B.z)*1.5,2.));c=mix(c,am,clamp(f,0.,1.)*.93);",
+    "  if(open>0.)c=mix(c,waste(rd)*mix(1.,B.w,.85),open);",
+    "  {vec2 dv=vec2(gx,rd.y+.05);float an=atan(dv.x,dv.y),ry=tx(vec2(an*.21+T*.0011,.37)).b*.6+tx(vec2(an*.63-T*.0016,.71)).b*.4;",
+    "   c+=B.w*(heat(.55)*smoothstep(.44,.66,ry)*exp(-length(dv)*3.1)*smoothstep(-.02,.06,rd.y)*.19*(1.-exp(-t*.010))+heat(.10+.9*gl)*(exp(-max(rd.y,0.)*8.-max(-rd.y,0.)*17.)*.050+.0025));}",
+    "  if(A.w>.02&&t>212.)c+=bolt(rd,1.25/R.y)*smoothstep(.10,.75,A.w);",
+    "  if(rd.y>-.028){vec3 ab=air(rd);vec2 cu=clamp((vec2(q.x,-q.y)-vec2(PL.x,-.03))/vec2(PL.z,PL.y+PL.w+.03),.004,.996);float bz=exp(-pow((rd.x/rd.z-B.z)*2.6,2.));",
+    "   for(int i=NC-1;i>=0;i--){vec4 k=CK[i];float s=(k.z-7.-ro.z)/rd.z,fi=float(i);if(s>t+9.)continue;float far=clamp((k.z-100.)/230.,0.,1.),wt=smoothstep(-9.,5.,t-s);",
+    "    vec4 m=textureLod(CS,(cu+vec2(i%3,i/3))/3.,0.);float lt=m.g*1.5,py=ro.y+rd.y*s;",
+    "    if(m.r>.004){bool hi=(i&1)==1&&i!=3;vec3 cl=hi?(vec3(.074,.0165,.0125)*(.10+1.30*lt*lt)*mix(.75,1.30,gl)+ab*.05)*B.w+vec3(1.,.09,.05)*A.w*(.04+.45*lt*lt)*bz*.55:(mix(vec3(.013,.0065,.0065),ab*.62,far)*(.40+.60*lt)+heat(lt*lt*lt*(.04+.66*gl)*mix(.55,1.,far)*exp(-max(py,0.)/52.)))*B.w+vec3(1.,.09,.05)*A.w*(.05+.5*lt)*bz*.42;c=mix(c,cl,m.r*wt*(hi?mix(.50,.86,far):mix(.72,.60,far)*mix(1.,smoothstep(-2.,40.,py),mix(.78,.50,far))));}",
+    "    float x=(ro.x+rd.x*s-k.x)/k.w,y=(k.y-.28*k.w-py)/k.w;",
+    "    if(y>0.&&y<3.&&abs(x)<.9){float n=textureLod(K,vec2(x*2.1+fi*.31,y*.10-T*.030),0.).b*.45+textureLod(K,vec2(x*5.3+fi*.17,y*.16-T*.06),0.).r*.55;c=mix(c,ab*.75*B.w+vec3(.03,.010,.008)+vec3(1.,.16,.10)*A.w*.06,smoothstep(.53,.68,n)*smoothstep(.62,.05,abs(x))*smoothstep(0.,.12,y)*exp(-y*1.05)*.62);}",
+    "    if(m.b>.004){lt=m.a*1.4;c=mix(c,(ab*mix(.30,.80,far)*(.35+.75*lt)+heat(lt*lt*lt*.22*gl))*B.w+vec3(1.,.09,.05)*A.w*lt*.16,m.b*wt*.72);}}}",
+    "  float ds=0.,mx=min(t,150.);LD=1.;float jt=hash(gl_FragCoord.xy+fract(T)*37.);",
+    "  for(int i=0;i<6;i++){float s=mx*pow((float(i)+jt)/6.,1.7);vec3 q=ro+rd*s;float h=q.y-.8;float dn=tx(q.xz*.011+vec2(T*.010,T*.004)+q.y*.012).b*.65+tx(q.xz*.034+vec2(T*.021,0.)-q.y*.03).b*.35;ds+=smoothstep(.45,.66,dn)*exp(-max(h,0.)*.24)*mx/6.*(.3+1.4*float(i)/6.)*smoothstep(3.,22.,s);}",
+    "  ds=1.-exp(-ds*(.014+.05*min(A.y,.16)));c=mix(c,air(rd)*.55*B.w+vec3(1.,.16,.10)*A.w*.09,ds*.75);",
+    "  {float u=22.;for(int i=0;i<8;i++,u*=1.36){if(u>t)break;float fi=float(i),cs=u*.052,sd=mod(fi,2.)<.5?1.:-1.;vec2 p=(ro.xy+rd.xy/rd.z*u)/cs;",
+    "    p+=vec2(sd*(.10+.05*mod(fi*1.7,3.)),.34+.13*mod(fi*2.3,3.))*T*(22./u*.75+.25)+fi*vec2(7.3,3.1);",
+    "    p+=vec2(sin(p.y*.55+T*.23+fi)+.5*sin(p.y*1.3-T*.37+fi*2.),.55*sin(p.x*.6-T*.19+fi*1.3))*.62;",
+    "    vec2 id=floor(p),f=p-id-.5;float h=hash(id+fi*37.),h2=hash(id.yx+fi*11.+5.);if(h2>.70)continue;float h3=fract(h*91.7),h4=fract(h2*57.3),ph=h*40.;",
+    "    f-=vec2((h3-.5)*.44+.13*sin(T*(.35+.7*h4)+ph),(h4-.5)*.44+.11*sin(T*(.28+.6*h3)+ph*1.7));",
+    "    float pxl=1./(cs*1.25/u*R.y),rr=max(mix(.007,.066,h*h*h*h),pxl*.75);if(dot(f,f)>rr*rr*3.)continue;",
+    "    float an=ph+T*(h3-.5)*1.6,tm=T*(.5+1.5*h4)+ph,fl=.32+.68*abs(cos(tm));f=rot(an)*f;f.y/=fl;float th=atan(f.y,f.x),ed=rr*(1.+.26*sin(th*2.+ph)+.20*sin(th*3.+ph*2.3)+.13*sin(th*7.+ph*3.1)),",
+    "     a=smoothstep(pxl*.9,-pxl*.9,length(f)-ed)*mix(.92,.40,fi/7.)*(.35+.65*h4);",
+    "    vec3 fc=mix(vec3(.030,.027,.027),vec3(.200,.180,.172),pow(.5+.5*sin(tm*.9+h3*6.),1.5)*(.45+.55*h3))*(.75+.5*f.y/rr);",
+    "    fc=(fc+air(rd)*.22*(1.-fl*.5))*(.35+.65*B.w)+vec3(1.,.15,.09)*A.w*.30;if(h3>.93)fc+=vec3(1.,.27,.06)*(.35+.3*sin(T*2.3+ph))*smoothstep(.35,1.,length(f)/ed);",
+    "    c=mix(c,fc,a);}}",
+    " }else{",
+    "  float tg=rd.y<-1e-3?ro.y/-rd.y:1e5,du=1.-N*(1.-A.z),md=max(dot(rd,MO),0.);vec3 w=ro+rd*tg;",
+    "  if(tg<230.&&abs(w.x)<6.5&&abs(t-tg)<.12+sqrt(tg*470.)*.0045+tg*tg/(R.y*ro.y)*1.9){float l=max(0.,log2(tg/R.y*820.));LD=max(l+log2(.047/.31),0.);float wa=tx(w.xz*.047).b*.8+tx(w.xz*.013).b*.35;LD=l;vec4 k=tx(w.xz*.31);float pud=smoothstep(.505,.545,wa-.05*k.r),damp=smoothstep(.40,.52,wa)*(1.-pud)*.42;",
+    "   if(pud+damp>.01){float ro_=mix(.16,.022,pud),fr=pow(1.-abs(rd.y),4.);vec3 m=normalize(vec3(rd.x+(k.r-.5)*ro_,max(-rd.y,.01)+(k.g-.5)*ro_*.45,rd.z)),s=vec3(0.);if(E.w<1.)s=night(m)*vec3(.94,1.10,1.14);if(E.w>0.)s=mix(s,waste(m)*.80,E.w*pud);",
+    "    vec4 h=mirror(w,m,ro);s=mix(s,h.rgb*exp(-tg*(.004+.03*A.y)),h.a*(1.-.45*E.w*pud));",
+    "    c=mix(c,s,pud*(.34+.60*fr)+damp*fr*.55);float zf=(w.z+7.5*m.z/max(m.y,.012)-6.)/17.,zi=floor(zf+.5);",
+    "    for(int i=-2;i<3;i++){float k=zi+float(i);vec3 lp=lamppos(k),v=lp-w;float ld=length(v);v/=ld;float a=max(dot(m,v),0.);c+=vec3(1.,.60,.26)*powr(lp.z)*smoothstep(2.4,1.2,abs(k-zf))*exp(-ld*(.006+.03*A.y))*(1.-.75*E.w)*(pud*(pow(a,1100.)*1.5+pow(a,130.)*.085)+damp*pow(a,160.)*.16);}}}",
+    "  if(open>0.)c=mix(c,night(rd),open);",
+    "  LD=1.;float fn=tx(vec2(rd.x*.7+T*.01,rd.y*1.4+.1)).b;vec3 fg=mix(vec3(.0092,.0215,.0305),mix(vec3(.105,.046,.018),vec3(.026,.036,.040),smoothstep(-.02,.24,rd.y)),du)*(.70+.6*fn)+mix(vec3(.030,.056,.070),vec3(.085,.040,.018),du)*pow(md,12.)*.55+vec3(.056,.026,.008)*A.x*exp(-max(rd.y,0.)*11.)*(1.-du);",
+    "  float f=1.-exp(-t*(.0050+.040*A.y));c=mix(c,fg,clamp(f*(1.-smoothstep(0.,.42,rd.y)*(.86-.5*A.y)),0.,1.));",
+    "  {float ms=0.,mx=min(t,120.);vec3 mw=vec3(0.);for(int i=0;i<6;i++){float s=mx*pow((float(i)+.5)/6.,1.6);vec3 p=ro+rd*s;if(p.y>4.5)continue;float d=tx(p.xz*.016+vec2(T*.0045,T*.0016)).b*.62+tx(p.xz*.047+vec2(-T*.004,T*.006)+p.y*.04).b*.38;d=smoothstep(.43,.68,d)*exp(-max(p.y,0.)*.95)*smoothstep(3.,15.,s)*mx*.2*(.25+1.5*float(i)*.2);",
+    "    float zi=floor((p.z-6.)/17.+.5);vec3 v=lamppos(zi)-p;ms+=d;mw+=d*(fg*1.35+vec3(1.,.56,.22)*powr(lamppos(zi).z)*2.4/(6.+dot(v,v)));}",
+    "   float o=1.-exp(-ms*(.050+.10*A.y));if(ms>1e-4)c=mix(c,mw/ms,o*.80);}",
+    "  float z0=floor((ro.z-6.)/17.);for(int i=0;i<9;i++){vec3 lp=lamppos(z0+float(i))-vec3(0.,.02,0.);vec3 v=lp-ro;float s=dot(v,rd);if(s<0.||powr(lp.z)<.5)continue;float d=length(v-rd*s);if(d>9.)continue;float vis=smoothstep(-.6,.2,t-s),at=exp(-s*(.0075+.03*A.y));",
+    "   c+=vec3(1.,.60,.25)*at*(vis*(.034/(d*d+.010))*min(1.,s*.1)+.030*(1.+3.*A.y)/(1.+d*d*.8));",
+    "   if(d<6.){float hw=sqrt(max(42.-d*d,0.)),a=max(s-hw,.2),b=min(s+hw,t),sm=0.;if(b>a){for(int k=0;k<7;k++){vec3 p=ro+rd*mix(a,b,(float(k)+.5)/7.)-lp;float r=length(p)+.02,cs=-p.y/r;sm+=smoothstep(.50,.93,cs)*exp(-r*.16)/(.8+r*r*.42);}c+=vec3(1.,.58,.23)*at*sm*(b-a)/7.*(.050+.09*A.y)*(.75+.5*fn);}}}",
+    "  {vec2 bu=CT.w>.5?gl_FragCoord.xy/R:(vec2(q.x,q.y)-PS.xy)/PS.zw;vec3 b=vec3(0.);for(int i=0;i<3;i++){float l=3.+float(i);vec2 o=exp2(l)*.62/vec2(textureSize(BL,0));for(int k=0;k<4;k++){vec3 s=textureLod(BL,bu+o*(vec2(k&1,k>>1)*2.-1.),l).rgb;b+=max(s*s*4.-.030,0.)*(i==0?.42:i==1?.33:.25);}}c+=b*.25*vec3(1.,.62,.34)*.62;}",
+    "  {float Y=dot(c,vec3(.30,.56,.14)),k=smoothstep(.010,.20,Y);c*=mix(mix(vec3(.66,1.02,1.22),vec3(.78,1.,1.10),du),vec3(1.10,1.,.84),k);c=mix(vec3(dot(c,vec3(.30,.56,.14))),c,mix(1.02,1.16,k));c*=mix(.62,1.42,smoothstep(.0015,.10,Y));c+=vec3(.0002,.0012,.0019)*exp(-Y*60.)*(1.-du);}",
+    " }",
+    " if(dn&&rk<1.){float Y=dot(c,vec3(.44,.44,.12)),k=smoothstep(.004,.12,Y);c=mix(vec3(1.75,.62,.46)*Y,c,mix(.74,1.,k));c.g+=c.r*.17*smoothstep(.10,.55,Y);c.b+=c.r*.030*smoothstep(.16,.6,Y);",
+    "  c=c*mix(.34,1.62,smoothstep(.0015,.105,Y))+vec3(.0001,.0006,.0010)*exp(-Y*90.);}",
+    " if(rk>0.){",
+    "  bool low=q.y>0.;float lo=E.y<1.?ye.y:0.,hi=E.x<1.?ye.x:0.,cr=E.z*1.1,fz=min((low?CR.y:CT.y)*1.25/max(abs(q.y),1e-3),mix(400.,60.,max(low?cov.x:cov.y,0.)));bool up=low&&hi>0.||lo<=0.;",
+    "  float a=up?hi*(1.-cov.x)-cr:-max(lo*1.43,cr),b0=up?max(hi*1.43,cr):-lo*(1.-cov.y)+cr,face=clamp((q.y-a)/max(b0-a,1e-4),0.,1.);",
+    "  LD=.4;vec4 k=tx(q*1.9),k2=tx(q*vec2(.7,1.1)+.3);float lay=.5+.5*sin(face*17.+k2.b*16.);",
+    "  vec3 lr=mix(vec3(1.15,.23,.10),vec3(1.05,.13,.06),N)*(.75+1.6*A.w)*B.w,ls=mix(vec3(.50,.33,.24),vec3(.20,.25,.32),N)*(.55+.45*A.x);float w=face;",
+    "  vec3 b=vec3(.125,.105,.10)*(.10+2.1*k.r*k.r)*(.35+.8*lay)*(lr*(pow(1.-w,4.)*2.2+.10)+ls*(pow(w,4.)*1.8+.08));b*=mix(1.,.5,smoothstep(20.,200.,fz));c=mix(c,b,rk);",
+    " }",
+    " vec2 v=(gl_FragCoord.xy-.5*R)/R.y;c*=1.-.5*smoothstep(.32,1.05,length(v*vec2(.9,1.1)));",
+    " c=max(c*1.45-.0045,0.);{float hi=max(c.r,max(c.g,c.b)),to=hi*(1.+hi*.22)/(1.+hi);vec3 a=c*(1.+c*.22)/(1.+c);c=dn?mix(a,c*to/max(hi,1e-5),.72*(1.-rk)):a;}c=pow(clamp(c,0.,1.),vec3(.4545));c=mix(c,c*c*(3.-2.*c),.6);",
+    " c*=L;c+=(hash(gl_FragCoord.xy+fract(T)*61.)-.5)*.020;F=vec4(c,1.);",
+    "#endif",
+    "}",
+    "#endif"
+  ].join("\n");
+  // Undertow's stage. Each world is drawn once, upright, slowly and at full sharpness, into a picture that keeps depth
+  // and a second light (the flash) and reaches past the edges of the window. Rolling the world only turns that
+  // picture, so scrolling costs next to nothing and stays as sharp as standing still. Smoke, dust, haze and lightning
+  // are laid over it on every frame. Only the drive down the street in the opening draws its houses live.
+  var undScene = (function () {
+    var cv = document.createElement("canvas"), gl = null, ok = false, calm = false, night = true, dirty = true, slow = .7, perPx = 0, perTown = 0, perPic = 0, trim = 1, acc = [], prev = null, beat = 0, spent = 0, seen = 0, driving = false, owed = false, busy = false, idle = 0;
+    var geo, way, pic, tile, film, red = null, street = null, taa = null, sky = null, air = null, airAt = -9, FULL = [0, 0, 0, 0];
+    cv.className = "cine-gl und-gl"; cv.setAttribute("aria-hidden", "true"); document.body.insertBefore(cv, document.body.firstChild);
+    function program(src, names) {
+      var pr = gl.createProgram(), sh = [[gl.VERTEX_SHADER, "#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"], [gl.FRAGMENT_SHADER, src]].map(function (q) { var o = gl.createShader(q[0]); gl.shaderSource(o, q[1]); gl.compileShader(o); gl.attachShader(pr, o); return o; });
+      gl.bindAttribLocation(pr, 0, "p"); gl.linkProgram(pr);
+      return function () {
+        var u = {}; if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { sh.forEach(function (o) { console.warn("undertow shader: " + gl.getShaderInfoLog(o)); }); return null; }
+        names.forEach(function (n) { u[n] = gl.getUniformLocation(pr, n); }); return { p: pr, u: u };
+      };
+    }
+    function tex(w, h, fmt, levels) { var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, levels || 1, fmt, w, h); return t; }
+    function set(min, wrap) { [[gl.TEXTURE_MIN_FILTER, min], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, wrap], [gl.TEXTURE_WRAP_T, wrap]].forEach(function (q) { gl.texParameteri(gl.TEXTURE_2D, q[0], q[1]); }); }
+    function build() {
+      gl = cv.getContext("webgl2", { alpha: false, antialias: false, powerPreference: "high-performance" }); if (!gl) return false;
+      var N = ["R", "C", "N", "J", "V", "L", "T", "O", "A", "B", "PL", "K", "S0", "S1", "PS", "E", "CR", "CT", "PC", "PV", "P0", "P1", "Q0", "Q1", "M", "CS", "BL"], bake = program(UND_ROCK, ["R"]);
+      geo = program("#version 300 es\n#define GEO\n" + UND_FS, N); way = program("#version 300 es\n#define GEO\n#define TOWN\n" + UND_FS, N); pic = program("#version 300 es\n" + UND_FS, N);       sky = program("#version 300 es\n#define CLOUD\n" + UND_FS, N); var wide = gl.getExtension("EXT_color_buffer_float");
+      if (wide) taa = program("#version 300 es\n#define TAA\n" + UND_FS, N);
+      bake = bake(); pic = pic(); sky = sky(); geo = geo(); way = way(); if (taa) taa = taa(); if (!geo || !way || !pic || !bake || !sky) return false;
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      // the stone itself: one seamless tile, drawn once on the GPU
+      var fb = gl.createFramebuffer(); tile = tex(1024, 1024, gl.getExtension("EXT_color_buffer_float") ? gl.RGBA16F : gl.RGBA8, 11);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tile, 0); gl.viewport(0, 0, 1024, 1024); gl.useProgram(bake.p); gl.uniform2f(bake.u.R, 1024, 1024); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.generateMipmap(gl.TEXTURE_2D); set(gl.LINEAR_MIPMAP_LINEAR, gl.REPEAT); return gl.getError() === 0;
+    }
+    function drop(o) { if (o) { o.t.forEach(function (t) { gl.deleteTexture(t); }); gl.deleteFramebuffer(o.f); } return null; }
+    function target(old, w, h, one, fmt, mip) {
+      if (old && old.w === w && old.h === h) return old;
+      drop(old);
+      var o = { w: w, h: h, t: [], f: gl.createFramebuffer() }; gl.bindFramebuffer(gl.FRAMEBUFFER, o.f);
+      (one ? [0] : [0, 1]).forEach(function (i) { var t = tex(w, h, fmt || gl.RGBA8, mip ? 7 : 1); set(mip ? gl.LINEAR_MIPMAP_NEAREST : gl.LINEAR, gl.CLAMP_TO_EDGE); o.t.push(t); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0 + i, gl.TEXTURE_2D, t, 0); });
+      gl.drawBuffers(one ? [gl.COLOR_ATTACHMENT0] : [gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1]); return o;
+    }
+    // a world's picture: a coarse one that is there at once, and the sharp one that takes its place
+    function plate(old, name) {
+      var p = old || { name: name, lo: null, hi: null }, v = undView.plate(name !== "street"), q = v.rect, H = window.innerHeight, k = cv.height / H;
+      k = Math.min(k, Math.sqrt(12.2e6 / (q[2] * q[3])) / H, Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), 8192) / Math.max(q[2], q[3]) / H);
+      p.rect = q; p.cam = v.cam; p.film = v.film; p.k = k * H; p.kl = Math.min(p.k, Math.sqrt(26 / (perPx || 1e-5) / (q[2] * q[3])));
+      p.lo = target(p.lo, Math.max(2, Math.ceil(q[2] * p.kl)), Math.max(2, Math.ceil(q[3] * p.kl)), name === "street", 0, name === "street"); p.kl = p.lo.h / q[3];
+      p.hi = target(p.hi, Math.max(2, Math.ceil(q[2] * p.k)), Math.max(2, Math.ceil(q[3] * p.k)), name === "street"); p.k = p.hi.h / q[3];
+      p.rough = false; p.pass = p.y = p.mix = 0; return p;
+    }
+    function fit() {
+      var w = window.innerWidth, h = window.innerHeight, d = Math.min(2, window.devicePixelRatio || 1);
+      d = Math.min(d, Math.sqrt(8.3e6 / (w * h)), Math.max(1, Math.sqrt(10 / ((perPic || 1e-6) * w * h)))); d = Math.max(Math.min(1, d), d * trim);
+      cv.width = Math.max(2, Math.round(w * d)); cv.height = Math.max(2, Math.round(h * d)); film = target(film, Math.max(2, Math.round(w * slow)), Math.max(2, Math.round(h * slow)), false, 0, true);
+      undView.measure(); if (perPx) { red = plate(red, "red"); street = plate(street, "street"); }
+    }
+    function put(pr, c, w, h, jx, jy, q) {
+      var u = pr.u; gl.useProgram(pr.p); gl.uniform2f(u.R, w, h); gl.uniform2f(u.C, c.x, c.z); gl.uniform2f(u.V, c.y, c.s); gl.uniform2f(u.J, jx, jy); gl.uniform1f(u.L, c.l); gl.uniform1f(u.N, night ? 1 : 0); gl.uniform1f(u.T, c.t % 3600); gl.uniform1f(u.O, c.o);
+      gl.uniform4f(u.A, c.a[0], c.a[1], c.a[2], c.a[3]); gl.uniform4f(u.B, c.b[0], c.b[1], c.b[2], c.b[3]); gl.uniform4fv(u.PL, q || FULL); gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, tile); gl.uniform1i(u.K, 4);
+    }
+    function stones(to, c, jx, jy, y, rows, q, k) {
+      // a bound target must not also be read from
+      for (var i = 0; i < 8; i++) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, null); }
+      gl.bindFramebuffer(gl.FRAMEBUFFER, to.f); gl.viewport(0, 0, to.w, to.h); put(c.y > 0 ? way : geo, c, to.w, k || to.h, jx, jy, q);
+      if (rows) { gl.enable(gl.SCISSOR_TEST); gl.scissor(0, y, to.w, rows); } gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.SCISSOR_TEST);
+    }
+    function glow(o) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, o.t[0]); gl.generateMipmap(gl.TEXTURE_2D); }
+    // one frame of the drive: drawn small, each time a fraction of a pixel aside, and laid into the frames before it
+    function halton(i, b) { var f = 1, o = 0; while (i) { f /= b; o += f * (i % b); i = Math.floor(i / b); } return o - .5; }
+    function drive(c) {
+      beat = beat % 32 + 1; var jx = taa ? halton(beat, 2) : 0, jy = taa ? halton(beat, 3) : 0; stones(film, c, jx, jy); if (!taa) return;
+      [0, 1].forEach(function (i) { acc[i] = target(acc[i], cv.width, cv.height, true, gl.RGBA16F); });
+      glow(film); var to = acc[1], u = taa.u, a = prev || c; gl.bindFramebuffer(gl.FRAMEBUFFER, to.f); gl.viewport(0, 0, to.w, to.h); put(taa, c, to.w, to.h, jx, jy);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, film.t[0]); gl.uniform1i(u.P0, 0); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, acc[0].t[0]); gl.uniform1i(u.Q0, 1);
+      gl.uniform4f(u.PC, a.x, a.y, a.z, a.o); gl.uniform4f(u.PV, a.s, prev ? 1 : 0, film.w, film.h); gl.drawArrays(gl.TRIANGLES, 0, 3); acc.reverse(); prev = { x: c.x, y: c.y, z: c.z, o: c.o, s: c.s };
+    }
+    // a GPU that cannot turn the picture in time gets fewer pixels, never fewer than the page itself has
+    function pace(now, moving) {
+      if (!moving || !seen || now - seen > .2) { seen = moving ? now : 0; spent = beat = 0; return; }
+      spent += now - seen; seen = now; if (++beat < 30) return;
+      if (spent / beat > .024 && trim > .5 && cv.width > window.innerWidth) { trim *= .82; var w = cv.width, f = Math.max(window.innerWidth / w, .82); cv.width = Math.round(w * f); cv.height = Math.round(cv.height * f); dirty = true; } spent = beat = 0;
+    }
+    function clouds(c, r) {
+      var q = r.rect, k = 440, u = sky.u, w = Math.min(1360, Math.ceil(q[2] * k)), h = Math.min(1360, Math.ceil((q[1] + q[3] + .03) * k)), old = air, n = 1;
+      air = target(air, w * 3, h * 3, true); if (air !== old || airAt < 0) { n = 9; airAt = 0; } else if (busy && ++idle % 3) return;
+      gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D, null); gl.bindFramebuffer(gl.FRAMEBUFFER, air.f);
+      while (n--) {
+        var i = airAt++ % 9, x = i % 3 * w, y = Math.floor(i / 3) * h; put(sky, c, w, h, x, y, q); gl.viewport(x, y, w, h);
+        gl.uniform4f(u.E, i, 0, 0, 0); gl.uniform4f(u.CR, 0, -r.cam.y, r.cam.z, 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+    }
+    // both worlds as this moment shows them; in the opening the street comes from the live drawing
+    function picture(c, live) {
+      clouds(c, red); var u = pic.u, r = red, s = street, w = live ? c.road : s.cam;
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); put(pic, c, cv.width, cv.height, 0, 0, r.rect);
+      [["P0", r.lo.t[0]], ["P1", r.lo.t[1]], ["Q0", (r.pass ? r.hi : r.lo).t[0]], ["Q1", (r.pass ? r.hi : r.lo).t[1]], ["K", tile], ["S0", (live ? acc[0] || film : s.lo).t[0]], ["S1", (s.pass ? s.hi : s.lo).t[0]], ["CS", air.t[0]], ["BL", (live ? film : s.lo).t[0]]].forEach(function (q, i) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, q[1]); gl.uniform1i(u[q[0]], i); });
+      gl.uniform2f(u.M, r.mix, s.mix); gl.uniform4fv(u.PS, s.rect); gl.uniform4f(u.E, c.er, c.es, c.crust, c.wet || 0); gl.uniform4f(u.CR, 0, -r.cam.y, r.cam.z, 0); gl.uniform4f(u.CT, w.x, w.y, w.z, live ? 1 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    var JIT = [[-.125, -.375], [.375, -.125], [-.375, .125], [.125, .375]];
+    function passes() { return calm ? 1 : 4; }
+    // a few rows of whichever picture is needed most: first one sharp pass of each world, then the passes that soften edges
+    function refine(ms, v) {
+      var a = v && v.under === false ? street : red, b = a === red ? street : red, n = passes(), p = a.pass < 1 ? a : b.pass < 1 && !calm ? b : a.pass < n ? a : b.pass < n && !calm ? b : null; if (!p) return;
+      var to = p.hi, rows = Math.max(6, Math.min(to.h, Math.floor(ms / (perPx * to.w)))), j = JIT[p.pass];
+      if (p.pass) { gl.enable(gl.BLEND); gl.blendColor(0, 0, 0, 1 / (p.pass + 1)); gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA); }
+      stones(to, p.cam, j[0], j[1], p.y, rows, p.rect, p.k); gl.disable(gl.BLEND); p.y += rows;
+      if (p.y >= to.h) { p.y = 0; p.pass++; }
+    }
+    function clock(fn) { var px = new Uint8Array(4), t0; function go() { fn(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); } go(); var best = 1e3; for (var i = 0; i < 8; i++) { t0 = performance.now(); go(); best = Math.min(best, performance.now() - t0); } return Math.max(.2, best); }
+    cv.addEventListener("webglcontextlost", function () { ok = false; cv.style.visibility = "hidden"; });
+    return {
+      canvas: cv, ready: function () { return ok; }, driving: function () { return driving; },
+      // with motion switched off, frames are only drawn until the sharp pictures are done
+      busy: function () { return ok && (calm ? [undView.under ? red : street] : [red, street]).some(function (p) { return p && (p.pass < passes() || p.mix < 1); }); }, calm: function () { return calm; },
+      start: function (dark) {
+        night = dark;
+        if (!gl) {
+          ok = build();
+          if (ok) {
+            fit(); var c = { x: 0, y: -2.5, z: -4, s: -.16, o: Math.PI, l: 1, t: 0, a: [1, .06, 0, 0], b: [8.3, 0, .2, 1], er: .5, es: 1, crust: 0 }, d = { x: 0, y: 1.7, z: -20, s: -.1, o: 0, l: 1, t: 0, a: [1, .06, 0, 0], b: c.b };
+            var one = target(null, 8, 8, true); [0, 1].forEach(function (i) { if (i) { gl.enable(gl.BLEND); gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA); } stones(one, d, 0, 0, 0, 1); stones(film, c, 0, 0, 0, 1); gl.disable(gl.BLEND); }); drop(one);
+            perPx = clock(function () { stones(film, c, 0, 0); gl.readBuffer(gl.COLOR_ATTACHMENT0); }) / (film.w * film.h); perTown = clock(function () { stones(film, d, 0, 0); gl.readBuffer(gl.COLOR_ATTACHMENT0); }) / (film.w * film.h);
+            red = street = { lo: film, hi: film, pass: 0, mix: 0, rect: [-.9, -.7, 1.8, 1.4], cam: c }; perPic = clock(function () { picture(c); }) / (cv.width * cv.height); red = street = null;
+            // the opening runs at thirty frames a second, like film; a GPU that cannot manage a third of the screen gets a still picture
+            var all = perTown * window.innerWidth * window.innerHeight; slow = Math.max(.42, Math.min(2, Math.sqrt(13 / all))); if (all * .16 > 55) calm = true;
+          } else cv.style.visibility = "hidden";
+        }
+        if (ok) { fit(); dirty = true; }
+      },
+      free: function () { if (!gl) return; [red, street].forEach(function (p) { if (p) { drop(p.lo); drop(p.hi); } }); red = street = null; acc.forEach(drop); acc = []; air = drop(air); airAt = -9; },
+      update: function (off, now, v) {
+        if (!ok || !v || !red) return;
+        // in the opening the road is driven live; once the car stands still its kept picture takes over, and the turn is all sharp
+        if (street.film !== v.filming) street = plate(street, "street");
+        var live = v.filming && !(v.parked && street.pass && street.mix >= 1), a = v.under ? red : street, b = v.under ? street : red;
+        if (calm) b = a;
+        driving = live; busy = v.travel;
+        [a, b].some(function (p) { if (p.rough || (live && p === street)) return false; stones(p.lo, p.cam, 0, 0, 0, 0, p.rect, p.kl); if (p === street) glow(p.lo); return p.rough = dirty = true; });
+        if (red.pass && red.mix < 1) { red.mix = Math.min(1, red.mix + .09); dirty = true; }
+        if (street.pass && street.mix < 1 && (!live || v.parked)) { street.mix = Math.min(1, street.mix + .09); dirty = true; }
+        if (live) { if (v.travel) { drive(v.road); picture(v, true); dirty = false; owed = true; } else if (owed) { owed = false; refine(7, null); } return; }
+        if (acc.length) { acc.forEach(drop); acc = []; prev = null; }
+        pace(now, v.travel);
+        refine(v.filming ? 1.5 : v.travel ? 3 : calm ? 40 : a.pass ? 7 : 13, v);
+        if (v.moved || dirty) { picture(v); dirty = false; }
+      }
+    };
+  })();
+
+  // Undertow's camera. It rests on a slab of black rock in a sea that turned to stone, facing three outcrops.
+  // Scrolling rolls the world over: its ground breaks away as it turns, and underneath, right side up in the end, is
+  // the street the opening came from. Now and then the light sinks and lightning comes.
+  var undView = (function () {
+    var W = 1, H = 1, base = 0, baseW = 0, p = -1, last = 0, held = false, still = false, canvas = null, lastPan = 0, told = -1, PI = Math.PI;
+    var v = { moved: false, travel: false, live: true, x: 0, z: -4, y: -2.5, s: -.16, l: 1, o: PI, t: 0, a: [1, .06, 0, 0], b: [8.3, 0, .2, 1], w: 0, filming: false, parked: false, er: 0, es: 1, crust: 0, wet: 1, under: true, deep: 0, red: 1, act: -1 };
+    var REST = { z: -4, y: -2.5, s: -.16 }, stage = $("stage"), podium = $("podium"), shot = null, storm = null, due = 6;
+    function cl(k) { return Math.max(0, Math.min(1, k)); }
+    function ease(a, b, k) { k = cl((k - a) / (b - a)); return k * k * (3 - 2 * k); }
+    // like ease(), but it also starts and stops without a jolt
+    function glide(a, b, k) { k = cl((k - a) / (b - a)); return k * k * k * (k * (k * 6 - 15) + 10); }
+    function tall() { return W / H < .8; }
+    function dive() { return still ? 0 : base * .95; }
+    function hero() {
+      if (!undSkin()) return;
+      var top = stage.getBoundingClientRect().top + window.scrollY, end = dive() + base * (W < 641 ? .84 : still ? .87 : .78);
+      held = true; stage.style.height = Math.max(0, Math.round(end - top)) + "px";
+      document.documentElement.style.setProperty("--hero", Math.round(end) + "px");
+    }
+    v.seatX = function () { return tall() ? 3.7 : 8.3; };
+    // a point of the scene in page pixels, after the roll; heights are negative on the far side
+    v.at = function (x, y, z) {
+      var k = 1.25 / Math.max(.5, z - v.z), a = (x - v.x) * k, b = (y - v.y) * k, c = Math.cos(v.o), s = Math.sin(v.o);
+      return { x: W / 2 + (a * c + b * s) * H, y: H / 2 - (b * c - a * s + v.s) * H, k: k * H };
+    };
+    // The way home: p runs from the far side (0) to the street (1). The camera only turns. While it does, the ground of
+    // the far side breaks away (er), at a quarter turn only a crust is left between the two skies, and then the street
+    // closes over the other half (es).
+    // the first half of it happens below the edge of the window, so it goes by quickly; what is seen moves evenly
+    function open(k) { k = cl(k); return .5 * ease(0, .16, k) + .5 * (.55 * k + .45 * k * k * (3 - 2 * k)); }
+    function turn(p, a, b, c, d) { var q = { er: open((p - a) / (b - a)), es: open((d - p) / (d - c)) }; q.crust = .013 * ease(.95, .99, Math.min(q.er, q.es)); q.wet = 1 - ease(d - .16, 1, p); return q; }
+    function way1(p) {
+      var q = turn(p, .04, .5, .5, .96);
+      q.under = p < .5; q.o = PI * (1 - glide(.05, .95, p)); q.s = REST.s * (1 - glide(.02, .5, p)) - .07 * glide(.5, 1, p); q.w = glide(.3, .5, p) * (1 - glide(.5, .7, p)); return q;
+    }
+    // the same turn in the opening, the other way round
+    function fall(t) {
+      var q = turn(-t, -TURN - 3, -TURN, -TURN, 2.7 - TURN);
+      q.under = t >= TURN; q.o = PI * glide(TURN - 2.4, TURN + 2.4, t); q.s = -.12 + .12 * glide(4, 8.8, t) + REST.s * glide(TURN - .6, TURN + 3.6, t); q.w = 0; q.wet = ease(5.4, 7.7, t); return q;
+    }
+    var TURN = 10.2, STOP = 8.4, ROAD = -13;
+    function take(q) { for (var k in q) v[k] = q[k]; }
+    // where the camera stands in each world, and how much of that world any moment of the turn can show
+    v.measure = function () { W = window.innerWidth; H = window.innerHeight; REST.z = tall() ? -9 : -4; v.b[0] = v.seatX(); };
+    // where the camera stands in each world, and how much of that world any moment of the turn can show
+    v.plate = function (red) {
+      var x0 = 9, y0 = 9, x1 = -9, y1 = -9, poses = [], i, drive = !red && !!v.filming;
+      if (still || undScene.calm()) poses.push(way1(red ? 0 : 1)); else { for (i = 0; i <= 200; i++) poses.push(way1(i / 200)); for (i = 0; i <= 170; i++) poses.push(fall(STOP - .8 + i * .05)); }
+      poses.forEach(function (q) {
+        var own = red ? q.er : q.es, other = red ? q.es : q.er; if (own >= 1 && other <= 0) return;
+        [-.5, .5].forEach(function (a) { [-.5, .5].forEach(function (b) { var X = a * W / H, Y = b - q.s, c = Math.cos(q.o), s = Math.sin(q.o), x = X * c - Y * s, y = (X * s + Y * c) * (red ? -1 : 1); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, Math.max(y, -2.4 * (1 - own))); y1 = Math.max(y1, other > 0 ? y : Math.min(y, .02)); }); });
+      });
+      return { rect: [x0 - .004, y0 - .004, x1 - x0 + .008, y1 - y0 + .008], film: drive, cam: { x: 0, y: red ? REST.y : drive ? 1.3 : 2.1, z: red ? REST.z : drive ? ROAD : REST.z + 3, s: 0, l: 1, o: red ? PI : 0, t: 0, a: [drive ? 0 : 1, .06, 0, 0], b: [v.b[0], 0, .2, 1] } };
+    };
+    v.fit = function (w, h) {
+      if (w !== baseW || Math.abs(h - base) > 140) { base = h; baseW = w; }
+      W = w; H = h; v.b[0] = v.seatX(); REST.z = tall() ? -9 : -4; hero(); v.stale = true;
+    };
+    function place(pan) {
+      for (var i = 0; i < podium.children.length; i++) {
+        var s = podium.children[i], n = s.dataset.pos, a = v.at(n === "1" ? 0 : n === "2" ? v.seatX() : -v.seatX(), n === "1" ? -1.6 : -.98, 24.6);
+        var k = Math.max(.6, Math.min(1.04, a.k / (tall() ? 46 : 38) * (n === "1" ? 1 : .9) * Math.min(1, H / 860))), o = 1 - ease(.08, .32, p);
+        if (shot) o = ease(14.75, 15.5, shot.t);
+        s.style.transform = "translate(" + a.x.toFixed(2) + "px," + (a.y - pan).toFixed(2) + "px) rotate(" + (v.o - PI).toFixed(4) + "rad) translate(-50%,-100%) scale(" + k.toFixed(4) + ")";
+        s.style.opacity = o.toFixed(3); s.style.visibility = o < .04 ? "hidden" : ""; s.style.setProperty("--hit", o < .5 ? "none" : "auto");
+        s.classList.add("placed");
+      }
+    }
+    v.intro = function (sec, done) { shot = { t: 0, sec: sec, at: 0, done: done, hits: 0 }; storm = null; v.b[2] = .2; v.act = 0; };
+    v.skip = function () { if (shot && shot.t < 14.2) { shot.t = 14.2; shot.cut = true; } };
+    v.clock = function () { return shot ? shot.t : -1; };
+    function endShot() { var f = shot && shot.done; shot = null; v.act = -1; v.stale = true; due = v.t + 5; if (f) f(); }
+    // one stroke: two quick beats and a slow fade
+    function stroke(q) { return q < 0 ? 0 : q < .05 ? 1 : q < .11 ? .15 : q < .17 ? .85 : q < .23 ? .3 : .95 * Math.exp(-(q - .23) * 3.4); }
+    var HITS = [[10.1, -.12, .45], [12.45, .3, .65], [14.95, .05, 1]];
+    // Five short chapters on the bars of the score (2.5 s each): dusk, blackout, fog, the drop, and two bars under
+    function film(t) {
+      var on = 1 - ease(2.55, 3.7, t), f = 0;
+      v.act = t < 2.5 ? 0 : t < 5 ? 1 : t < 7.5 ? 2 : t < 10 ? 3 : t < 13.6 ? 4 : -1;
+      // one move down the road that hands over to the turn; it never turns back
+      take(fall(t));
+      v.x = 0; v.y = v.under ? REST.y : 1.5; v.z = v.under ? REST.z : -8;
+      if (t > 3.1 && t < 3.6) on *= .4 + .6 * Math.abs(Math.sin(t * 47));
+      HITS.forEach(function (h, i) { var k = stroke(t - h[0]) * h[2]; if (k > f) f = k; if (t >= h[0] && shot.hits === i) { shot.hits = i + 1; if (t < h[0] + .4) strike(h[2], [-.1, .24, .1][i]); } });
+      v.a[0] = on; v.a[1] = .06 + .5 * ease(4.6, 6.6, t) - .5 * glide(8, TURN + 1, t); v.a[2] = 1 - ease(.4, 4.2, t); v.a[3] = f;
+      // the far side goes nearly dark before the last stroke lights it
+      v.b[3] = .8 - .52 * ease(14.1, 14.6, t) + .72 * ease(14.95, 15.6, t);
+      v.l = ease(0, 1.5, t); v.deep = 0; v.red = ease(TURN - 1, TURN + 1, t);
+      // the drive down the street ends as the world begins to turn
+      v.filming = t < 13.5; v.parked = t >= STOP;
+      v.road = { x: 1.5 * (1 - glide(3.5, STOP, t)) * Math.cos(t * .21), y: 1.7 - .4 * glide(3, STOP, t), z: ROAD - 17.5 * Math.pow(1 - cl(t / STOP), 1.6), s: v.s, o: v.o, l: v.l, t: v.t, a: v.a, b: v.b };
+    }
+    // red lightning at odd moments. Each strike has its own shape, place and power, and its thunder is made from the same
+    // three: a near one cracks at once and shakes, a far one is thin and only rumbles, later
+    function strike(k, at) {
+      v.b[1] = 1 + Math.floor(Math.random() * 900) + Math.min(.98, k); v.b[2] = at === undefined ? (Math.random() - .48) * Math.min(.62, W / H * .5) : at;
+      siroMusic.thunder({ power: k, pan: v.b[2] * 2.5 * H / W });
+    }
+    function weather() {
+      v.a[3] = 0; v.b[3] = 1;
+      if (!storm) {
+        if (still || p > .03) { due = Math.max(due, v.t + 3); return; }
+        if (v.t < due) return;
+        storm = Math.random() < .35 ? { at: v.t, big: true, one: .8 + .2 * Math.random(), two: .35 + .4 * Math.random(), hits: 0 } : { at: v.t, one: .15 + .7 * Math.random(), hits: 0 };
+      }
+      var q = v.t - storm.at, at = storm.big ? 1.4 : 0;
+      if (storm.big) v.b[3] = 1 - .5 * ease(0, .9, q) + .5 * ease(1.45, 3.4, q);
+      if (q >= at && !storm.hits) { storm.hits = 1; strike(storm.one); }
+      if (storm.big && q >= 2.5 && storm.hits < 2) { storm.hits = 2; strike(storm.two); }
+      v.a[3] = stroke(q - at) * (.45 + .55 * storm.one) + (storm.big ? (.45 + .55 * storm.two) * stroke(q - 2.5) : 0);
+      if (q > (storm.big ? 5 : 2)) { storm = null; due = v.t + 4 + Math.random() * 9; }
+    }
+    v.step = function (off, now, hold, fx, gust) {
+      if (hold !== still) { still = hold; hero(); }
+      v.live = !still; canvas = fx;
+      var len = dive(), want = len ? cl(off / len) : 0, pan = Math.max(0, off - len), gone = now - (v.now || now), dt = Math.min(.05, gone); v.now = now;
+      v.moved = v.travel = false; v.film = !!shot;
+      if (p < 0 || still) { v.travel = p !== want; p = want; }
+      else if (p !== want) { p += (want - p) * (1 - Math.pow(.00002, dt)); if (Math.abs(want - p) < .0005) p = want; v.travel = true; }
+      if (v.stale) { v.travel = true; v.stale = false; }
+      if (shot && still) endShot();
+      if (!still) v.t += dt;
+      if (shot) {
+        shot.t = Math.min(shot.sec, shot.t + Math.min(.3, gone)); // on real time, so it stays with the music
+        film(shot.t); v.travel = !undScene.driving() || now - last > .028;
+        if (shot.cut) v.l = Math.min(v.l, ease(14.2, 14.9, shot.t));
+        if (shot.t >= shot.sec) endShot();
+      }
+      if (!shot) {
+        v.filming = v.parked = false;
+        var far = REST.z = tall() ? -9 : -4;
+        weather();
+        take(way1(p)); v.x = 0; v.l = 1; v.y = REST.y; v.z = far;
+        v.deep = ease(.35, .65, p); v.red = 1 - ease(.25, .55, p);
+        v.a[0] = 1; v.a[1] = .06 + .10 * gust * v.red + .10 * v.deep; v.a[2] = 0;
+      }
+      // the smoke keeps moving: thirty frames a second at rest, every frame while the camera travels or lightning strikes
+      if (v.travel || (v.live && !shot && pan < H * 1.05 && (now - last > .031 || v.a[3] > .02))) v.moved = true;
+      if (v.moved) last = now;
+      if (Math.abs(v.deep - told) > .01) { told = v.deep; siroMusic.depth(v.deep); }
+      var shift = pan ? "translateY(" + -pan + "px)" : "";
+      if (fx.style.transform !== shift) fx.style.transform = undScene.canvas.style.transform = shift;
+      place(lastPan = pan);
+    };
+    // everything this camera wrote on the page goes when another theme comes on
+    v.leave = function () {
+      endShot();
+      if (!held) return;
+      held = false; p = -1; lastPan = 0; told = -1; storm = null; stage.style.height = "";
+      document.documentElement.style.removeProperty("--hero");
+      if (canvas) canvas.style.transform = canvas.style.opacity = "";
+      undScene.canvas.style.transform = "";
+      undScene.free();
+      for (var i = 0; i < podium.children.length; i++) {
+        var s = podium.children[i]; s.style.transform = s.style.opacity = s.style.visibility = ""; s.style.removeProperty("--hit"); s.classList.remove("placed");
+      }
+    };
+    new MutationObserver(function () { if (!undSkin()) v.leave(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    if (window.ResizeObserver) new ResizeObserver(hero).observe(document.querySelector(".top"));
+    new MutationObserver(function () { if (undSkin() && p >= 0) place(lastPan); }).observe(podium, { childList: true });
+    return v;
+  })();
+
   var siroSky = (function () {
     var cv = document.createElement("canvas"), ctx = cv.getContext("2d");
     cv.className = "siro-sky"; cv.setAttribute("aria-hidden", "true");
     Array.prototype.slice.call(document.querySelectorAll(".cine-gl")).pop().insertAdjacentElement("afterend", cv);
-    var scene = siroScene, tyr = false, W = 0, H = 0, dark = true, raf = 0, last = 0, P = null, sky = null, stars = [], puffs = [], fogKey = "", storm = null, gust = 0, nextStorm = 0;
+    var scene = siroScene, tyr = false, und = false, view = null, W = 0, H = 0, dark = true, raf = 0, last = 0, P = null, sky = null, stars = [], puffs = [], fogKey = "", storm = null, gust = 0, nextStorm = 0;
     var mouse = { x: -9999, y: -9999, vx: 0, vy: 0, t: 0 };
     var LAYERS = [
       { base: .70, amp: .08, len: [.55, .23], ph: [.13, .61], k: .68, par: .04 },
@@ -5818,6 +6614,7 @@
       { base: .91, amp: .085, len: [.95, .4], ph: [.8, .35], k: .7, par: .2 }
     ];
     function palette() {
+      if (und) return { sky: [[0, "#0A0304"], [.3, "#2A0706"], [.62, "#7A1710"], [.64, "#240806"], [1, "#0B0303"]], fog: [0, 0, 0] };
       if (tyr) return {
         sky: dark ? [[0, "#020403"], [.6, "#06100C"], [1, "#0A1A13"]] : [[0, "#080403"], [.55, "#1B0D08"], [1, "#2A160D"]],
         fog: [0, 0, 0], sun: dark ? "255,216,150" : "255,170,115", spark: dark ? "130,225,165" : "255,165,110"
@@ -5832,10 +6629,11 @@
       var dpr = Math.min(2, window.devicePixelRatio || 1);
       W = window.innerWidth; H = window.innerHeight;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      dark = cssv("--night") === "1"; tyr = tyrSkin(); scene = tyr ? tyrScene : siroScene;
+      dark = cssv("--night") === "1"; tyr = tyrSkin(); und = undSkin(); scene = tyr ? tyrScene : und ? undScene : siroScene; view = tyr ? tyrView : und ? undView : null;
       P = palette();
       scene.start(dark);
-      if (tyr) tyrView.fit(W, H); else tyrView.leave();
+      if (!tyr) tyrView.leave(); if (!und) undView.leave();
+      if (view) view.fit(W, H);
       sky = ctx.createLinearGradient(0, 0, 0, H);
       P.sky.forEach(function (s) { sky.addColorStop(s[0], s[1]); });
       stars = [];
@@ -5939,6 +6737,37 @@
       var g = ctx.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, "rgba(" + rgb + "," + a + ")"); g.addColorStop(.35, "rgba(" + rgb + "," + a * .35 + ")"); g.addColorStop(1, "rgba(" + rgb + ",0)");
       ctx.save(); ctx.translate(x, y); ctx.scale(1, sy || 1); ctx.fillStyle = g; ctx.fillRect(-r, -r, r * 2, r * 2); ctx.restore();
     }
+    // Undertow: embers off the cracked ground, only on the red side and only by its light
+    var embers = [];
+    function drawDrift(dt, s) {
+      var a = undView.red * undView.l; if (a < .02) return;
+      while (embers.length < 34) embers.push({ x: Math.random(), y: Math.random(), z: .3 + Math.random() * Math.random() * 1.2, w: Math.random() * 6.28 });
+      embers.forEach(function (q) {
+        q.y -= dt * (.018 + .03 * gust) * q.z; q.x += dt * (.01 + .012 * Math.sin(s * .5 + q.w)) * q.z; if (q.y < 0) { q.y += 1; q.x = Math.random(); } if (q.x > 1) q.x -= 1;
+        ctx.fillStyle = "rgba(255," + Math.round(96 + 50 * q.z) + ",70," + (a * Math.sin(q.y * Math.PI) * (.16 + .26 * q.z) * (.6 + .4 * Math.sin(s * 2.1 + q.w))).toFixed(3) + ")"; ctx.beginPath(); ctx.arc(q.x * W, H * (.3 + .7 * q.y), .5 + q.z * .8, 0, 6.283); ctx.fill();
+      });
+    }
+    // without WebGL 2: the storm glow, the stone waves and the three outcrops as plain shapes on the same points
+    function drawLake() {
+      function poly(rgb, pts) { ctx.fillStyle = rgb; ctx.beginPath(); pts.forEach(function (q, k) { var a = undView.at(q[0], q[1], q[2]); if (k) ctx.lineTo(a.x, a.y); else ctx.moveTo(a.x, a.y); }); ctx.fill(); }
+      [[132, 235, 64, -1, "#4A100B"], [-98, 165, 50, 1, "#3A0C08"], [-6, 152, 17, 1, "#3A0C08"], [52, 98, 30, -1, "#240806"], [-44, 78, 27, 1, "#1C0605"]].forEach(wave);
+      poly("#160605", [[-900, 0, 400], [900, 0, 400], [900, 0, 3], [-900, 0, 3]]); [[26, 43, 19, -1, "#0E0403"], [-22, 33, 15, 1, "#0B0303"]].forEach(wave);
+      function wave(w) {
+        var pts = [], k, a; for (k = 0; k <= 24; k++) { a = -2.2 + 2.28 * k / 24; pts.push([w[0] + w[3] * a * w[2], -Math.pow(Math.max(0, 1 + (a - .08) / 2.3), 1.9) * w[2], w[1]]); }
+        for (k = 1; k <= 10; k++) { a = .08 + .34 * k / 10; pts.push([w[0] + w[3] * a * w[2], -(1 - Math.pow((a - .08) / .64, 2.7)) * w[2], w[1]]); }
+        for (k = 0; k <= 16; k++) { a = 1.437 + 3.2 * k / 16; pts.push([w[0] + w[3] * (.36 + .45 * Math.cos(a)) * w[2], -Math.max(0, .39 + .44 * Math.sin(a)) * w[2], w[1]]); }
+        poly(w[4], pts);
+      }
+      [[35, 46, 165, 15], [-36, 37, 180, 13], [-72, 63, 240, 23], [60, 29, 225, 11]].forEach(function (c) { poly("#1E0705", [[c[0] - c[3], -c[1], c[2]], [c[0] - c[3] * .2, -c[1] - c[3] * .5, c[2]], [c[0] + c[3] * .25, -c[1] - c[3] * .42, c[2]], [c[0] + c[3], -c[1], c[2]], [c[0] + c[3] * .4, -c[1] + c[3] * .3, c[2]], [c[0] - c[3] * .1, -c[1] + c[3] * .62, c[2]], [c[0] - c[3] * .6, -c[1] + c[3] * .25, c[2]]]); });
+      // the street, once the world has turned
+      if (!undView.under) {
+        ctx.fillStyle = "#070C15"; ctx.fillRect(0, 0, W, H); poly("#0A0C0E", [[-9, 0, 70], [9, 0, 70], [9, 0, 3], [-9, 0, 3]]);
+        for (var i = -9; i < 10; i++) if (i) { var hx = i * 6.4, hb = 3.2 + (i * i * 3 % 7) * .35; poly("#0F151D", [[hx - 2.2, 0, 76], [hx - 2.2, hb, 76], [hx, hb + 1.8, 76], [hx + 2.2, hb, 76], [hx + 2.2, 0, 76]]); if (i % 3) poly("#E2A45A", [[hx - .5, 1.2, 76], [hx - .5, 2.1, 76], [hx + .2, 2.1, 76], [hx + .2, 1.2, 76]]); }
+        [-1, 1].forEach(function (d) { var a = undView.at(d * undView.seatX(), 8.9, 28), b = undView.at(d * undView.seatX(), 0, 28); ctx.fillStyle = "#05070A"; ctx.fillRect(a.x - 1.5, Math.min(a.y, b.y), 3, Math.abs(b.y - a.y)); glow(a.x, a.y, a.k * 5, "255,190,110", .4, 1); });
+      }
+      if (undView.under) [-1, 0, 1].forEach(function (d) { var x = d * undView.seatX(), t = d ? -.98 : -1.6; poly("#0B0404", [[x - 2.4, 0, 24.5], [x - 1.8, t, 24.5], [x + 1.7, t, 24.5], [x + 2.3, 0, 24.5]]); });
+      if (undView.w > .002) { ctx.globalAlpha = undView.w; ctx.fillStyle = undView.under ? "#1A0705" : "#120A0C"; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+    }
     // without WebGL: the hall as flat shapes, on the same points
     function drawHall() {
       var S = W / H < .8 ? .5 : 1;
@@ -5985,15 +6814,15 @@
       var s = t / 1000, dt = last ? Math.min(.05, s - last) : .016; last = s;
       if (!W) size();
       var off = window.scrollY || 0;
-      if (tyr) tyrView.step(off, s, reduceMotion || scene.calm(), cv);
-      if (scene.ready()) { scene.update(off, s, tyr ? tyrView : null); ctx.clearRect(0, 0, W, H); }
+      if (view) view.step(off, s, reduceMotion || scene.calm(), cv, gust);
+      if (scene.ready()) { scene.update(off, s, view); ctx.clearRect(0, 0, W, H); }
       else {
         ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
-        if (!tyr) drawSun(s); else drawHall();
-        if (!tyr) { drawSlabs(off); for (var i = 0; i < 3; i++) drawLayer(i, off * LAYERS[i].par); }
+        if (und) drawLake(); else if (tyr) drawHall(); else drawSun(s);
+        if (!view) { drawSlabs(off); for (var i = 0; i < 3; i++) drawLayer(i, off * LAYERS[i].par); }
       }
       if (storm) stepStorm(dt);
-      if (tyr) drawSunlight(reduceMotion ? 0 : dt, s, off); else drawFog(reduceMotion ? 0 : dt, s);
+      if (und) drawDrift(reduceMotion ? 0 : dt, s); else if (tyr) drawSunlight(reduceMotion ? 0 : dt, s, off); else drawFog(reduceMotion ? 0 : dt, s);
       if (!reduceMotion && s > nextStorm) { startStorm(); nextStorm = s + 70 + Math.random() * 50; }
       if (!document.hidden && (!reduceMotion || scene.busy())) raf = requestAnimationFrame(frame);
     }
@@ -6129,11 +6958,166 @@
     return { bar: bar, BAR: BAR };
   }
 
+  // music for Undertow, original and generated live: a title piece for dark analog synths in D with a lowered second.
+  // Five beats to a bar at 120 BPM, one figure of ten eighths grouped 3-3-2-2 that never stops turning, a heartbeat
+  // where a drum kit would be, and a filter that takes two minutes to open. Its first six bars (15 s) follow the
+  // opening shot: dusk, blackout, fog, the drop, two bars under; bar seven lands when the far side lights up.
+  // Given a track of the listener's own, it plays that instead, through the same filters, so scroll and thunder still work.
+  function undertowScore(ac, out, own) {
+    var BEAT = .5, BAR = BEAT * 5, EI = BEAT / 2, i, c;
+    function hz(semi) { return 36.708 * Math.pow(2, semi / 12); }
+    function gain(v, to) { var g = ac.createGain(); g.gain.value = v; if (to) g.connect(to); return g; }
+    function filt(type, f, q, to) { var b = ac.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; if (b.frequency.automationRate) b.frequency.automationRate = b.Q.automationRate = "k-rate"; if (to) b.connect(to); return b; }
+    function osc(type, f, det, to, t, end) { var o = ac.createOscillator(); o.type = type; o.frequency.value = f; o.detune.value = det; if (o.detune.automationRate) o.detune.automationRate = "k-rate"; o.connect(to); o.start(t); if (end) o.stop(end); return o; }
+    // two filters stand between the band and the room: one follows the film, one follows the scroll
+    var level = gain(.80, out), band = gain(1, level), dive = filt("lowpass", 18000, .7, band), sea = filt("lowpass", 18000, .8, dive), wet = gain(0, dive);
+    var len = Math.floor(ac.sampleRate * 2), nb = ac.createBuffer(1, len, ac.sampleRate), nd = nb.getChannelData(0);
+    for (i = 0; i < len; i++) nd[i] = Math.random() * 2 - 1;
+    function noise(to, t, end) { var n = ac.createBufferSource(); n.buffer = nb; n.loop = true; n.connect(to); n.start(t); n.stop(end); }
+    var irLen = Math.floor(ac.sampleRate * 3.4), ir = ac.createBuffer(2, irLen, ac.sampleRate);
+    for (c = 0; c < 2; c++) { var d = ir.getChannelData(c), low = 0; for (i = 0; i < irLen; i++) { low += ((Math.random() * 2 - 1) - low) * (.7 - .5 * i / irLen); d[i] = low * Math.pow(1 - i / irLen, 2.6); } }
+    var room = ac.createConvolver(); room.buffer = ir; room.connect(gain(.75, sea)); room.connect(wet);
+    // a worn tape echo, three eighths long
+    var echo = ac.createDelay(1.5), tone = filt("bandpass", 1300, .5, null), again = gain(.44, echo); echo.delayTime.value = EI * 3; echo.connect(tone); tone.connect(again); tone.connect(gain(.5, sea)); tone.connect(gain(.24, room));
+    var wow = ac.createOscillator(); wow.frequency.value = .41; wow.connect(gain(.0014, echo.delayTime)); wow.start();
+    var drift = ac.createOscillator(), driftG = gain(6, null); drift.frequency.value = .21; drift.connect(driftG); drift.start();
+    var bend = ac.createWaveShaper(), curve = new Float32Array(1024); for (i = 0; i < 1024; i++) curve[i] = Math.tanh((i / 512 - 1) * 2.6); bend.curve = curve; bend.oversample = "2x"; bend.connect(gain(.5, sea)); bend.connect(gain(.3, room));
+    function side(p, to) { var n = ac.createStereoPanner(); n.pan.value = p; n.connect(to); return n; }
+    function pluck(t, semi, v, cut, pan) {
+      var g = gain(0, null), lp = filt("lowpass", cut, 7, g), p = ac.createStereoPanner(); p.pan.value = pan; g.connect(p); p.connect(sea); p.connect(gain(.5, echo)); p.connect(gain(.16, room));
+      lp.frequency.setValueAtTime(cut * 2.6, t); lp.frequency.exponentialRampToValueAtTime(cut * .55, t + .24);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + .36);
+      [["sawtooth", 0, -7, .5], ["square", 0, 6, .34], ["sawtooth", 12, 3, .2]].forEach(function (q) { osc(q[0], hz(semi + q[1]), q[2] + (Math.random() - .5) * 7, gain(q[3], lp), t, t + .4); });
+    }
+    function pad(t, notes, dur, v, cut) {
+      var g = gain(0, sea), lp = filt("lowpass", cut, 1.2, g); g.connect(gain(.5, room));
+      lp.frequency.setValueAtTime(cut * .6, t); lp.frequency.linearRampToValueAtTime(cut * 1.35, t + dur * .55); lp.frequency.linearRampToValueAtTime(cut * .7, t + dur);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .7); g.gain.setValueAtTime(v, t + dur - .3); g.gain.linearRampToValueAtTime(0, t + dur + .8);
+      notes.forEach(function (n) { [-11, 0, 10].forEach(function (det) { var o = osc("sawtooth", hz(n), det, gain(.13, lp), t, t + dur + .9); driftG.connect(o.detune); o.onended = function () { driftG.disconnect(o.detune); }; }); });
+    }
+    function bass(t, semi, dur, v) {
+      var g = gain(0, sea), lp = filt("lowpass", 700, 5, g);
+      lp.frequency.setValueAtTime(1500, t); lp.frequency.exponentialRampToValueAtTime(260, t + dur * .8);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .006); g.gain.setValueAtTime(v, t + dur * .55); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      osc("sawtooth", hz(semi), -6, gain(.5, lp), t, t + dur + .02); osc("square", hz(semi), 7, gain(.36, lp), t, t + dur + .02); osc("sawtooth", hz(semi + 12), 0, gain(.3, lp), t, t + dur + .02);
+    }
+    // the tune: one voice that slides from note to note
+    function tune(t, notes, v, beat) {
+      var end = notes[notes.length - 1], stop = t + (end[0] + end[2]) * beat + .6, g = gain(0, sea), lp = filt("lowpass", 2600, 2, g), o1 = ac.createOscillator(), o2 = ac.createOscillator(), vib = osc("sine", 5.1, 0, gain(0, null), t, stop), vg = gain(9, null);
+      vib.disconnect(); vib.connect(vg); vg.connect(o1.detune); vg.connect(o2.detune); g.connect(gain(.55, room)); g.connect(gain(.35, echo));
+      o1.type = "sawtooth"; o2.type = "triangle"; o1.connect(gain(.4, lp)); o2.connect(gain(.75, lp)); o1.start(t); o2.start(t); o1.stop(stop); o2.stop(stop);
+      g.gain.setValueAtTime(0, t);
+      notes.forEach(function (n, k) {
+        var a = t + n[0] * beat, b = a + n[2] * beat;
+        [o1, o2].forEach(function (o) { if (k) o.frequency.setTargetAtTime(hz(n[1]), a, .035); else o.frequency.setValueAtTime(hz(n[1]), a); });
+        g.gain.setTargetAtTime(v, a, .05); g.gain.setTargetAtTime(v * .55, a + n[2] * beat * .6, .25); if (k === notes.length - 1) g.gain.setTargetAtTime(0, b, .14);
+      });
+    }
+    // voices without words
+    function choir(t, notes, dur, v) {
+      var g = gain(0, sea), mix = gain(1, null), end = t + dur + 1; g.connect(gain(1.1, room)); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + dur * .45); g.gain.linearRampToValueAtTime(v * .8, t + dur * .8); g.gain.linearRampToValueAtTime(0, t + dur + .9);
+      [[640, 7, 1], [1080, 9, .55], [2650, 11, .16]].forEach(function (f) { mix.connect(filt("bandpass", f[0], f[1], gain(f[2] * 2.2, g))); });
+      notes.forEach(function (n, k) { var vib = ac.createOscillator(), vg = gain(11, null); vib.frequency.value = 5 + k * .31; vib.connect(vg); vib.start(t); vib.stop(end); [-9, 8].forEach(function (d) { vg.connect(osc("sawtooth", hz(n), d, gain(.22, mix), t, end).detune); }); });
+    }
+    function brass(t, notes, dur, v) {
+      var g = gain(0, bend), lp = filt("lowpass", 160, 1.6, g); lp.frequency.setValueAtTime(140, t); lp.frequency.exponentialRampToValueAtTime(1500 * (.6 + v), t + .16); lp.frequency.exponentialRampToValueAtTime(240, t + dur);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .07); g.gain.setValueAtTime(v, t + dur * .5); g.gain.exponentialRampToValueAtTime(.0004, t + dur + .3);
+      notes.forEach(function (n) { [-12, 0, 11].forEach(function (d) { var o = osc("sawtooth", hz(n), d, gain(.17, lp), t, t + dur + .35); o.frequency.setValueAtTime(hz(n) * .965, t); o.frequency.exponentialRampToValueAtTime(hz(n), t + .12); }); });
+    }
+    function floor_(t, semi, dur, v) { var g = gain(0, sea), lp = filt("lowpass", 240, .8, g); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .12); g.gain.setValueAtTime(v, t + dur * .7); g.gain.linearRampToValueAtTime(0, t + dur + .15); osc("sine", hz(semi), 0, gain(.8, g), t, t + dur + .2); osc("sawtooth", hz(semi), -6, gain(.5, lp), t, t + dur + .2); osc("sawtooth", hz(semi + 12), 5, gain(.24, lp), t, t + dur + .2); }
+    function heart(t, v) { [[0, 1, 62], [.24, .66, 54]].forEach(function (q) { var g = gain(0, sea), a = t + q[0], o = osc("sine", q[2], 0, g, a, a + .34); o.frequency.setValueAtTime(q[2] * 1.5, a); o.frequency.exponentialRampToValueAtTime(q[2] * .72, a + .16); g.gain.setValueAtTime(0, a); g.gain.linearRampToValueAtTime(v * q[1], a + .014); g.gain.exponentialRampToValueAtTime(.0001, a + .32); }); }
+    function drum(t, f, v) {
+      var g = gain(0, sea), o = osc("sine", f, 0, g, t, t + .95); g.connect(gain(.55, room)); o.frequency.setValueAtTime(f * 1.9, t); o.frequency.exponentialRampToValueAtTime(f, t + .07); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + .9);
+      var s = gain(0, sea), lp = filt("lowpass", 900 + 1500 * v, .5, s); s.connect(gain(.5, room)); s.gain.setValueAtTime(v * .5, t); s.gain.exponentialRampToValueAtTime(.0001, t + .13); noise(lp, t, t + .15);
+    }
+    function boom(t, v) { var g = gain(0, sea), o = osc("sine", 40, 0, g, t, t + 2.6); g.connect(gain(.6, room)); o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(36, t + .5); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + 2.5); }
+    // a train somewhere beyond the houses: two reeds a semitone apart
+    function horn(t, dur, v) {
+      var g = gain(0, sea), f1 = filt("bandpass", 420, 1.6, g), f2 = filt("bandpass", 1150, 2.4, g); g.connect(gain(.9, room));
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .16); g.gain.setValueAtTime(v, t + dur - .25); g.gain.linearRampToValueAtTime(0, t + dur);
+      [[12, -4], [12, 5], [13, 0], [24, 3]].forEach(function (p) { var m = gain(.5, null), o = osc("sawtooth", hz(p[0]), p[1], m, t, t + dur + .05); m.connect(f1); m.connect(f2); o.frequency.setValueAtTime(hz(p[0]) * .94, t); o.frequency.linearRampToValueAtTime(hz(p[0]), t + .22); o.frequency.setValueAtTime(hz(p[0]), t + dur - .3); o.frequency.linearRampToValueAtTime(hz(p[0]) * .9, t + dur); });
+    }
+    function bell(t, semi, v) { [[1, 1, 3.4], [2.76, .5, 2.2], [5.4, .24, 1.2], [8.93, .1, .6]].forEach(function (p) { var g = gain(0, sea); g.connect(gain(.8, room)); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * p[1], t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + p[2]); osc("sine", hz(semi) * p[0], 0, g, t, t + p[2] + .05); }); }
+    function rise(t, dur, v, from, to) { var g = gain(0, sea), bp = filt("bandpass", from, 1.4, g); g.connect(gain(.6, room)); bp.frequency.setValueAtTime(from, t); bp.frequency.exponentialRampToValueAtTime(to, t + dur); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + dur * .96); g.gain.linearRampToValueAtTime(0, t + dur + .04); noise(bp, t, t + dur + .06); }
+    // the whole town losing its power
+    function dying(t) {
+      var g = gain(0, sea), lp = filt("lowpass", 5000, 3, g); g.connect(gain(.6, room)); g.gain.setValueAtTime(.42, t); g.gain.linearRampToValueAtTime(.3, t + .8); g.gain.linearRampToValueAtTime(0, t + 1.5); lp.frequency.setValueAtTime(5200, t); lp.frequency.exponentialRampToValueAtTime(180, t + 1.4);
+      [0, 7, 13].forEach(function (n) { var o = osc("sawtooth", hz(36 + n), 0, gain(.3, lp), t, t + 1.55); o.frequency.setValueAtTime(hz(36 + n), t); o.frequency.exponentialRampToValueAtTime(hz(n), t + 1.4); });
+    }
+    // the figure over four chords, two bars each: home, a dark third below, the fourth, and the step above home
+    var ROOT = [0, -4, -7, 1], FIG = [[0, 12, 8, 0, 13, 7, 3, 10, 1, 7], [-4, 8, 3, -4, 11, 3, -1, 8, 6, 3], [-7, 5, 0, -7, 8, 0, -4, 7, 5, 0], [1, 13, 8, 1, 12, 8, 5, 10, 8, 5]], ACC = [1, .55, .62, .95, .55, .62, .9, .6, .9, .6];
+    var PADS = [[24, 31, 36, 39], [20, 32, 35, 39], [17, 29, 36, 44], [25, 32, 37, 41]];
+    var TUNE = [[0, 43, 4], [4, 44, 1], [5, 39, 5], [10, 42, 3], [13, 39, 2], [15, 35, 5], [20, 41, 3], [23, 43, 2], [25, 36, 5], [30, 37, 3], [33, 41, 2], [35, 44, 2.5], [37.5, 47, 2.2]];
+    function sink(t, from, to, dur) { sea.frequency.setValueAtTime(from, t); sea.frequency.exponentialRampToValueAtTime(to, t + dur); }
+    function figure(t, s, v, cut, open, only) { for (var k = 0; k < 10; k++) if (!only || only.indexOf(k) >= 0) pluck(t + k * EI, 24 + FIG[s][k], v * ACC[k], cut * Math.pow(open, k / 10) * (.75 + .45 * ACC[k]), k % 2 ? .38 : -.38); }
+    // the same notes an octave up, in between
+    function glint(t, s, v) { for (var k = 0; k < 10; k++) pluck(t + (k + .5) * EI, 36 + FIG[s][(k + 3) % 10], v * ACC[k], 2600, k % 2 ? -.7 : .7); }
+    function pulse(t, s, v) { var r = ROOT[s] + (ROOT[s] < -4 ? 12 : 0); [0, 3, 6, 8].forEach(function (k, n) { bass(t + k * EI, r, EI * (n < 2 ? 2.7 : 1.8), v); }); }
+    function beat(t, v) { heart(t, v); heart(t + 6 * EI, v * .7); }
+    function fill(t, v) { for (var k = 0; k < 8; k++) drum(t + BAR - (8 - k) * EI / 2, 54 + k * 8, v * (.5 + k * .07)); }
+    function bar(t, n) {
+      var k; if (own) return;
+      if (n < 6) {
+        if (n === 0) { pad(t, [24, 31, 39, 48], BAR - .2, .6, 1500); figure(t, 0, .34, 900, 2.6); bell(t + BEAT * 3, 49, .07); }
+        if (n === 1) { boom(t + .05, .75); dying(t + .05); heart(t + BEAT * 2, .6); heart(t + BEAT * 4, .66); figure(t, 0, .12, 1000, 1.2, [6, 8]); }
+        if (n === 2) { heart(t + BEAT, .7); heart(t + BEAT * 3, .74); choir(t, [24, 25, 36], BAR, .2); horn(t + BEAT * .5, 1.6, .5); floor_(t, 0, BAR, .3); figure(t, 0, .13, 700, 2.4, [0, 3, 6, 8]); }
+        if (n === 3) { for (k = 0; k < 5; k++) heart(t + k * BEAT, .5 + k * .07); figure(t, 3, .34, 1300, 2.6); pulse(t, 3, .22); pad(t, PADS[3], BAR - .2, .4, 1700); rise(t, BAR - .04, .5, 260, 5200); fill(t, .6); sink(t + BAR - .5, 15000, 1000, .45); }
+        if (n === 4) { level.gain.setTargetAtTime(.70, t - .05, .05); boom(t, .85); drum(t, 46, .8); brass(t, [0, 12, 19, 25], BAR * .95, .6); choir(t, [36, 43, 49], BAR * 2, .26); floor_(t, 0, BAR * 2, .36); figure(t, 0, .24, 800, 1.4); }
+        if (n === 5) { drum(t, 46, .5); figure(t, 3, .28, 900, 3); pulse(t, 3, .24); beat(t, .5); rise(t + BEAT, BAR - BEAT, .5, 260, 5600); fill(t, .7); sink(t, 1000, 1300, BEAT * 2); sea.frequency.exponentialRampToValueAtTime(18000, t + BAR - .03); }
+        return;
+      }
+      var m = (n - 6) % 48, s = Math.floor(m / 2) % 4, first = m % 2 === 0, last = m % 8 === 7;
+      if (m === 0) { boom(t, .9); bell(t, 36, .3); brass(t, [0, 12, 24], BAR * .9, .4); }
+      if (m < 8) {
+        // the title card: the figure, a floor under it, a pulse
+        figure(t, s, .4, 700 + m * 130, 1.35); beat(t, .56); if (first) { floor_(t, ROOT[s], BAR * 2 - .2, .3); if (m > 1) pad(t, PADS[s], BAR * 2 - .3, .4 + m * .03, 1000 + m * 90); } if (last) rise(t, BAR, .22, 300, 3200);
+      } else if (m < 16) {
+        figure(t, s, .4, 1700, first ? 1.2 : 1.6); pulse(t, s, .25); beat(t, .6); if (first) pad(t, PADS[s], BAR * 2 - .3, .6, 1700); if (m === 8) { boom(t, .6); tune(t, TUNE, .2, BEAT); } if (last) { rise(t, BAR, .36, 260, 4600); fill(t, .55); }
+      } else if (m < 32) {
+        // wide open
+        var high = m >= 24; figure(t, s, .38, high ? 2700 : 2200, first ? 1.2 : 1.6); glint(t, s, high ? .13 : .09); pulse(t, s, .28); beat(t, .7); drum(t, 48, .6); drum(t + 6 * EI, 60, .32);
+        if (first) { pad(t, PADS[s], BAR * 2 - .3, .64, 2300); choir(t, [PADS[s][1] + 12, PADS[s][2]], BAR * 2 - .2, high ? .22 : .14); brass(t, [ROOT[s] + 12, ROOT[s] + 19], BAR, high ? .4 : .3); }
+        if (m === 16 || m === 24) { boom(t, .8); tune(t, TUNE, .2, BEAT); if (high) tune(t, TUNE.map(function (q) { return [q[0], q[1] + 12, q[2]]; }), .10, BEAT); } if (last) { fill(t, .6); if (!high) rise(t, BAR, .3, 260, 4200); }
+      } else if (m < 40) {
+        // everything drops away but the heart, a few notes of the figure and the far train
+        if (m === 32) { boom(t, .9); bell(t, 36, .3); } heart(t, .6); figure(t, s, .26, 800, 1.5, first ? [0, 3, 6, 8] : [0, 4, 8]); if (first) { floor_(t, ROOT[s], BAR * 2 - .2, .28); choir(t, [24, s === 3 ? 25 : 27, 36], BAR * 2 - .2, .16); }
+        if (m === 34 || m === 38) horn(t + BEAT, 1.8, .4); if (m === 36) bell(t, 37, .16);
+      } else {
+        k = m - 40; figure(t, s, .3 + k * .012, 800 + k * 190, 1.4); beat(t, .5 + k * .03); if (first) { floor_(t, ROOT[s], BAR * 2 - .2, .26); pad(t, PADS[s], BAR * 2 - .3, .42 + k * .03, 1000 + k * 150); } if (k > 3) pulse(t, s, .14 + (k - 4) * .03); if (last) { rise(t, BAR, .45, 260, 5200); fill(t, .7); }
+      }
+    }
+    if (own) own.then(function (o) {
+      if (!o) { own = null; return; } // it could not be read: the score plays after all
+      if (ac.state === "closed") return;
+      var tape = ac.createBufferSource(); tape.buffer = o.buffer; tape.loop = true; tape.connect(gain(o.gain, sea)); tape.start(ac.currentTime + .05);
+    });
+    // thunder, made for the strike it belongs to: power 0 is far off, 1 is overhead; pan is where it stood
+    function thunder(q) {
+      var k = q.power, far = 1 - k, t = ac.currentTime + .03 + far * far * 1.5, out = gain(1, level), side = ac.createStereoPanner ? ac.createStereoPanner() : gain(1, null), n, a, v = .85 + .75 * k;
+      // the band makes room for it
+      band.gain.cancelScheduledValues(t); band.gain.setTargetAtTime(.78 - .42 * k, t, .05); band.gain.setTargetAtTime(1, t + 1.1 + 1.2 * k, .7);
+      if (side.pan) side.pan.value = Math.max(-.85, Math.min(.85, q.pan)); side.connect(out); side.connect(gain(.35 + .6 * far, room));
+      // the air tearing: a run of sharp cracks, more of them the stronger the strike
+      if (k > .3) for (n = 0, a = t; n < 2 + Math.round(k * 7); n++, a += .018 + Math.random() * .075) {
+        var c = gain(0, side), bp = filt("bandpass", 1300 + Math.random() * 3200 * k, .7, c), len = .05 + Math.random() * .12;
+        c.gain.setValueAtTime(v * k * (n ? .25 + .5 * Math.random() : .95), a); c.gain.exponentialRampToValueAtTime(.0001, a + len); noise(bp, a, a + len + .02);
+      }
+      // the blow
+      if (k > .5) { var b = gain(0, side), o = osc("sine", 40, 0, b, t, t + 1.8); o.frequency.setValueAtTime(110 + 50 * k, t); o.frequency.exponentialRampToValueAtTime(34, t + .45); b.gain.setValueAtTime(v * k * .9, t); b.gain.exponentialRampToValueAtTime(.0001, t + 1.7); }
+      // the roll: near ones start bright and fall, far ones swell slowly and stay dull; it comes in uneven waves
+      var g = gain(0, side), lp = filt("lowpass", 500, .5, g), dur = 3 + Math.random() * 1.5 + far * 2.5, waves = 6 + Math.floor(Math.random() * 5), rise = .06 + far * .7, top = 520 + 2300 * k * k;
+      lp.frequency.setValueAtTime(top, t); lp.frequency.exponentialRampToValueAtTime(150, t + dur); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + rise);
+      for (n = 1; n < waves; n++) g.gain.linearRampToValueAtTime(v * Math.pow(1 - n / waves, 1.15) * (.35 + .95 * Math.random()), t + rise + (dur - rise) * (n - .3 + .5 * Math.random()) / waves);
+      g.gain.linearRampToValueAtTime(0, t + dur); noise(lp, t, t + dur + .1);
+    }
+    return { thunder: thunder, bar: bar, BAR: BAR, depth: function (k) { var t = ac.currentTime; dive.frequency.setTargetAtTime(18000 * Math.pow(820 / 18000, k), t, .12); wet.gain.setTargetAtTime(.5 * k, t, .2); } };
+  }
+
   // music for the desert: generated live with Web Audio (a drone, a low voice, wind, deep drums,
   // a slow melody in a Phrygian-dominant scale). Starts only from a click; the choice is remembered.
   var siroMusic = (function () {
     var btn = $("musicBtn"), AC = window.AudioContext || window.webkitAudioContext;
-    if (!btn || !AC) return { stop: function () {}, sync: function () {}, arm: function () {}, wants: function () { return false; }, start: function () {} };
+    if (!btn || !AC) return { stop: function () {}, sync: function () {}, arm: function () {}, wants: function () { return false; }, start: function () {}, depth: function () {}, thunder: function () {} };
     var ac = null, master = null, verb = null, timer = 0, on = false, nextBar = 0, bar = 0;
     var BPM = 56, BEAT = 60 / BPM, BAR = BEAT * 4, D3 = 146.83;
     var SCALE = [0, 1, 4, 5, 7, 8, 10];
@@ -6226,15 +7210,15 @@
       }
     }
     function tick() { while (nextBar < ac.currentTime + 1.2) { scheduleBar(nextBar, bar); nextBar += BAR; bar++; } }
-    // Doomboard has its own score, in its own audio graph: made on play, thrown away on stop
+    // Doomboard and Undertow each have a score of their own, in its own audio graph: made on play, thrown away on stop
     var doom = null;
     function playDoom() {
       var c = new AC(), g = c.createGain(), comp = c.createDynamicsCompressor(), at, n = 0, s;
       var loud = c.createGain(); loud.gain.value = 1.4;
       g.gain.value = .5; comp.threshold.value = -13; comp.ratio.value = 4; g.connect(comp); comp.connect(loud); loud.connect(c.destination);
-      s = doomScore(c, g); at = c.currentTime + .1; c.resume().catch(function () {});
+      s = undSkin() ? undertowScore(c, g, ownTrack()) : doomScore(c, g); at = c.currentTime + .1; c.resume().catch(function () {});
       function more() { while (at < c.currentTime + 1.3) { s.bar(at, n++); at += s.BAR; } }
-      more(); doom = { c: c, g: g, timer: setInterval(more, 250) };
+      more(); doom = { c: c, g: g, s: s, timer: setInterval(more, 250) };
       on = true; sync();
     }
     function stopDoom() {
@@ -6242,8 +7226,63 @@
       d.g.gain.setValueAtTime(d.g.gain.value, d.c.currentTime); d.g.gain.linearRampToValueAtTime(0, d.c.currentTime + 1);
       setTimeout(function () { d.c.close(); }, 1200);
     }
+    // Undertow can play a track of the listener's own. The file stays in this browser (IndexedDB) and is never sent anywhere.
+    var own = null, ownRow = el("div", "own-music"), ownPick = el("button"), ownDrop = el("button", "", "\u2715"), ownFile = el("input");
+    function ownName(name) {
+      try { if (name === undefined) return localStorage.getItem("lb_own_music"); if (name) localStorage.setItem("lb_own_music", name); else localStorage.removeItem("lb_own_music"); } catch (e) {}
+      return name || null;
+    }
+    function shelf(mode, use) {
+      return new Promise(function (done, fail) {
+        var r = indexedDB.open("crownboard", 1);
+        r.onupgradeneeded = function () { r.result.createObjectStore("music"); };
+        r.onerror = function () { fail(r.error); };
+        r.onsuccess = function () {
+          var db = r.result, t = db.transaction("music", mode), q = use(t.objectStore("music"));
+          t.oncomplete = function () { db.close(); done(q.result); };
+          t.onabort = t.onerror = function () { db.close(); fail(t.error); };
+        };
+      });
+    }
+    // decode a file and find how far to turn it up or down to sit where the score sits
+    function decode(file) {
+      return file.arrayBuffer().then(function (b) { return new OfflineAudioContext(2, 1, 44100).decodeAudioData(b); }).then(function (b) {
+        var d = b.getChannelData(0), sum = 0, n = 0;
+        for (var i = 0; i < d.length; i += 23) { sum += d[i] * d[i]; n++; }
+        return { buffer: b, gain: Math.max(.15, Math.min(2.5, .25 / Math.max(.001, Math.sqrt(sum / Math.max(1, n))))) };
+      });
+    }
+    // a promise of the track, or null when there is none
+    function ownTrack() {
+      if (!ownName()) return null;
+      if (!own) own = shelf("readonly", function (s) { return s.get("undertow"); }).then(function (f) { return f ? decode(f) : null; }).catch(function () { return null; });
+      return own;
+    }
+    function ownSync() {
+      var name = ownName();
+      ownPick.textContent = ""; ownPick.appendChild(el("span", "ic", "\u266A")); ownPick.appendChild(el("span", "name", name || T("Use my own music\u2026", "Pakai musik sendiri\u2026")));
+      ownPick.title = T("Pick an audio file. It stays in this browser and is not uploaded.", "Pilih file audio. Filenya cuma disimpan di browser ini, tidak diunggah.");
+      ownDrop.hidden = !name; ownDrop.title = T("Back to the Undertow score", "Kembali ke musik Undertow"); ownDrop.setAttribute("aria-label", ownDrop.title);
+    }
+    function ownPlay() { ownSync(); if (!undSkin()) return; if (doom) stopDoom(); playDoom(); try { localStorage.setItem("lb_music", "1"); } catch (e) {} }
+    function say(text) { notify(function (t) { t.appendChild(el("div", "", text)); }, 5000); }
+    ownFile.type = "file"; ownFile.accept = "audio/*"; ownFile.hidden = true; ownFile.id = "ownMusic";
+    ownFile.addEventListener("change", function () {
+      var f = ownFile.files[0]; ownFile.value = ""; if (!f) return;
+      if (f.size > 40e6) { say(T("That file is larger than 40 MB. Pick a smaller one.", "Filenya lebih dari 40 MB. Pilih yang lebih kecil.")); return; }
+      decode(f).then(function (track) {
+        if (track.buffer.duration > 900) { say(T("That track is longer than 15 minutes. Pick a shorter one.", "Lagunya lebih dari 15 menit. Pilih yang lebih pendek.")); return; }
+        own = Promise.resolve(track); ownName(f.name.replace(/\.[a-z0-9]+$/i, "").slice(0, 80) || f.name); ownPlay();
+        return shelf("readwrite", function (s) { return s.put(f, "undertow"); }).then(function () { say(T("Undertow now plays your track. It is kept in this browser only.", "Undertow sekarang pakai lagu kamu. Filenya cuma disimpan di browser ini.")); }, function () {
+          ownName(""); ownSync(); say(T("Playing your track, but this browser would not keep it for next time.", "Lagunya diputar, tapi browser ini tidak bisa menyimpannya untuk nanti.")); });
+      }, function () { say(T("This browser cannot play that file. Try MP3, M4A or WAV.", "Browser ini tidak bisa memutar file itu. Coba MP3, M4A atau WAV.")); });
+    });
+    ownPick.type = ownDrop.type = "button";
+    ownPick.addEventListener("click", function () { ownFile.click(); });
+    ownDrop.addEventListener("click", function () { own = null; ownName(""); shelf("readwrite", function (s) { return s.delete("undertow"); }).catch(function () {}); if (on) ownPlay(); else ownSync(); });
+    ownRow.appendChild(ownPick); ownRow.appendChild(ownDrop); skinMenu.appendChild(ownRow); document.body.appendChild(ownFile); ownSync();
     function play() {
-      if (tyrSkin()) { playDoom(); return; }
+      if (filmSkin()) { playDoom(); return; }
       if (!ac) build();
       ac.resume();
       master.gain.cancelScheduledValues(ac.currentTime);
@@ -6275,13 +7314,13 @@
       else { play(); try { localStorage.setItem("lb_music", "1"); } catch (e) {} }
     });
     // browsers only let sound start from a gesture: if it was on last time, the first click starts it
-    function wants() { try { var pref = localStorage.getItem("lb_music"); return pref === "1" || (tyrSkin() && pref !== "0"); } catch (e) { return tyrSkin(); } }
+    function wants() { try { var pref = localStorage.getItem("lb_music"); return pref === "1" || (filmSkin() && pref !== "0"); } catch (e) { return filmSkin(); } }
     // some browsers let this page play at once: find out before asking for a click
     function allowed(cb) { var c = new AC(); c.resume().catch(function () {}); setTimeout(function () { var ok = c.state === "running"; c.close(); cb(ok); }, 180); }
     function armResume(picked) {
-      var want = false; if (on) return;
-      // picking Doomboard was a click already, so its music starts with the opening shot
-      if (picked && tyrSkin()) { play(); return; }
+      var want = false; if (undSkin()) ownTrack(); if (on) return;
+      // picking one of these was a click already, so its music starts with the opening shot
+      if (picked && filmSkin()) { play(); return; }
       want = wants();
       if (!want) return;
       function go(e) {
@@ -6291,7 +7330,7 @@
       document.addEventListener("pointerdown", go, true);
     }
     sync();
-    return { stop: stop, arm: armResume, sync: sync, wants: wants, allowed: allowed, start: function () { if (!on) play(); } };
+    return { stop: stop, arm: armResume, sync: sync, wants: wants, allowed: allowed, start: function () { if (!on) play(); }, depth: function (k) { if (doom && doom.s.depth) doom.s.depth(k); }, thunder: function (k) { if (doom && doom.s.thunder) doom.s.thunder(k); } };
   })();
 
   // the opening titles, once per visit
@@ -6365,19 +7404,20 @@
   }
   // picking a theme always plays its opening; opening the page plays it once per visit
   function playIntro(id) {
-    document.querySelectorAll(".siro-intro, .plain-intro, .doom-gate").forEach(function (b) { b.remove(); });
-    if (id === "tyrant") { window.scrollTo(0, 0); doomIntro(true); } else if (id === "sirocco") siroIntro(true); else plainIntro(id);
+    document.querySelectorAll(".siro-intro, .plain-intro, .doom-gate, .doom-intro.out").forEach(function (b) { b.remove(); });
+    if (id === "tyrant" || id === "undertow") { window.scrollTo(0, 0); doomIntro(true); } else if (id === "sirocco") siroIntro(true); else plainIntro(id);
   }
   function doomIntro(again) {
     if (reduceMotion || (window.scrollY || 0) > 40) return;
-    try { if (!again && sessionStorage.getItem("lb_doom_intro")) return; sessionStorage.setItem("lb_doom_intro", "1"); } catch (e) {}
-    if (again || !siroMusic.allowed) { doomOpening(); return; }
+    var und = undSkin(), seen = und ? "lb_undertow_intro" : "lb_doom_intro", film = und ? undOpening : doomOpening;
+    try { if (!again && sessionStorage.getItem(seen)) return; sessionStorage.setItem(seen, "1"); } catch (e) {}
+    if (again || !siroMusic.allowed) { film(); return; }
     // sound needs a click first, so the film waits for it: one button, then picture and music together.
     // Someone who muted it before gets the same choice again, never a silent film they did not ask for.
     var root = document.documentElement, gate = el("div", "doom-gate"), go = el("button", "dm-enter"), quiet = el("button", "dm-quiet", T("Enter without sound", "Masuk tanpa suara"));
-    go.type = quiet.type = "button"; go.appendChild(el("span", "dm-name", "DOOMBOARD")); go.appendChild(el("span", "dm-cue", T("Enter", "Masuk")));
+    go.type = quiet.type = "button"; go.appendChild(el("span", "dm-name", und ? "UNDERTOW" : "DOOMBOARD")); go.appendChild(el("span", "dm-cue", T("Enter", "Masuk")));
     gate.appendChild(go); gate.appendChild(quiet); root.classList.add("doom-opening"); document.body.appendChild(gate);
-    function enter(sound) { if (!gate.isConnected) return; gate.remove(); if (sound) siroMusic.start(); doomOpening(); }
+    function enter(sound) { if (!gate.isConnected) return; gate.remove(); if (sound) siroMusic.start(); film(); }
     go.addEventListener("click", function () { try { localStorage.setItem("lb_music", "1"); } catch (e) {} enter(true); });
     quiet.addEventListener("click", function () { try { localStorage.setItem("lb_music", "0"); } catch (e) {} enter(false); });
     siroMusic.allowed(function (ok) { if (ok && siroMusic.wants()) enter(true); else if (gate.isConnected) { gate.classList.add("ready"); go.focus({ preventScroll: true }); } });
@@ -6397,8 +7437,56 @@
       root.classList.remove("doom-opening"); box.classList.add("out"); setTimeout(function () { box.remove(); }, 1300);
     });
   }
+  // Undertow's opening: five chapters named in the lower bar, and a title that lies upside down in the wet road
+  // until the world rolls over and it can be read
+  function undOpening() {
+    var root = document.documentElement, box = el("div", "doom-intro und"), skip = el("button", "dm-skip", T("Skip", "Lewati")), word = document.createElement("canvas"), act = null, told = -1;
+    var ACTS = [["I", T("Dusk", "Senja")], ["II", T("Blackout", "Listrik mati")], ["III", T("Fog", "Kabut")], ["IV", T("The drop", "Jatuh")], ["V", T("Under", "Di bawah")]];
+    word.className = "und-word"; word.setAttribute("aria-hidden", "true"); box.appendChild(word); skip.type = "button"; box.appendChild(skip);
+    root.classList.add("doom-opening"); document.body.appendChild(box);
+    var x = word.getContext("2d"), d = Math.min(2, window.devicePixelRatio || 1), size = Math.max(21, Math.min(40, window.innerWidth * .042)), w = Math.min(window.innerWidth, size * 17), h = size * 3, inked = "", ready = false;
+    word.width = Math.round(w * d); word.height = Math.round(h * d); word.style.width = w + "px"; word.style.height = h + "px";
+    var glyphs = [], full = 0;
+    function letter() {
+      if (inked === String(ready)) return; inked = String(ready); glyphs = []; full = -size * .74;
+      x.setTransform(d, 0, 0, d, 0, 0); x.font = "300 " + size + "px 'Josefin Sans', Barlow, sans-serif"; x.textBaseline = "middle"; x.fillStyle = "#FFF6EF"; x.shadowColor = "rgba(12,2,2,.75)"; x.shadowBlur = 14 * d;
+      "UNDERTOW".split("").forEach(function (c) { var k = x.measureText(c).width; glyphs.push({ c: c, at: full + size * .74, w: k }); full += k + size * .74; });
+    }
+    // the typeface may still be on its way when the theme has just been picked
+    (function wait() {
+      if (ready || !box.isConnected || !document.fonts || !document.fonts.load) return;
+      document.fonts.load("300 30px 'Josefin Sans'", "UNDERTOW").then(function (f) { if (f.length) ready = true; else setTimeout(wait, 100); }, function () {});
+    })();
+    function sm(a, b, k) { k = Math.max(0, Math.min(1, (k - a) / (b - a))); return k * k * (3 - 2 * k); }
+    function draw() {
+      var t = undView.clock(); if (t < 0 || !box.isConnected) return;
+      if (undView.act !== told) {
+        told = undView.act; if (act) act.remove(); act = null;
+        if (told >= 0) { act = el("div", "und-act" + (told > 3 ? " deep" : "")); act.appendChild(el("b", "", ACTS[told][0])); act.appendChild(el("span", "", ACTS[told][1])); box.appendChild(act); }
+      }
+      // the word belongs to the far side: it comes up through the broken road upside down, letter by letter, and turns with the world
+      var H = window.innerHeight, a = 1 - sm(13.5, 14.3, t), o = undView.o, drop = H * .17, wide = 1 + .42 * (1 - sm(7.6, 12.6, t));
+      if (t > 7.6 && a > 0) {
+        letter(); x.clearRect(0, 0, w, h);
+        glyphs.forEach(function (g, i) { var n = Math.abs(i - 3.5); x.globalAlpha = sm(7.7 + n * .22, 9 + n * .22, t); x.fillText(g.c, w / 2 + (g.at + g.w / 2 - full / 2) * wide - g.w / 2, h / 2); }); x.globalAlpha = 1;
+        var cx = window.innerWidth / 2 - Math.sin(o) * drop, cy = H * (.5 - undView.s) + Math.cos(o) * drop;
+        word.style.transform = "translate(" + (cx - w / 2).toFixed(1) + "px," + (cy - h / 2).toFixed(1) + "px) rotate(" + (o + Math.PI).toFixed(4) + "rad)";
+      }
+      word.style.opacity = (t > 7.6 ? a : 0).toFixed(3);
+      requestAnimationFrame(draw);
+    }
+    function cut() { box.classList.add("cut"); undView.skip(); }
+    function key(e) { if (e.key !== "Shift" && e.key !== "Meta" && e.key !== "Control" && e.key !== "Alt") cut(); }
+    skip.addEventListener("click", cut);
+    window.addEventListener("wheel", cut, { passive: true }); window.addEventListener("touchmove", cut, { passive: true }); window.addEventListener("keydown", key);
+    undView.intro(15.6, function () {
+      window.removeEventListener("wheel", cut); window.removeEventListener("touchmove", cut); window.removeEventListener("keydown", key);
+      root.classList.remove("doom-opening"); box.classList.add("out"); setTimeout(function () { box.remove(); }, 1300);
+    });
+    draw();
+  }
   function siroIntro(again) {
-    if (tyrSkin()) { doomIntro(again); return; }
+    if (filmSkin()) { doomIntro(again); return; }
     if (reduceMotion) return;
     try { var seen = "lb_siro_intro"; if (!again && sessionStorage.getItem(seen)) return; sessionStorage.setItem(seen, "1"); } catch (e) {}
     var box = el("div", "siro-intro"), t = el("div", "di-title");
